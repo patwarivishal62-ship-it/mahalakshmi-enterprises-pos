@@ -677,7 +677,7 @@ function sortMembers(&$arr)
 function sortfunc_members(&$a,&$b)
 {
 	global $sortgroup,$sortorder;
-	$gcount=count($a["usergroup_boxes"]["data"]);
+	$gcount=count($a["usergroup_boxes"]["data"] ?? array());
 	for($i=0;$i<$gcount;$i++)
 		if($a["usergroup_boxes"]["data"][$i]["usergroup_box"]["data"][0]["group"]==$sortgroup)
 			break;
@@ -818,19 +818,19 @@ function parse_backtrace($errfFile, $errLine, $splitAsArray = true)
     	}
     }
     // if no data return empty array
-    if (count($backtrace) == 0) {
+    if (count($backtrace ?? array()) == 0) {
         return array();
     }
    
     
-    $backTraceLen = count($backtrace);
+    $backTraceLen = count($backtrace ?? array());
     $backtrace[$backTraceLen]['file'] = $backtrace[$backTraceLen-1]['file'];
     $backtrace[$backTraceLen]['line'] = $backtrace[$backTraceLen-1]['line'];
     $backtrace[$backTraceLen]['function'] =  'Global scope';
     
     
  	// make shift of file: line, for better view. It will show not line where function were called, but line where in function error was happend
-    for($i=0;$i<count($backtrace);$i++) 
+    for($i=0;$i<count($backtrace ?? array());$i++) 
     {
     	$errorLineBefore = $backtrace[$i]['line'];
     	$errorFileBefore = $backtrace[$i]['file'];
@@ -1232,7 +1232,7 @@ function GoodFieldName($field)
 function xt_getvar(&$xt,$name)
 {
 	global $testingLinks;
-	for($i = count($xt->xt_stack)-1;$i>=0;$i--)
+	for($i = count($xt->xt_stack ?? array())-1;$i>=0;$i--)
 	{
 		if(isset($xt->xt_stack[$i][$name]))
 			return $xt->xt_stack[$i][$name];
@@ -1410,7 +1410,7 @@ function parse_addr_list($to)
 		{
 			//match an email not surrounded by quotes or round brackets			
 			preg_match_all('/(([A-Za-z\d_\-\.+]+@[A-Za-z\d_\-\.]+\.[A-Za-z\d_\-]+)(?=([^"]*("[^"]*")?)*$))(?![^\(]*(\),|\)$))/', $item, $matches);
-			if(count($matches[0]) == 1)
+			if(count($matches[0] ?? array()) == 1)
 			{
 			    $name = preg_replace('/(([A-Za-z\d_\-\.+]+@[A-Za-z\d_\-\.]+\.[A-Za-z\d_\-]+)(?=([^"]*("[^"]*")?)*$))(?![^\(]*(\),|\)$))/',"", $item);
 			    $name = preg_replace('/"|<>$/',"", $name);

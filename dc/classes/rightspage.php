@@ -255,12 +255,12 @@ class RightsPage extends ListPage
 			if( $m["parent"] )
 			{
 				$arr["parent"] = $groupsMap[ $m["parent"] ];
-				$this->menuOrderedTables[ $arr["parent"] ]["items"][] = count($this->menuOrderedTables);
+				$this->menuOrderedTables[ $arr["parent"] ]["items"][] = count($this->menuOrderedTables ?? array());
 			}
 			
 			if( $m["type"] == "Group" )
 			{
-				$groupsMap[ $m["id"] ] = count($this->menuOrderedTables);
+				$groupsMap[ $m["id"] ] = count($this->menuOrderedTables ?? array());
 				//	add all groups
 				$arr["title"] = $m["title"];
 				$arr["items"] = array();
@@ -270,9 +270,9 @@ class RightsPage extends ListPage
 			$this->menuOrderedTables[] = $arr;
 		}
 		//	add the rest of tables alphabetically
-		if(count($this->alphaOrderedTables) > count($addedTables))
+		if(count($this->alphaOrderedTables ?? array()) > count($addedTables ?? array()))
 		{
-			$unlistedId = count($this->menuOrderedTables);
+			$unlistedId = count($this->menuOrderedTables ?? array());
 			$arr = array();
 			$arr["collapsed"] = true;
 			$arr["title"] = "Unlisted tables";
@@ -282,7 +282,7 @@ class RightsPage extends ListPage
 			{
 				if( !$addedTables[ $table ] )
 				{
-					$this->menuOrderedTables[$unlistedId]["items"][] = count( $this->menuOrderedTables );
+					$this->menuOrderedTables[$unlistedId]["items"][] = count($this->menuOrderedTables ?? array());
 					$this->menuOrderedTables[] = array( "table" => $table, "parent" => $unlistedId);
 				}
 			}
@@ -370,10 +370,10 @@ class RightsPage extends ListPage
 				{
 					$parentStack = array_slice( $parentStack, 0, $stackPos + 1);
 				}
-				$row["tblrowclass"] .= "rightsindent" . count($parentStack);
+				$row["tblrowclass"] .= "rightsindent" . count($parentStack ?? array());
 			}
 			
-			if( isset($tbl["items"]) && count($tbl["items"]) )
+			if( isset($tbl["items"]) && count($tbl["items"] ?? array()) )
 			{
 				$row["tablename"] .= "<span class='tablecount' dir='LTR'>&nbsp;(".$this->getItemsCount($idx).")</span>";
 				$row["tablerowattrs"] .= " data-groupid=\"".$idx."\"";

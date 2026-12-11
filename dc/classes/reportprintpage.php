@@ -166,7 +166,7 @@ class ReportPrintPage extends ReportPage
 		
 		$grid_row["data"] = $crosstableObj->getCrossTableData();
 		
-		if( count($grid_row["data"]) > 0 )
+		if( count($grid_row["data"] ?? array()) > 0 )
 		{
 			$this->xt->assign("grid_row", $grid_row);
 			$this->xt->assignbyref("group_header", $crosstableObj->getCrossTableHeader());
@@ -270,7 +270,7 @@ class ReportPrintPage extends ReportPage
 
 		if( $this->arrReport['global'] )
 		{
-			$lastPage = &$this->pages[ count($this->pages) - 1 ];
+			$lastPage = &$this->pages[ count($this->pages ?? array()) - 1 ];
 			foreach($this->arrReport['global'] as $key => $value)
 			{
 				$lastPage[$key] = $value;

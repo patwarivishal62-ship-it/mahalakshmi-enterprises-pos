@@ -172,11 +172,11 @@ if( $isExistParent && $gSettings->useCategory($lookupField) )
 			$arLookupWhere[] = $catField . "=" . $cvalue;
 		}
 
-		if( count($arLookupWhere) )
+		if( count($arLookupWhere ?? array()) )
 			$parentWhereParts[] = "(".implode(" OR ", $arLookupWhere).")";
 	}
 	
-	if( count($parentWhereParts) == count($gSettings->getParentFieldsData($lookupField)) )
+	if( count($parentWhereParts ?? array()) == count($gSettings->getParentFieldsData($lookupField)) )
 		$strLookupWhere = whereAdd($strLookupWhere, "(".implode(" AND ", $parentWhereParts).")");
 	else
 	{

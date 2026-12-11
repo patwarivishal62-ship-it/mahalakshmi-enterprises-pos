@@ -52,7 +52,7 @@ if($nLookupType == LT_QUERY)
 else
 {
 	$strSQL = 'SELECT ';
-	for($i=0; $i<count($autoCompleteFields); $i++)
+	for($i=0; $i<count($autoCompleteFields ?? array()); $i++)
 	{
 		$strSQL .= $lookupConnection->addFieldWrappers( $autoCompleteFields[$i]['lookupF'] ).', ';
 	}

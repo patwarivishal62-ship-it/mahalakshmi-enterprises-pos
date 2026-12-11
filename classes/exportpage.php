@@ -103,7 +103,7 @@ class ExportPage extends RunnerPage
 			foreach( @$_REQUEST["selection"] as $keyblock )
 			{
 				$arr = explode( "&", refine( $keyblock ) );
-				if( count( $arr ) < count( $keyFields ) )
+				if( count($arr ?? array()) < count($keyFields ?? array()) )
 					continue;
 					
 				$keys = array();
@@ -182,7 +182,7 @@ class ExportPage extends RunnerPage
 			if( $this->eventsObject->exists("ListGetRowCount") )
 			{
 				$masterKeysReq = array();
-				for($i = 0; $i < count( $this->detailKeysByM ); $i ++)
+				for($i = 0; $i < count($this->detailKeysByM ?? array()); $i ++)
 				{
 					$masterKeysReq[] = $_SESSION[ $this->tName."_masterkey".($i + 1) ];
 				}
@@ -234,7 +234,7 @@ class ExportPage extends RunnerPage
 			
 			require_once getabspath('classes/orderclause.php');
 			$fieldList = unserialize( $_SESSION[ $this->tName."_orderFieldsList" ] );
-			for($i = 0; $i < count($fieldList); $i++)
+			for($i = 0; $i < count($fieldList ?? array()); $i++)
 			{
 				$arrFieldForSort[] = $fieldList[ $i ]->fieldIndex; 
 				$arrHowFieldSort[] = $fieldList[ $i ]->orderDirection; 
@@ -574,7 +574,7 @@ class ExportPage extends RunnerPage
 				$row = $this->cipherer->DecryptFetchedArray( $this->connection->fetch_array( $rs ) );
 		}
 		
-		if( count($totalFieldsData) )
+		if( count($totalFieldsData ?? array()) )
 		{
 			echo "<tr>";
 			foreach( $totalFieldsData as $data )

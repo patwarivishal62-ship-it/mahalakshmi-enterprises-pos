@@ -41,7 +41,7 @@ class PrintPage_Master extends PrintPage
 	}
 	public function preparePage() 
 	{
-		if( !$this->masterRecordData || !count($this->masterRecordData) )
+		if( !$this->masterRecordData || !count($this->masterRecordData ?? array()) )
 			return;
 		
 		$pageTypeTitle = $this->pageType;
@@ -55,7 +55,7 @@ class PrintPage_Master extends PrintPage
 		$keylink = "";
 
 				
-		for($i = 0; $i < count($tKeys); $i ++) {
+		for($i = 0; $i < count($tKeys ?? array()); $i ++) {
 			$keylink.= "&key".($i + 1)."=".runner_htmlspecialchars(rawurlencode(@$this->masterRecordData[$tKeys[$i]]));
 		}
 		
@@ -74,7 +74,7 @@ class PrintPage_Master extends PrintPage
 	}
 	public function showMaster( $params ) 
 	{
-		if( !$this->masterRecordData || !count($this->masterRecordData) )
+		if( !$this->masterRecordData || !count($this->masterRecordData ?? array()) )
 			return;
 		
 		$this->xt->assign( "masterlist_title", false );

@@ -166,7 +166,7 @@ class EditControl
 		$this->iquery = "field=".rawurlencode($this->field);
 	
 		$arrKeys = $this->pageObject->pSetEdit->getTableKeys();
-		for ($j = 0; $j < count($arrKeys); $j++) 
+		for ($j = 0; $j < count($arrKeys ?? array()); $j++) 
 		{
 			$this->keylink .= "&key".($j+1)."=".rawurlencode( $data[ $arrKeys[$j] ] );
 		}
@@ -181,7 +181,7 @@ class EditControl
 			if( $this->format == EDIT_FORMAT_READONLY )
 				$additionalClass.= "form-control-static ";
 			
-			if( count($validate['basicValidate']) && array_search('IsRequired', $validate['basicValidate']) !== false )	
+			if( count($validate['basicValidate'] ?? array()) && array_search('IsRequired', $validate['basicValidate']) !== false )	
 				$additionalClass.= "bs-inlinerequired";
 		}
 		else
@@ -212,7 +212,7 @@ class EditControl
 	{
 		if( $this->pageObject->getLayoutVersion() == BOOTSTRAP_LAYOUT )
 			echo '</span>';
-		else if(count($validate['basicValidate']) && array_search('IsRequired', $validate['basicValidate'])!==false)
+		else if(count($validate['basicValidate'] ?? array()) && array_search('IsRequired', $validate['basicValidate'])!==false)
 			echo'&nbsp;<font color="red">*</font></span>';
 		else
 			echo '</span>';
@@ -512,10 +512,10 @@ class EditControl
 		$userSearchOptions = $this->pageObject->pSetEdit->getSearchOptionsList( $this->field );
 		
 		$currentOption = $not ? 'NOT '.$selOpt : $selOpt;
-		if( count($userSearchOptions) && isset( $this->searchOptions[ $currentOption ] ) )
+		if( count($userSearchOptions ?? array()) && isset( $this->searchOptions[ $currentOption ] ) )
 			$userSearchOptions[] = $currentOption;
 			
-		if( count($userSearchOptions) ) 
+		if( count($userSearchOptions ?? array()) ) 
 			$optionsArray = array_intersect($optionsArray, $userSearchOptions);
 
 		$defaultOption = $this->pageObject->pSetEdit->getDefaultSearchOption( $this->field );	

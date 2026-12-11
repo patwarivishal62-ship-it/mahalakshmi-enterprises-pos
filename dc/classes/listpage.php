@@ -238,7 +238,7 @@ class ListPage extends RunnerPage
 		
 		$this->jsSettings['tableSettings'][$this->tName]['simpleSearchActive'] = $this->searchClauseObj->simpleSearchActive;
 		
-		for($i = 0; $i < count($this->allDetailsTablesArr); $i ++) 
+		for($i = 0; $i < count($this->allDetailsTablesArr ?? array()); $i ++) 
 		{
 			// get perm for det tables
 			$this->permis[$this->allDetailsTablesArr[$i]['dDataSourceTable']]= $this->getPermissions($this->allDetailsTablesArr[$i]['dDataSourceTable']);
@@ -278,7 +278,7 @@ class ListPage extends RunnerPage
 		$this->settingsMap["tableSettings"]['view'] = array("default"=>false,"jsName"=>"view");
 		
 		$this->jsSettings['tableSettings'][$this->tName]['listFields'] = array();
-		for($i=0;$i<count($this->listFields);$i++) 
+		for($i=0;$i<count($this->listFields ?? array());$i++) 
 		{
 			$this->jsSettings['tableSettings'][$this->tName]['listFields'][] = $this->listFields[$i]['fName'];
 			// call addGoogleMapData before call proccessRecordValue!!!
@@ -299,7 +299,7 @@ class ListPage extends RunnerPage
 	protected function addPopupLayoutNamesToSettings()
 	{
 		$layoutNames = $this->pSet->getPopupPagesLayoutNames();
-		if( count( $layoutNames ) )
+		if( count($layoutNames ?? array()) )
 			$this->jsSettings['tableSettings'][$this->tName]['popupPagesLayoutNames'] = $this->pSet->getPopupPagesLayoutNames();
 	}
 	
@@ -428,7 +428,7 @@ class ListPage extends RunnerPage
 	 */
 	function orderLinksAttr() 
 	{
-		for($i = 0; $i < count($this->listFields); $i ++) 
+		for($i = 0; $i < count($this->listFields ?? array()); $i ++) 
 		{
 			$field = $this->listFields[$i]['fName'];
 			$goodName = GoodFieldname($field);
@@ -471,7 +471,7 @@ class ListPage extends RunnerPage
 			foreach(@$_REQUEST["mdelete"] as $ind) 
 			{
 				$selectedKeys = array();
-				for($i = 0; $i < count($this->arrKeyFields); $i ++)
+				for($i = 0; $i < count($this->arrKeyFields ?? array()); $i ++)
 				{
 					$selectedKeys[ $this->arrKeyFields[$i] ] = refine($_REQUEST["mdelete".($i + 1)][mdeleteIndex($ind)]);
 				}
@@ -483,10 +483,10 @@ class ListPage extends RunnerPage
 			foreach(@$_REQUEST["selection"] as $keyblock) 
 			{
 				$arr = explode("&", refine($keyblock));
-				if(count($arr) < count($this->arrKeyFields))
+				if(count($arr ?? array()) < count($this->arrKeyFields ?? array()))
 					continue;
 				$selectedKeys = array();
-				for($i = 0; $i < count($this->arrKeyFields); $i ++)
+				for($i = 0; $i < count($this->arrKeyFields ?? array()); $i ++)
 				{
 					$selectedKeys[ $this->arrKeyFields[$i] ]= urldecode(@$arr[$i]);
 				}
@@ -582,7 +582,7 @@ class ListPage extends RunnerPage
 				$this->xt->assign("message_block",true);
 			}
 		}
-		if( count($this->selectedRecs) && $this->eventExists("AfterMassDelete") ) 
+		if( count($this->selectedRecs ?? array()) && $this->eventExists("AfterMassDelete") ) 
 			$this->eventsObject->AfterMassDelete($this->recordsDeleted, $this);
 	}
 	
@@ -591,7 +591,7 @@ class ListPage extends RunnerPage
 	 */
 	function rulePRG() 
 	{		
-		if(no_output_done() && count($this->selectedRecs) && !strlen($this->deleteMessage)) 
+		if(no_output_done() && count($this->selectedRecs ?? array()) && !strlen($this->deleteMessage)) 
 		{	
 			// redirect, add a=return param for saving SESSION
 			HeaderRedirect($this->shortTableName, $this->getPageType(), "a=return");
@@ -656,7 +656,7 @@ class ListPage extends RunnerPage
 		
 		$this->inlineAddLinksAttrs();
 		
-		for($i = 0; $i < count($this->listFields); $i ++) 
+		for($i = 0; $i < count($this->listFields ?? array()); $i ++) 
 		{
 			$this->xt->assign(GoodFieldName($this->listFields[$i]['fName'])."_fieldheadercolumn", true);
 			$this->xt->assign(GoodFieldName($this->listFields[$i]['fName'])."_fieldcolumn", true);
@@ -851,7 +851,7 @@ class ListPage extends RunnerPage
 		{
 			$arrFieldForSort = array();
 			$arrHowFieldSort = array();
-			for($i = 0; $i < count($this->orderClause->fieldsList); $i++)
+			for($i = 0; $i < count($this->orderClause->fieldsList ?? array()); $i++)
 			{
 				$arrFieldForSort[] = $this->orderClause->fieldsList[$i]->fieldIndex; 
 				$arrHowFieldSort[] = $this->orderClause->fieldsList[$i]->orderDirection; 
@@ -979,7 +979,7 @@ class ListPage extends RunnerPage
 	 */
 	protected function addMasterDetailSubQuery() 
 	{
-		for($i = 0; $i < count($this->allDetailsTablesArr); $i++) 
+		for($i = 0; $i < count($this->allDetailsTablesArr ?? array()); $i++) 
 		{
 			$detailData = $this->allDetailsTablesArr[$i];
 			if( $detailData['dispChildCount'] || $detailData['hideChild'] ) 
@@ -1117,7 +1117,7 @@ class ListPage extends RunnerPage
 				$addedInlineAddContainer = true;
 			}
 			
-			for($i = 0; $i < count($this->allDetailsTablesArr); $i ++) 
+			for($i = 0; $i < count($this->allDetailsTablesArr ?? array()); $i ++) 
 			{
 				//detail tables
 				$dDataSourceTable = $this->allDetailsTablesArr[$i]['dDataSourceTable'];
@@ -1138,7 +1138,7 @@ class ListPage extends RunnerPage
 			
 			$this->addSpansForGridCells('add', $record);
 			
-			for($i = 0; $i < count($this->listFields); $i ++) 
+			for($i = 0; $i < count($this->listFields ?? array()); $i ++) 
 			{
 				$field = $this->listFields[$i]['fName'];
 				$gFieldName = GoodFieldName( $field );
@@ -1246,7 +1246,7 @@ class ListPage extends RunnerPage
 		
 		$this->controlsMap['gridRows'] = array();
 		
-		for($i = 0; $i < count($this->listFields); $i ++)
+		for($i = 0; $i < count($this->listFields ?? array()); $i ++)
 		{
 			$this->recordFieldTypes[ $this->listFields[$i]['fName'] ] = $this->pSet->getFieldType( $this->listFields[$i]["fName"] );
 		}
@@ -1266,7 +1266,7 @@ class ListPage extends RunnerPage
 				$this->genId();
 				
 				$row["rowattrs"] = " id=\"gridRow".$this->recId."\"";
-				$gridRowInd = count($this->controlsMap['gridRows']);
+				$gridRowInd = count($this->controlsMap['gridRows'] ?? array());
 				$this->controlsMap['gridRows'][$gridRowInd] = array();
 				$this->controlsMap['gridRows'][$gridRowInd]['id'] = $this->recId;
 				$this->controlsMap['gridRows'][$gridRowInd]['rowInd'] = $gridRowInd;
@@ -1279,7 +1279,7 @@ class ListPage extends RunnerPage
 				$this->controlsMap['gridRows'][$gridRowInd]['isEditOwnRow'] = $isEditable;
 				$this->controlsMap['gridRows'][$gridRowInd]['keyFields'] = array();
 				$this->controlsMap['gridRows'][$gridRowInd]['keys'] = array();
-				for($i = 0; $i < count($tKeys); $i ++) {
+				for($i = 0; $i < count($tKeys ?? array()); $i ++) {
 					$this->controlsMap['gridRows'][$gridRowInd]['keyFields'][$i] = $tKeys[$i];
 					$this->controlsMap['gridRows'][$gridRowInd]['keys'][$i] = $data[$tKeys[$i]];
 				}
@@ -1292,12 +1292,12 @@ class ListPage extends RunnerPage
 				//get record id for locking record
 				if($this->lockingObj)
 				{	
-					if($this->mode == LIST_SIMPLE && !count($this->lockDelRec) && isset($_SESSION[$this->sessionPrefix."_lockDelRec"]))
+					if($this->mode == LIST_SIMPLE && !count($this->lockDelRec ?? array()) && isset($_SESSION[$this->sessionPrefix."_lockDelRec"]))
 					{
 						$this->lockDelRec = $_SESSION[$this->sessionPrefix."_lockDelRec"];
 						unset($_SESSION[$this->sessionPrefix."_lockDelRec"]);
 					}
-					for($i=0;$i<count($this->lockDelRec);$i++)
+					for($i=0;$i<count($this->lockDelRec ?? array());$i++)
 					{
 						$lockDelRec = true;
 						foreach($this->lockDelRec[$i] as $key => $val)
@@ -1325,7 +1325,7 @@ class ListPage extends RunnerPage
 				$keylink = "";
 				$keys = array(); //to open view pages in popup clicking on markers
 				
-				for($i = 0; $i < count($tKeys); $i ++) {
+				for($i = 0; $i < count($tKeys ?? array()); $i ++) {
 					if($i != 0) {
 						$keyblock.= "&";
 						$editlink.= "&";
@@ -1353,7 +1353,7 @@ class ListPage extends RunnerPage
 					$this->addBigGoogleMapMarkers($data, $keys, $editlink);
 				}
 				
-				for($i = 0; $i < count($this->listFields); $i ++) 
+				for($i = 0; $i < count($this->listFields ?? array()); $i ++) 
 				{
 					// call addGoogleMapData before call proccessRecordValue!!!
 					if (in_array($i, $this->gMapFields))
@@ -1372,7 +1372,7 @@ class ListPage extends RunnerPage
 											
 				$this->setRowCssRules($record);
 				
-				for($i = 0; $i < count($this->listFields); $i ++) 
+				for($i = 0; $i < count($this->listFields ?? array()); $i ++) 
 				{
 					$field = $this->listFields[$i]['fName'];
 					$this->setRowClassNames($record, $field);					
@@ -1419,9 +1419,9 @@ class ListPage extends RunnerPage
 		if($this->lockingObj)
 			$this->jsSettings['tableSettings'][$this->tName]['lockRecIds'] = $lockRecIds;
 		
-		if(count($rowinfo["data"])) 
+		if(count($rowinfo["data"] ?? array())) 
 		{
-			$rowinfo["data"][count($rowinfo["data"]) - 1]["grid_rowspace"]= false;
+			$rowinfo["data"][count($rowinfo["data"] ?? array()) - 1]["grid_rowspace"]= false;
 			
 			if($this->listGridLayout == gltVERTICAL && $this->is508)
 				$rowinfo["begin"]= "<caption style=\"display:none\">Table data</caption>";
@@ -1518,7 +1518,7 @@ class ListPage extends RunnerPage
 	 */
 	function buildTotals(&$totals) 
 	{
-		if(count($this->totalsFields)) 
+		if(count($this->totalsFields ?? array())) 
 		{
 			//	process totals
 			$this->xt->assign("totals_row", true);
@@ -1528,7 +1528,7 @@ class ListPage extends RunnerPage
 				$record = array();
 				if($j == 0) 
 				{
-					for($i = 0; $i < count($this->totalsFields); $i ++) 
+					for($i = 0; $i < count($this->totalsFields ?? array()); $i ++) 
 					{
 						//	show totals
 						$total = GetTotals( $this->totalsFields[$i]['fName'], 
@@ -1589,7 +1589,7 @@ class ListPage extends RunnerPage
 	 */
 	function addSpansForGridCells($type, &$record, $data = null) 
 	{
-		for($i=0;$i<count($this->listFields);$i++) 
+		for($i=0;$i<count($this->listFields ?? array());$i++) 
 		{
 			$span = "<span id=\"".$type.($type == 'edit' ? $this->recId : $this->id)."_".$this->listFields[$i]['goodFieldName']."\" ";
 			

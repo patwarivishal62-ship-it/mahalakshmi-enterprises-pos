@@ -25,7 +25,7 @@ if(mlang_getcurrentlang()=="English")
 	$fieldToolTipsvat["English"]["id"] = "";
 	$fieldLabelsvat["English"]["vat"] = "Vat";
 	$fieldToolTipsvat["English"]["vat"] = "";
-	if (count($fieldToolTipsvat["English"]))
+	if (count($fieldToolTipsvat["English"] ?? array()))
 		$tdatavat[".isUseToolTips"] = true;
 }
 if(mlang_getcurrentlang()=="")
@@ -33,7 +33,7 @@ if(mlang_getcurrentlang()=="")
 	$fieldLabelsvat[""] = array();
 	$fieldToolTipsvat[""] = array();
 	$pageTitlesvat[""] = array();
-	if (count($fieldToolTipsvat[""]))
+	if (count($fieldToolTipsvat[""] ?? array()))
 		$tdatavat[".isUseToolTips"] = true;
 }
 	

@@ -116,7 +116,7 @@ class MembersPage extends ListPage_Simple
 				$smarty_group["groupbox_attrs"] = "data-checked=\"".$checked."\" id=\"box".$smarty_group["group"].$userid."\" data-userid=\"".$userid."\" data-group=\"".$smarty_group["group"]."\"";
 				$rowgroups[] = array("usergroup_box" => array("data" => array($smarty_group)), "groupcellbox_attrs" => "id=\"cell".$smarty_group["group"].$userid."\" data-col=\"".$smarty_group["group"]."\"");
 			}
-			$rowgroups[count($rowgroups)-1]["rnredgeclass"] = "rnr-edge";
+			$rowgroups[count($rowgroups ?? array())-1]["rnredgeclass"] = "rnr-edge";
 			$row["usergroup_boxes"] = array("data" => $rowgroups);
 			$row["usernamecell_attrs"] = "data-userid=\"userid\" id=\"cellusername".runner_htmlspecialchars($userid)."\"";
 			$row["usernamerow_attrs"] = "id=\"usernamerow".runner_htmlspecialchars($userid)."\"";
@@ -166,10 +166,10 @@ class MembersPage extends ListPage_Simple
 		// assign grid rows		
 		$this->xt->assign_loopsection("grid_row", $rowInfo);
 		// assign grid headers
-		$smartyGroups[ count($smartyGroups)-1 ]["rnredgeclass"] = "rnr-edge";
+		$smartyGroups[ count($smartyGroups ?? array())-1 ]["rnredgeclass"] = "rnr-edge";
 		$this->xt->assign_loopsection("usergroup_header", $smartyGroups);
 		
-		if (count($rowInfo))
+		if (count($rowInfo ?? array()))
 		{
 			$this->addSaveButtons = true;
 		}
@@ -232,7 +232,7 @@ class MembersPage extends ListPage_Simple
 	 */
 	function rulePRG() 
 	{		
-		if(no_output_done() && (postvalue("a")=="save"/* || count($this->selectedRecs)*/)) 
+		if(no_output_done() && (postvalue("a")=="save"/* || count($this->selectedRecs ?? array())*/)) 
 		{
 			// redirect, add a=return param for saving SESSION
 			HeaderRedirect($this->shortTableName, $this->getPageType(), "a=return");

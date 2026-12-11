@@ -163,8 +163,8 @@ foreach ($fieldsArr as $f)
 				$cvalue = make_db_value($gSettings->getCategoryControl($f), $arLookupCategory);
 				$arLookupWhere[] = $lookupConnection->addFieldWrappers($gSettings->getCategoryFilter($f))."=".$cvalue;
 			}
-			$arLookupWhereToStr = (count($arLookupWhere) == 1) ? $arLookupWhere[0] : "(".implode(" OR ", $arLookupWhere).")";
-			if(count($arLookupWhere))
+			$arLookupWhereToStr = (count($arLookupWhere ?? array()) == 1) ? $arLookupWhere[0] : "(".implode(" OR ", $arLookupWhere).")";
+			if(count($arLookupWhere ?? array()))
 				$strLookupWhere = whereAdd($strLookupWhere, $arLookupWhereToStr);
 		}
 		if(strlen($lookupOrderBy))

@@ -277,7 +277,7 @@ if(mlang_getcurrentlang()=="English")
 	$fieldToolTipstax_invoice["English"]["vehicle_no"] = "";
 	$fieldLabelstax_invoice["English"]["state_code"] = "State Code";
 	$fieldToolTipstax_invoice["English"]["state_code"] = "";
-	if (count($fieldToolTipstax_invoice["English"]))
+	if (count($fieldToolTipstax_invoice["English"] ?? array()))
 		$tdatatax_invoice[".isUseToolTips"] = true;
 }
 if(mlang_getcurrentlang()=="")
@@ -285,7 +285,7 @@ if(mlang_getcurrentlang()=="")
 	$fieldLabelstax_invoice[""] = array();
 	$fieldToolTipstax_invoice[""] = array();
 	$pageTitlestax_invoice[""] = array();
-	if (count($fieldToolTipstax_invoice[""]))
+	if (count($fieldToolTipstax_invoice[""] ?? array()))
 		$tdatatax_invoice[".isUseToolTips"] = true;
 }
 	

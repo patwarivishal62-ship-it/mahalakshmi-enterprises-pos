@@ -775,7 +775,7 @@ class LookupField extends EditControl
 			return false;
 			
 		$userSearchOptions = $this->pageObject->pSetEdit->getSearchOptionsList( $this->field );
-		return !count($userSearchOptions) || in_array('Contains', $userSearchOptions) || in_array('Starts with', $userSearchOptions); 
+		return !count($userSearchOptions ?? array()) || in_array('Contains', $userSearchOptions) || in_array('Starts with', $userSearchOptions); 
 	}
 	
 	/**
@@ -793,7 +793,7 @@ class LookupField extends EditControl
 			return false;
 
 		$userSearchOptions = $this->pageObject->pSetEdit->getSearchOptionsList( $this->field );
-		if( count($userSearchOptions) && !in_array('Contains', $userSearchOptions) && !in_array('Starts with', $userSearchOptions) ) 
+		if( count($userSearchOptions ?? array()) && !in_array('Contains', $userSearchOptions) && !in_array('Starts with', $userSearchOptions) ) 
 			return false;
 			
 		if( $this->lookupType == LT_LISTOFVALUES || $this->linkAndDisplaySame )
@@ -1395,7 +1395,7 @@ class LookupField extends EditControl
 		
 		// build Where clause
 		$lookupWhere = $doWhereFilter ? $this->getLookupWhere() : "";				
-		$categoryWhere = $doCategoryFilter && count( $parentValuesData ) > 0 ? $this->getCategoryWhere( $parentValuesData ) : "";	
+		$categoryWhere = $doCategoryFilter && count($parentValuesData ?? array()) > 0 ? $this->getCategoryWhere( $parentValuesData ) : "";	
 		$childWhere	= $doValueFilter ? $this->getChildWhere( $childVal ) : "";		
 		$strWhere = combineSQLCriteria( array( $lookupWhere, $categoryWhere, $childWhere ) );
 		
@@ -1525,10 +1525,10 @@ class LookupField extends EditControl
 					$categoryWhere[] = $this->lookupConnection->addFieldWrappers( $strCategoryFilter ).$condition;
 			}
 
-			$whereParts[] = (count($categoryWhere) == 1) ? $categoryWhere[0] : "(".implode(" OR ", $categoryWhere).")";	
+			$whereParts[] = (count($categoryWhere ?? array()) == 1) ? $categoryWhere[0] : "(".implode(" OR ", $categoryWhere).")";	
 		}
 		
-		if( !count($whereParts) )
+		if( !count($whereParts ?? array()) )
 			return "";
 		
 		return "(".implode(" AND ", $whereParts).")";			

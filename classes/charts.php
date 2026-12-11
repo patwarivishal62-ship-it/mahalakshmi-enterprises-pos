@@ -104,7 +104,7 @@ class Chart
 		if( $this->showDetails )
 		{
 			$this->detailTablesData = $this->pSet->getDetailTablesArr();
-			for($i = 0; $i < count($this->detailTablesData); $i ++) 
+			for($i = 0; $i < count($this->detailTablesData ?? array()); $i ++) 
 			{
 				$strPerm = GetUserPermissions($this->detailTablesData[$i]['dDataSourceTable']);
 				if ( strpos($strPerm, "S") === false )
@@ -202,7 +202,7 @@ class Chart
 		$this->header = $this->chrt_array['appearance']['head'];
 		$this->footer = $this->chrt_array['appearance']['foot'];
 			
-		for ( $i = 0; $i<count($this->chrt_array['parameters']) - 1; $i++) 
+		for ( $i = 0; $i<count($this->chrt_array['parameters'] ?? array()) - 1; $i++) 
 		{								
 			$this->setSpecParams( $this->chrt_array['parameters'][$i] );
 			$this->setDataLabels( $this->chrt_array['parameters'][$i], GoodFieldName( $this->chrt_array['tables'][0] ) );
@@ -211,7 +211,7 @@ class Chart
 		if( $this->chrt_array["chart_type"]["type"] != "gauge" )
 		{
 			$chartParams = $this->chrt_array['parameters'];
-			$params = $chartParams[ count($chartParams) - 1 ];
+			$params = $chartParams[ count($chartParams ?? array()) - 1 ];
 			
 			if( $this->table_type != "db" )
 				$this->strLabel = $params['name'];
@@ -219,7 +219,7 @@ class Chart
 				$this->strLabel = $params['agr_func'] ? $params['agr_func']."_".$params['table']."_".$params['name']: $params['table']."_".$params['name'];
 		}
 
-		if( count( $this->arrDataLabels ) == 1 )
+		if( count($this->arrDataLabels ?? array()) == 1 )
 			$this->y_axis_label = $this->arrDataLabels[0];
 		else
 			$this->y_axis_label = $this->chrt_array['appearance']['y_axis_label'];		
@@ -237,7 +237,7 @@ class Chart
 		$detailKeysByM = $this->pSet->getDetailKeysByMasterTable( $masterTable );
 		$masterWhereParts = array();
 		
-		for($i = 0; $i < count($detailKeysByM); $i++) 
+		for($i = 0; $i < count($detailKeysByM ?? array()); $i++) 
 		{				
 			if( $this->cipherer && $this->cipherer->isEncryptionByPHPEnabled() )
 				$mValue = $this->cipherer->MakeDBValue( $detailKeysByM[$i], $_SESSION[ $this->sessionPrefix."_masterkey".($i + 1) ] );
@@ -440,7 +440,7 @@ class Chart
 	 */
 	protected function getDetailedToolipMessage()
 	{
-		if( !$this->showDetails || !count( $this->detailTablesData ) )
+		if( !$this->showDetails || !count($this->detailTablesData ?? array()) )
 			return "";	
 			
 		$showClickHere = true;
@@ -453,7 +453,7 @@ class Chart
 			$arrDElem = $pDSet->getDashboardElements();
 			foreach($arrDElem as $elem)
 			{
-				if( $elem["table"] == $this->chrt_array['tables'][0] && count( $elem["details"] ) )
+				if( $elem["table"] == $this->chrt_array['tables'][0] && count($elem["details"] ?? array()) )
 					$showClickHere = true;
 			}
 		}
@@ -585,7 +585,7 @@ class Chart
 	 */
 	protected function labelFormat($fieldName, $data, $truncated = true)
 	{	
-		if( $this->table_type == "db" && count( $this->chrt_array['customLabels'] ) )		
+		if( $this->table_type == "db" && count($this->chrt_array['customLabels'] ?? array()) )		
 			$fieldName = $this->chrt_array['customLabels'][ $fieldName ];	
 			
 		include_once getabspath('classes/controls/ViewControlsContainer.php');
@@ -605,7 +605,7 @@ class Chart
 	{
 		$data = array();
 		$clickdata = array();
-		for ( $i = 0; $i < count($this->arrDataSeries); $i++ ) 
+		for ( $i = 0; $i < count($this->arrDataSeries ?? array()); $i++ ) 
 		{ 
 			$data[$i] = array();
 			$clickdata[$i] = array();
@@ -623,7 +623,7 @@ class Chart
 	
 		while ($row) 
 		{
-			for ( $i = 0; $i < count($this->arrDataSeries); $i++ ) 
+			for ( $i = 0; $i < count($this->arrDataSeries ?? array()); $i++ ) 
 			{
 				$data[$i][] = $this->getPoint($i, $row);
 
@@ -640,9 +640,9 @@ class Chart
 		$this->connection->close();
 		
 		$series = array();
-		for ( $i = 0; $i < count($this->arrDataSeries); $i++ ) 
+		for ( $i = 0; $i < count($this->arrDataSeries ?? array()); $i++ ) 
 		{
-			$series[] = $this->getSeriesData( $this->arrDataLabels[$i], $data[$i], $clickdata[$i], $i, count($this->arrDataSeries) > 1 );
+			$series[] = $this->getSeriesData( $this->arrDataLabels[$i], $data[$i], $clickdata[$i], $i, count($this->arrDataSeries ?? array()) > 1 );
 		}
 		
 		return $series;
@@ -657,7 +657,7 @@ class Chart
 	{
 		$strLabelFormat = $this->labelFormat( $this->strLabel, $row );
 		
-		if( $this->table_type != "db" || !count( $this->chrt_array['customLabels'] ) )
+		if( $this->table_type != "db" || !count($this->chrt_array['customLabels'] ?? array()) )
 			$strDataSeries = $row[ $this->arrDataSeries[ $seriesNumber ] ];
 		else
 			$strDataSeries = $row[ $this->chrt_array['customLabels'][ $this->arrDataSeries[ $seriesNumber ] ] ];
@@ -707,7 +707,7 @@ class Chart
 		);
 		
 		$clickHereMessage = "";
-		if( $this->showDetails && count( $this->detailTablesData ) )
+		if( $this->showDetails && count($this->detailTablesData ?? array()) )
 			$clickHereMessage = $this->getDetailedToolipMessage();
 		
 		if( !$multiSeries )
@@ -747,7 +747,7 @@ class Chart
 	{		
 		global $strTableName;
 
-		if( !count($this->detailTablesData) )
+		if( !count($this->detailTablesData ?? array()) )
 			return null;
 		
 		if ( $this->dashChart )
@@ -1315,13 +1315,13 @@ class Chart_Gauge extends Chart
 		
 		if ( $params['name'] != "" )
 		{						
-			for ($k = 0; is_array( $params["gaugeColorZone"] ) && $k < count( $params["gaugeColorZone"] ); $k++ ) 
+			for ($k = 0; is_array( $params["gaugeColorZone"] ) && $k < count($params["gaugeColorZone"] ?? array()); $k++ ) 
 			{
 				$beginColor = (float)@$params["gaugeColorZone"][ $k ]["gaugeBeginColor"];
 				$endColor = (float)@$params["gaugeColorZone"][ $k ]["gaugeEndColor"];
 				$gColor = "#".@$params["gaugeColorZone"][ $k ]["gaugeColor"];
 				
-				$this->arrGaugeColor[ count($this->arrDataSeries) - 1 ][] = array($beginColor, $endColor, $gColor);
+				$this->arrGaugeColor[ count($this->arrDataSeries ?? array()) - 1 ][] = array($beginColor, $endColor, $gColor);
 			}
 		}		
 	}
@@ -1333,7 +1333,7 @@ class Chart_Gauge extends Chart
 	{
 		$data = array();
 		
-		for($i = 0; $i < count($this->arrDataSeries); $i++)
+		for($i = 0; $i < count($this->arrDataSeries ?? array()); $i++)
 		{
 			$chart = array();
 			
@@ -1385,7 +1385,7 @@ class Chart_Gauge extends Chart
 		}
 		else
 		{
-			$hasColorZones = count( $this->arrGaugeColor ) > 0 && array_key_exists($seriesNumber, $this->arrGaugeColor ); 
+			$hasColorZones = count($this->arrGaugeColor ?? array()) > 0 && array_key_exists($seriesNumber, $this->arrGaugeColor ); 
 			
 			$chart["pointers"] = array( 
 				array(
@@ -1471,7 +1471,7 @@ class Chart_Gauge extends Chart
 	protected function getColorRanges( $seriesNumber )
 	{
 		$ranges = array();
-		if( count( $this->arrGaugeColor ) > 0 && array_key_exists($seriesNumber, $this->arrGaugeColor ) )
+		if( count($this->arrGaugeColor ?? array()) > 0 && array_key_exists($seriesNumber, $this->arrGaugeColor ) )
 		{
 			foreach( $this->arrGaugeColor[ $seriesNumber ] as $ind => $val )
 			{
@@ -1591,7 +1591,7 @@ class Chart_Gauge extends Chart
 			$g_orderindexes = $gSettings->GetTableData(".orderindexes");
 			$p = strpos( strtolower( $strSQL ), "order by");
 			
-			if( $p > 0 && count( $g_orderindexes ) )
+			if( $p > 0 && count($g_orderindexes ?? array()) )
 			{
 				$ob = "ORDER BY";
 				foreach( $g_orderindexes as $ind => $val )
@@ -1602,7 +1602,7 @@ class Chart_Gauge extends Chart
 					else
 						$ob.= "ASC";
 					
-					if( $ind + 1 != count( $g_orderindexes ) )
+					if( $ind + 1 != count($g_orderindexes ?? array()) )
 						$ob.=",";
 				}
 				
@@ -1630,7 +1630,7 @@ class Chart_Gauge extends Chart
 		if( !$row ) 
 			$this->noRecordsFound = true;
 	
-		for($i = 0; $i < count($this->arrDataSeries); $i++)
+		for($i = 0; $i < count($this->arrDataSeries ?? array()); $i++)
 		{
 			if( $row ) 
 			{	
@@ -1640,9 +1640,9 @@ class Chart_Gauge extends Chart
 		}
 		
 		$series = array();
-		for ( $i = 0; $i < count($this->arrDataSeries); $i++ ) 
+		for ( $i = 0; $i < count($this->arrDataSeries ?? array()); $i++ ) 
 		{
-			$series[] = $this->getSeriesData( $this->arrDataLabels[$i], $data[$i], $clickdata[$i], $i, count($this->arrDataSeries) > 1 );
+			$series[] = $this->getSeriesData( $this->arrDataLabels[$i], $data[$i], $clickdata[$i], $i, count($this->arrDataSeries ?? array()) > 1 );
 		}
 		
 		return $series;				
@@ -1658,7 +1658,7 @@ class Chart_Gauge extends Chart
 	 */
 	protected function getSeriesData( $name, $pointsData, $clickData, $seriesNumber, $multiSeries = true )
 	{		
-		if( $this->gaugeType == "linearGauge" && count( $this->arrGaugeColor ) > 0 && array_key_exists( $seriesNumber, $this->arrGaugeColor ) )
+		if( $this->gaugeType == "linearGauge" && count($this->arrGaugeColor ?? array()) > 0 && array_key_exists( $seriesNumber, $this->arrGaugeColor ) )
 		{
 			foreach( $this->arrGaugeColor[ $seriesNumber ] as $ind => $val )
 			{
@@ -1850,7 +1850,7 @@ class Chart_Ohlc extends Chart
 		$data = array();
 		$clickdata = array();		
 
-		for ( $i = 0; $i < count($this->arrOHLC_open); $i++ ) 
+		for ( $i = 0; $i < count($this->arrOHLC_open ?? array()); $i++ ) 
 		{ 
 			$data[$i] = array();
 			$clickdata[$i] = array();
@@ -1868,7 +1868,7 @@ class Chart_Ohlc extends Chart
 			
 		while($row) 
 		{
-			for ( $i = 0; $i < count($this->arrOHLC_open); $i++ ) 
+			for ( $i = 0; $i < count($this->arrOHLC_open ?? array()); $i++ ) 
 			{
 				$data[$i][] = $this->getPoint($i, $row);
 
@@ -1885,7 +1885,7 @@ class Chart_Ohlc extends Chart
 		$this->connection->close();
 		
 		$series = array();
-		for ( $i = 0; $i < count($this->arrOHLC_open); $i++ ) 
+		for ( $i = 0; $i < count($this->arrOHLC_open ?? array()); $i++ ) 
 		{
 			$series[] = $this->getSeriesData( $this->arrDataLabels[$i], $data[$i], $clickdata[$i], $i );
 		}
@@ -1924,7 +1924,7 @@ class Chart_Ohlc extends Chart
 	 */
 	protected function getPoint( $seriesNumber, $row )
 	{
-		if( $this->table_type!="db" || !count($this->chrt_array['customLabels']) )
+		if( $this->table_type!="db" || !count($this->chrt_array['customLabels'] ?? array()) )
 		{
 			$high = $row[ $this->arrOHLC_high[ $seriesNumber ] ];
 			$low = $row[ $this->arrOHLC_low[ $seriesNumber ] ];

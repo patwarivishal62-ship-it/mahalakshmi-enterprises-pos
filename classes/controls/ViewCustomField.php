@@ -40,7 +40,7 @@ class ViewCustomField extends ViewControl
 		{			
 			$searchWordParts = preg_split($tagPattern, $searchWord);	
 			
-			if(count($searchWordParts) == 1)
+			if(count($searchWordParts ?? array()) == 1)
 			{
 				$res = "";
 				$replaced = false;

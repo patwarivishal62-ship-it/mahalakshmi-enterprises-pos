@@ -627,7 +627,7 @@ class AddPage extends RunnerPage
 		}
 		else
 		{
-			if( $keys && count($keyFields) == 1 )
+			if( $keys && count($keyFields ?? array()) == 1 )
 				$this->keys = array( $keyFields[0] => $keys );
 			else
 				$this->prepareTableKeysAfterInsert();	
@@ -699,7 +699,7 @@ class AddPage extends RunnerPage
 		else
 			$infoMessage = "<strong><<< "."Record was added"." >>></strong>";
 
-		if( $this->mode != ADD_SIMPLE && $this->mode != ADD_MASTER || !count($this->keys) )
+		if( $this->mode != ADD_SIMPLE && $this->mode != ADD_MASTER || !count($this->keys ?? array()) )
 		{
 			$this->setMessage( $infoMessage );
 			return;
@@ -715,7 +715,7 @@ class AddPage extends RunnerPage
 		}						
 		$keylink = implode("&", $keyParams);
 		
-		if ( $this->getLayoutVersion() == BOOTSTRAP_LAYOUT && count($keysArray) > 0 && $this->mode == ADD_SIMPLE )
+		if ( $this->getLayoutVersion() == BOOTSTRAP_LAYOUT && count($keysArray ?? array()) > 0 && $this->mode == ADD_SIMPLE )
 		{
 			$_SESSION["successKeys"] = $keysArray;			
 		}
@@ -783,7 +783,7 @@ class AddPage extends RunnerPage
 			$addedData = $this->GetAddedDataLookupQuery( false );
 			$data =& $addedData[0];	
 			
-			if( count($data) )
+			if( count($data ?? array()) )
 				$respData = array($addedData[1]["linkField"] => @$data[ $addedData[1]["linkFieldIndex"] ], $addedData[1]["displayField"] => @$data[ $addedData[1]["displayFieldIndex"] ]);
 			else
 				$respData = array($addedData[1]["linkField"] => @$this->newRecordData[ $addedData[1]["linkField"] ], $addedData[1]["displayField"] => @$this->newRecordData[ $addedData[1]["displayField"] ]);
@@ -799,7 +799,7 @@ class AddPage extends RunnerPage
 		$data = array();
 		$haveData = true;
 		$linkAndDispVals = array();
-		if( count($this->keys) )
+		if( count($this->keys ?? array()) )
 		{
 			$where = $this->keysSQLExpression($this->keys);						
 				
@@ -855,11 +855,11 @@ class AddPage extends RunnerPage
 		$returnJSON['detKeys'] = $showDetailKeys;
 		
 		$dmapIconsData = $this->getDashMapsIconsData( $data );
-		if( count( $dmapIconsData ) )
+		if( count($dmapIconsData ?? array()) )
 			$returnJSON['mapIconsData'] = $dmapIconsData;
 
 		$fieldsIconsData = $this->getFieldMapIconsData( $data );
-		if( count( $fieldsIconsData ) )
+		if( count($fieldsIconsData ?? array()) )
 			$returnJSON['fieldsMapIconsData'] = $fieldsIconsData;		
 		
 		if( $this->mode == ADD_INLINE || $this->mode == ADD_POPUP || $this->mode == ADD_DASHBOARD )
@@ -869,7 +869,7 @@ class AddPage extends RunnerPage
 			$returnJSON['rawVals'] = $showRawValues;
 			$returnJSON['hrefs'] = $this->buildDetailGridLinks($showDetailKeys);
 			// add link and display value if list page is lookup with search
-			if( count( $linkAndDispVals ) )
+			if( count($linkAndDispVals ?? array()) )
 			{
 				$returnJSON['linkValue'] = $linkAndDispVals['linkField'];
 				$returnJSON['displayValue'] = $linkAndDispVals['displayField'];
@@ -947,7 +947,7 @@ class AddPage extends RunnerPage
 		$data = $this->getAddedRecordFullData();
 		
 		$mKeysData = array();
-		for($i = 0; $i < count($dpParams['ids']); $i++)
+		for($i = 0; $i < count($dpParams['ids'] ?? array()); $i++)
 		{	
 			$mKeysData[ $dpParams['strTableNames'][$i] ] = $this->getMasterKeysData( $dpParams['strTableNames'][$i], $data);
 		}
@@ -960,7 +960,7 @@ class AddPage extends RunnerPage
 	 */
 	protected function getAddedRecordFullData()
 	{
-		if( count($this->keys) )
+		if( count($this->keys ?? array()) )
 		{
 			$where = KeyWhere( $this->keys );
 				$strSQL = $this->gQuery->gSQLWhere($where);
@@ -1348,7 +1348,7 @@ class AddPage extends RunnerPage
 			if( $preload !== false )
 			{
 				$controls["controls"]["preloadData"] = $preload;
-				if( !@$this->defvalues[ $fName ] && count($preload["vals"]) > 0 )
+				if( !@$this->defvalues[ $fName ] && count($preload["vals"] ?? array()) > 0 )
 					$this->defvalues[ $fName ] = $preload["vals"][0];
 			}
 			
@@ -1372,15 +1372,15 @@ class AddPage extends RunnerPage
 		
 		$dpParams = $this->getDetailsParams( $this->id );
 		
-		$this->jsSettings['tableSettings'][ $this->tName ]['isShowDetails'] = count( $dpParams ) > 0;
+		$this->jsSettings['tableSettings'][ $this->tName ]['isShowDetails'] = count($dpParams ?? array()) > 0;
 		$this->jsSettings['tableSettings'][ $this->tName ]['dpParams'] = array('tableNames' => $dpParams['strTableNames'], 'ids' => $dpParams['ids']);			
 		
-		if( !count($dpParams['ids']) )
+		if( !count($dpParams['ids'] ?? array()) )
 			return;
 			
 		$this->xt->assign("detail_tables", true);
 		
-		for($d = 0; $d < count($dpParams['ids']); $d++)
+		for($d = 0; $d < count($dpParams['ids'] ?? array()); $d++)
 		{	
 			$this->setDetailPreview( "list", $dpParams['strTableNames'][ $d ], $dpParams['ids'][ $d ], $this->defvalues );
 			$this->displayDetailsButtons( $dpParams['type'][ $d ], $dpParams['strTableNames'][ $d ], $dpParams['ids'][ $d ] );
@@ -1555,7 +1555,7 @@ class AddPage extends RunnerPage
 			
 		$data = array();
 		$lookupIndexes = array("linkFieldIndex" => 0, "displayFieldIndex" => 0);
-		if( count($this->keys) )
+		if( count($this->keys ?? array()) )
 		{
 			$where = KeyWhere($this->keys);
 			$LookupSQL = $lookupQueryObj->toSql( whereAdd($lookupQueryObj->m_where->toSql($lookupQueryObj), $where) );
@@ -1599,7 +1599,7 @@ class AddPage extends RunnerPage
 	protected function isAutoincPrimaryKey( $field )
 	{
 		$keyFields = $this->pSet->getTableKeys();
-		return count($keyFields) == 1 && in_array($field, $keyFields) && $this->pSet->isAutoincField( $field );
+		return count($keyFields ?? array()) == 1 && in_array($field, $keyFields) && $this->pSet->isAutoincField( $field );
 	}
 
 	/**

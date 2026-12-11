@@ -74,7 +74,7 @@ if(!function_exists('json_encode') || !$useUTF8)
    
     function my_json_decode($value){
         $result = $GLOBALS['JSON_OBJECT']->decode($value);
-        if(is_null($result) || count($result) == 0)
+        if(is_null($result) || count($result ?? array()) == 0)
     		return array();
     	else 
     		return $result;
@@ -88,7 +88,7 @@ else
    
     function my_json_decode($value){
         $result = json_decode($value,true);
-        if(is_null($result) || count($result) == 0)
+        if(is_null($result) || count($result ?? array()) == 0)
     		return array();
     	else 
     		return $result;

@@ -48,7 +48,7 @@ class ChartPage extends RunnerPage
 		
 		// SearchClause class stuff
 		$agregateFields = $this->pSet->getListOfFieldsByExprType(true);
-		$this->searchClauseObj->haveAgregateFields = count($agregateFields) > 0;
+		$this->searchClauseObj->haveAgregateFields = count($agregateFields ?? array()) > 0;
 		$_SESSION[ $this->sessionPrefix.'_advsearch' ] = serialize( $this->searchClauseObj );		
 	}
 

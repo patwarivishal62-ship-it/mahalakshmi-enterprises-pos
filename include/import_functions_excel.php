@@ -197,7 +197,7 @@ function getPreviewDataFromExcel( $fileHandle, &$fieldsData )
 
 				$rowData[] = $cellValue;
 			}
-			if( $rowData && ( count($rowData) >1 || $rowData[0] != null ) )
+			if( $rowData && ( count($rowData ?? array()) >1 || $rowData[0] != null ) )
 				$tableData[] = $rowData;
 		}
 	}

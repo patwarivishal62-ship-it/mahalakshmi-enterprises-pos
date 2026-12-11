@@ -127,14 +127,14 @@ class CrossTableReport
 			if( !in_array( $data[1], $group_y ) )
 			{
 				$group_y[] = $data[1];
-				$sort_y[] = count($sort_y);
+				$sort_y[] = count($sort_y ?? array());
 			}
 			
 			if( !in_array( $data[2], $group_x ) )
 			{
 				$group_x[] = $data[2];
-				$this->col_summary["data"][ count($group_x) - 1 ]["col_summary"] = "&nbsp;";
-				$this->col_summary["data"][ count($group_x) - 1 ]["id_col_summary"] = "total_x_".( count($group_x) - 1);
+				$this->col_summary["data"][ count($group_x ?? array()) - 1 ]["col_summary"] = "&nbsp;";
+				$this->col_summary["data"][ count($group_x ?? array()) - 1 ]["id_col_summary"] = "total_x_".( count($group_x ?? array()) - 1);
 			}
 			
 			$key_y = array_search( $data[1], $group_y );
@@ -367,7 +367,7 @@ class CrossTableReport
 	 */
 	protected function updateRecordsDisplayedFields()
 	{		
-		if( !count($this->rowinfo) )
+		if( !count($this->rowinfo ?? array()) )
 			return;
 		
 		foreach($this->rowinfo as $key_y => $data)
@@ -410,7 +410,7 @@ class CrossTableReport
 	 */
 	public function isEmpty()
 	{
-		return !count( $this->rowinfo );
+		return !count($this->rowinfo ?? array());
 	}
 	
 	public function getCrossTableHeader()
@@ -466,7 +466,7 @@ class CrossTableReport
 		if( $int_type != -1 )
 			return $int_type;
 			
-		if( count( $intTypes ) > 0 )
+		if( count($intTypes ?? array()) > 0 )
 			return $intTypes[0];
 		
 		// something went wrong
@@ -744,7 +744,7 @@ class CrossTableReport
 		$firstarr = array();
 		foreach( $this->fieldsTotalsData as $key => $value )
 		{
-			if(count($firstarr) == 0)
+			if(count($firstarr ?? array()) == 0)
 				$firstarr[] = $value["name"];
 				
 			if($value["min"] == true || $value["max"] == true || $value["sum"] == true || $value["avg"] == true)
@@ -752,7 +752,7 @@ class CrossTableReport
 				$arr[] = $value["name"];
 			}
 		}
-		if(count($arr) == 0)
+		if(count($arr ?? array()) == 0)
 			$arr = $firstarr;
 		return $arr;
 	}
@@ -939,7 +939,7 @@ class CrossTableReport
 				$dvalue.= " ".substr($value, 8, 2).":".substr($value, 10, 2).":00";
 			
 			$tm = db2time( $dvalue );
-			if( !count( $tm ) )
+			if( !count($tm ?? array()) )
 				return "";
 		
 			switch( $intervalType )

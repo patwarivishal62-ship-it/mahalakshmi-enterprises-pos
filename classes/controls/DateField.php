@@ -87,7 +87,7 @@ class DateField extends DateTimeControl
 		$tvalue = $value;
 
 		$time = db2time($tvalue);
-		if(!count($time))
+		if(!count($time ?? array()))
 			$time = array(0, 0, 0, 0, 0, 0);
 
 		$classString = '';
@@ -266,7 +266,7 @@ class DateField extends DateTimeControl
 		$maxLengthMonth = "";
 		$mounts = getMountNames();		
 		$maxLenght = 0;
-		for ( $i =0; $i < count($mounts); $i++ )
+		for ( $i =0; $i < count($mounts ?? array()); $i++ )
 		{
 			$curMontn = $mounts[$i];
 			$curMonthLen = runner_strlen($curMontn);

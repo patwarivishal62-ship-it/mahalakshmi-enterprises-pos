@@ -120,7 +120,7 @@ class ListPage_Dashboard extends ListPage_Embed
 			
 			
 			$this->addSpansForGridCells('add', $record);
-			for($i = 0; $i < count($this->listFields); $i ++) 
+			for($i = 0; $i < count($this->listFields ?? array()); $i ++) 
 			{
 				$field = $this->listFields[$i]['fName'];
 				$gFieldName = GoodFieldName( $field );				

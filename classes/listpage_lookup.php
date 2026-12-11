@@ -202,7 +202,7 @@ class ListPage_Lookup extends ListPage_Embed
 			return;
 	
 		// add 1=0 if parent control contain empty value and no search used	
-		if( $this->lookupPageType != PAGE_SEARCH && !count($this->parentCtrlsData) )
+		if( $this->lookupPageType != PAGE_SEARCH && !count($this->parentCtrlsData ?? array()) )
 		{
 			$this->strWhereClause = whereAdd($this->strWhereClause, "1=0");
 			return;
@@ -228,11 +228,11 @@ class ListPage_Lookup extends ListPage_Embed
 				$arWhereClause[] = $this->getFieldSQLDecrypt($parentFieldName) . "=" . $lookupValue;
 			}
 			
-			if( count($arWhereClause) )
+			if( count($arWhereClause ?? array()) )
 				$parentWhereParts[] = "(".implode(" OR ", $arWhereClause).")";	
 		}
 		
-		if( count($parentWhereParts) )
+		if( count($parentWhereParts ?? array()) )
 			$this->strWhereClause = whereAdd($this->strWhereClause, "(".implode(" AND ", $parentWhereParts).")");
 	}
 	
@@ -323,7 +323,7 @@ class ListPage_Lookup extends ListPage_Embed
 		$value = parent::proccessRecordValue($data, $keylink, $listFieldInfo);
 		
 		if ($this->lookupSelectField == $listFieldInfo['fName'])
-			$value = '<a href="#" data-ind="'.count( $this->lookupValuesArr ).'" type="lookupSelect'.$this->id.'">'.$value."</a>";
+			$value = '<a href="#" data-ind="'.count($this->lookupValuesArr ?? array()).'" type="lookupSelect'.$this->id.'">'.$value."</a>";
 		
 		return $value;
 	}

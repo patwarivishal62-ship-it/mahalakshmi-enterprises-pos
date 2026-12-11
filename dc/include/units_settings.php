@@ -25,7 +25,7 @@ if(mlang_getcurrentlang()=="English")
 	$fieldToolTipsunits["English"]["id"] = "";
 	$fieldLabelsunits["English"]["units"] = "Units";
 	$fieldToolTipsunits["English"]["units"] = "";
-	if (count($fieldToolTipsunits["English"]))
+	if (count($fieldToolTipsunits["English"] ?? array()))
 		$tdataunits[".isUseToolTips"] = true;
 }
 if(mlang_getcurrentlang()=="")
@@ -33,7 +33,7 @@ if(mlang_getcurrentlang()=="")
 	$fieldLabelsunits[""] = array();
 	$fieldToolTipsunits[""] = array();
 	$pageTitlesunits[""] = array();
-	if (count($fieldToolTipsunits[""]))
+	if (count($fieldToolTipsunits[""] ?? array()))
 		$tdataunits[".isUseToolTips"] = true;
 }
 	

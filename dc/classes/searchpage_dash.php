@@ -44,7 +44,7 @@ class SearchPageDash extends SearchPage
 	
 			$srchFields = $this->searchClauseObj->getSearchCtrlParams( $f );
 			$firstFieldParams = array();
-			if (count($srchFields))
+			if (count($srchFields ?? array()))
 			{
 				$firstFieldParams = $srchFields[0];
 			}
@@ -141,7 +141,7 @@ class SearchPageDash extends SearchPage
 				$isDefault = false;
 				if( is_array($fData) )
 				{
-					$isDefault = !count($fData);
+					$isDefault = !count($fData ?? array());
 				}
 				else if( !is_array($val['default']) )
 				{
@@ -156,7 +156,7 @@ class SearchPageDash extends SearchPage
 			
 			$this->jsSettings['tableSettings'][ $this->tName ]['isUseCK'] = $this->isUseCK;
 			
-			if( count($this->googleMapCfg) != 0 && $this->googleMapCfg['isUseGoogleMap'] )
+			if( count($this->googleMapCfg ?? array()) != 0 && $this->googleMapCfg['isUseGoogleMap'] )
 			{
 				$this->jsSettings['tableSettings'][ $this->tName ]['isUseGoogleMap'] = true;
 				$this->jsSettings['tableSettings'][ $this->tName ]['googleMapCfg'] = $this->googleMapCfg;	

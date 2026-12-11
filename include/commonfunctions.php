@@ -422,7 +422,7 @@ function AddLinkPrefix($pSet, $field, $link)
 function GetTotalsForTime($value)
 {
 	$time=parsenumbers($value);
-	while(count($time)<3)
+	while(count($time ?? array())<3)
 		$time[]=0;
 	return $time;
 }
@@ -1043,7 +1043,7 @@ function AfterFBLogIn($pUsername, $pPassword, &$pageObject = null)
 		." where ".$connection->addFieldWrappers($cUserNameField)."=".$strUsername."";
 
  	$data = $connection->query( $strSQL )->fetchAssoc();
-	if( count($data) )
+	if( count($data ?? array()) )
 	{
 		$logged = true;
 		$pDisplayUsername = $data[ $cDisplayNameField ] != '' ? $data[ $cDisplayNameField ] : $sUsername;
@@ -1319,7 +1319,7 @@ function prepare_for_db($field, $value, $controltype = "", $postfilename = "", $
 		else if($dformat == EDIT_DATE_DD || $dformat == EDIT_DATE_DD_INLINE || $dformat == EDIT_DATE_DD_DP)
 		{
 			$a = explode("-",$value);
-			if(count($a) < 3)
+			if(count($a ?? array()) < 3)
 				return "";
 			else
 			{
@@ -1368,7 +1368,7 @@ function DeleteUploadedFiles($pSet, $deleted_values)
 				return;
 
 			$filesArray = my_json_decode($value);
-			if(!is_array($filesArray) || count($filesArray) == 0)
+			if(!is_array($filesArray) || count($filesArray ?? array()) == 0)
 			{
 				$filesArray = array(array("name" => $pSet->getUploadFolder($field).$value));
 				if($pSet->getCreateThumbnail($field))
@@ -1546,15 +1546,15 @@ function getValForTimePicker($type,$value,$locale)
 	if(IsDateFieldType($type))
 	{
 		$dbtime = db2time($value);
-		if(count($dbtime))
+		if(count($dbtime ?? array()))
 			$val = format_datetime_custom($dbtime, $locale);
 	}
 	else
 	{
 		$arr = parsenumbers($value);
-		if(count($arr))
+		if(count($arr ?? array()))
 		{
-			while(count($arr)<3)
+			while(count($arr ?? array())<3)
 				$arr[] = 0;
 			$dbtime = array(0, 0, 0, $arr[0], $arr[1], $arr[2]);
 			$val = format_datetime_custom($dbtime, $locale);
@@ -1652,7 +1652,7 @@ function checkpassword($pwd)
 
 		$cUnique[$c] = 1;
 	}
-	if(count($cUnique)<4)
+	if(count($cUnique ?? array())<4)
 		return false;
 	if($cDigit<2)
 		return false;
@@ -1999,7 +1999,7 @@ function displayDetailsOn($table,$page)
 		$key="previewOnView";
 	else
 		$key="previewOnList";
-	for($i=0;$i<count($detailsTablesData[$table]);$i++)
+	for($i=0;$i<count($detailsTablesData[$table] ?? array());$i++)
 	{
 		if($detailsTablesData[$table][$i][$key])
 			return true;
@@ -2033,7 +2033,7 @@ function DoUpdateRecordSQL( $pageObject )
 	$evalues = $pageObject->getNewRecordData();
 	$blobfields = $pageObject->getBlobFields();
 
-	if(!count($evalues))
+	if(!count($evalues ?? array()))
 		return true;
 
 	$strSQL = "update ".$pageObject->connection->addTableWrappers($table)." set ";
@@ -2352,7 +2352,7 @@ function isIE8()
 {
 	$matches = "";
 	preg_match('/MSIE (.*?);/', $_SERVER['HTTP_USER_AGENT'], $matches);
-	return (count($matches)>1 && $matches[1]<=8);
+	return (count($matches ?? array())>1 && $matches[1]<=8);
 }
 
 /**
@@ -2482,7 +2482,7 @@ function generatePassword($length)
 function securityCheckFileName($fileName)
 {
 	$maliciousStrings = array("../", "..\\");
-	for($i = 0; $i < count($maliciousStrings); $i++)
+	for($i = 0; $i < count($maliciousStrings ?? array()); $i++)
 	{
 		while(strpos($fileName, $maliciousStrings[$i]) !== FALSE)
 		{
@@ -2852,14 +2852,14 @@ function GetKeysArray($arr, $pageObject, $searchId = false)
 {
 	$keyfields = $pageObject->pSet->GetTableKeys();
 	$aKeys = array();
-    if(count($keyfields))
+    if(count($keyfields ?? array()))
     {
     	foreach ($keyfields as $kfield)
 		{
     		if(array_key_exists($kfield, $arr))
     			$aKeys[$kfield] = $arr[$kfield];
 	    }
-		if(count($aKeys) == 0 && $searchId)
+		if(count($aKeys ?? array()) == 0 && $searchId)
 	    {
 	    	$lastId = $pageObject->connection->getInsertedId();
 	    	if($lastId > 0)
@@ -2931,7 +2931,7 @@ function PrepareForExcel($ret)
 
 function countTotals(&$totals, $totalsFields, $data)
 {
-	for($i = 0; $i < count($totalsFields); $i ++)
+	for($i = 0; $i < count($totalsFields ?? array()); $i ++)
 	{
 		if($totalsFields[$i]['totalsType'] == 'COUNT')
 			$totals[$totalsFields[$i]['fName']]["value"] += ($data[$totalsFields[$i]['fName']]!= "");
@@ -3334,15 +3334,15 @@ function xt_buildeditcontrol(&$params)
 		$id = $params["id"];
 	
 	$validate = array();
-	if(count(@$params["validate"]))
+	if(count(@$params["validate"] ?? array()))
 		$validate = @$params["validate"];
 	
 	$additionalCtrlParams = array();
-	if(count(@$params["additionalCtrlParams"]))
+	if(count(@$params["additionalCtrlParams"] ?? array()))
 		$additionalCtrlParams = @$params["additionalCtrlParams"];
 	
 	$extraParams = array();
-	if( count(@$params["extraParams"]) )
+	if( count(@$params["extraParams"] ?? array()) )
 		$extraParams = @$params["extraParams"];	
 	
 	$pageObj->getControl($field, $id, $extraParams)->buildControl(@$params["value"], $mode, $fieldNum, $validate, $additionalCtrlParams, $data);

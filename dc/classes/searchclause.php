@@ -166,7 +166,7 @@ class SearchClause
 	 */
 	function buildItegratedWhere($fieldsArr, $editControls = null) 
 	{
-		if (!count($fieldsArr))
+		if (!count($fieldsArr ?? array()))
 			return '';
 		
 		if(is_null($editControls))
@@ -217,7 +217,7 @@ class SearchClause
 					foreach($simpleSrchArr as $ind => $simpleSrchItem)
 					{
 						$sWhere = '';
-						for($i = 0; $i < count($this->searchFieldsArr); $i++)
+						for($i = 0; $i < count($this->searchFieldsArr ?? array()); $i++)
 						{
 							if (in_array($this->searchFieldsArr[$i], $fieldsArr) &&
 								in_array($this->searchFieldsArr[$i], $this->googleLikeFields))
@@ -237,7 +237,7 @@ class SearchClause
 								}
 							}
 						}
-						if(count($simpleSrchArr) == 1)
+						if(count($simpleSrchArr ?? array()) == 1)
 							$resWhereArr[] = $sWhere;
 						elseif( $sWhere )
 							$resWhereArr[] = "(".$sWhere.")";
@@ -250,7 +250,7 @@ class SearchClause
 		$resWhere = whereAdd('', $sWhere);
 		// if there are fields for build advanced where
 		$sWhere = '';
-		if (count($srchFields))
+		if (count($srchFields ?? array()))
 		{
 			// prepare vars
 			$sWhere = $srchCriteriaCombineType=="and" ? "(1=1" : "(1=0";
@@ -411,7 +411,7 @@ class SearchClause
 			
 			$fValue = $this->searchUnEscape( $filter[2] );
 			$fValues = $this->getUnescapedFValues( $fValue );
-			$parentValuesAdded = count($fValues) > 1;
+			$parentValuesAdded = count($fValues ?? array()) > 1;
 			$fValue = $parentValuesAdded ? $fValues[0] : $fValue;	
 			$parentValues = $parentValuesAdded ? array_slice($fValues, 1) : array();
 			
@@ -501,7 +501,7 @@ class SearchClause
 		{
 			case 'interval':
 				$intervalData = $pSet->getFilterIntervalDatabyIndex($fName, $fValue);
-				if( !count($intervalData) )
+				if( !count($intervalData ?? array()) )
 					return "";
 				
 				include_once getabspath("classes/controls/FilterControl.php");	
@@ -509,7 +509,7 @@ class SearchClause
 				return FilterIntervalList::getIntervalFilterWhere($fName, $intervalData, $pSet, $this->cipherer, $this->tName, $connection);
 
 			case 'equals':
-				if( !count($parentValues) )
+				if( !count($parentValues ?? array()) )
 					return $fullFieldName."=".$this->cipherer->MakeDBValue($fName, $fValue, "", true);
 				
 				$wheres = array();
@@ -650,7 +650,7 @@ class SearchClause
 		
 		foreach ($searchFieldsArr as $searchItemArr) 
 		{
-			if( count($searchItemArr) < 2 )
+			if( count($searchItemArr ?? array()) < 2 )
 				continue;
 
 			$fName = $this->searchUnEscape($searchItemArr[0]);
@@ -680,7 +680,7 @@ class SearchClause
 		}
 		
 		// process srch panel attrs, better then use coockies. 
-		$this->_where[$this->sessionPrefix."_srchOptShowStatus"]= postvalue('srchOptShowStatus')==='1';// || count($this->_where[$this->sessionPrefix."_srchFields"])>0;
+		$this->_where[$this->sessionPrefix."_srchOptShowStatus"]= postvalue('srchOptShowStatus')==='1';// || count($this->_where[$this->sessionPrefix."_srchFields"] ?? array())>0;
 		$this->_where[$this->sessionPrefix."_ctrlTypeComboStatus"]= postvalue('ctrlTypeComboStatus')==='1';
 		$this->_where[$this->sessionPrefix."srchWinShowStatus"]= postvalue('srchWinShowStatus')==='1';
 		
@@ -948,7 +948,7 @@ class SearchClause
 		}	
 		
 		// process srch panel attrs, better then use coockies. 
-		$this->_where[$this->sessionPrefix."_srchOptShowStatus"]= postvalue('srchOptShowStatus')==='1';// || count($this->_where[$this->sessionPrefix."_srchFields"])>0;
+		$this->_where[$this->sessionPrefix."_srchOptShowStatus"]= postvalue('srchOptShowStatus')==='1';// || count($this->_where[$this->sessionPrefix."_srchFields"] ?? array())>0;
 		$this->_where[$this->sessionPrefix."_ctrlTypeComboStatus"]= postvalue('ctrlTypeComboStatus')==='1';
 		$this->_where[$this->sessionPrefix."srchWinShowStatus"]= postvalue('srchWinShowStatus')==='1';
 	}
@@ -1037,7 +1037,7 @@ class SearchClause
 		if( @$_REQUEST["goto"] || @$_REQUEST["orderby"] )
 			return true;
 		
-		if( !count($this->searchParams) ) 
+		if( !count($this->searchParams ?? array()) ) 
 			return false;
 			
 		if( @$_REQUEST["q"] != $this->searchParams["q"] || @$_REQUEST["qs"] != $this->searchParams["qs"] || @$_REQUEST["f"] != $this->searchParams["f"])
@@ -1080,7 +1080,7 @@ class SearchClause
 	*/
 	function applyWhere(&$sql, $simpleFieldsArr, $aggFieldsArr, $editControls)
 	{
-		if (!count($simpleFieldsArr) && !count($aggFieldsArr)){
+		if (!count($simpleFieldsArr ?? array()) && !count($aggFieldsArr ?? array())){
 			return $sql;
 		}
 		
@@ -1140,7 +1140,7 @@ class SearchClause
 	
 	function getUsedCtrlsCount() {
 		if ($this->_where[$this->sessionPrefix."_srchFields"]){
-			return count($this->_where[$this->sessionPrefix."_srchFields"]);
+			return count($this->_where[$this->sessionPrefix."_srchFields"] ?? array());
 		}else{
 			return 0;
 		}
@@ -1165,7 +1165,7 @@ class SearchClause
 	 * @return array
 	 */
 	function getSrchPanelAttrs(){
-		return array('srchOptShowStatus' => ($this->_where[$this->sessionPrefix."_srchOptShowStatus"] || count($this->panelSearchFields)),
+		return array('srchOptShowStatus' => ($this->_where[$this->sessionPrefix."_srchOptShowStatus"] || count($this->panelSearchFields ?? array())),
 					 'ctrlTypeComboStatus' => $this->_where[$this->sessionPrefix."_ctrlTypeComboStatus"],
 					 'srchWinShowStatus' => $this->_where[$this->sessionPrefix."srchWinShowStatus"]
 		);
@@ -1249,7 +1249,7 @@ class SearchClause
 		else
 			$simpleSearch['value'] = $this->googleLikeParseString($this->_where[$this->sessionPrefix."_simpleSrch"]);
 			
-		if( isset($simpleSearch['value']) && count($simpleSearch['value']) && (!$simpleSearch['fname'] || $simpleSearch['fname'] == $fname) )
+		if( isset($simpleSearch['value']) && count($simpleSearch['value'] ?? array()) && (!$simpleSearch['fname'] || $simpleSearch['fname'] == $fname) )
 		{
 			foreach($simpleSearch['value'] as $simpleSearchValue)
 			{
@@ -1370,7 +1370,7 @@ class SearchClause
 			}
 		}
 		
-		if(count($searchWordArr))
+		if(count($searchWordArr ?? array()))
 		{
 			return array("searchWords" => $searchWordArr, "searchOpt" => $searchOpt);
 		}
@@ -1411,7 +1411,7 @@ class SearchClause
 		if( $this->_where[$this->sessionPrefix."_srchCriteriaCombineType"] == "or" )
 			return "or";	
 		
-		if( $this->simpleSearchActive && !count($this->_where[$this->sessionPrefix."_srchFields"]) )
+		if( $this->simpleSearchActive && !count($this->_where[$this->sessionPrefix."_srchFields"] ?? array()) )
 			return "or";
 		
 		return "and";

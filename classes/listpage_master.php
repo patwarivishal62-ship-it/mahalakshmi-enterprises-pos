@@ -39,7 +39,7 @@ class ListPage_Master extends ListPage
 	}
 	public function preparePage() 
 	{
-		if( !$this->masterRecordData || !count($this->masterRecordData) )
+		if( !$this->masterRecordData || !count($this->masterRecordData ?? array()) )
 			return;
 		
 		$this->xt->assign("pagetitlelabel", $this->getPageTitle( $this->pageType, GoodFieldName($this->tName), $this->masterRecordData ));	
@@ -48,7 +48,7 @@ class ListPage_Master extends ListPage
 		$keylink = "";
 
 				
-		for($i = 0; $i < count($tKeys); $i ++) {
+		for($i = 0; $i < count($tKeys ?? array()); $i ++) {
 			$keylink.= "&key".($i + 1)."=".runner_htmlspecialchars(rawurlencode(@$this->masterRecordData[$tKeys[$i]]));
 		}
 		
@@ -67,7 +67,7 @@ class ListPage_Master extends ListPage
 	}
 	public function showMaster( $params ) 
 	{
-		if( !$this->masterRecordData || !count($this->masterRecordData) )
+		if( !$this->masterRecordData || !count($this->masterRecordData ?? array()) )
 			return;
 		
 		$this->xt->assign( "masterlist_title", false );

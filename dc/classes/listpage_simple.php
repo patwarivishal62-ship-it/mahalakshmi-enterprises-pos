@@ -48,7 +48,7 @@ class ListPage_Simple extends ListPage
 			$this->xt->displayBrickHidden("vdetails_found");
 		}
 		
-		if( $searchPermis && count($this->arrRecsPerPage))
+		if( $searchPermis && count($this->arrRecsPerPage ?? array()))
 		{
 			$this->xt->assign("recordspp_block", true);
 			$this->createPerPage();
@@ -72,7 +72,7 @@ class ListPage_Simple extends ListPage
 		
 		$advSearchPargeFields = $this->pSetEdit->getAdvSearchFields();		
 		$this->xt->assign("moreButtons", $exportPermis && ($this->pSet->hasExportPage() || $this->pSet->hasPrintPage()) || $this->permis[$this->tName]['import'] && $this->pSet->hasImportPage() 
-			|| $searchPermis && count($advSearchPargeFields) > 0 );
+			|| $searchPermis && count($advSearchPargeFields ?? array()) > 0 );
 		$this->xt->assign("widhtSelected", $exportPermis || $this->permis[$this->tName]['edit'] || $this->permis[$this->tName]['delete']);
 		
 		//export selected link and attr
@@ -173,7 +173,7 @@ class ListPage_Simple extends ListPage
 		
 		//for list icons instead of list links
 		$this->assignListIconsColumn($editPermis, $addPermis, $searchPermis);
-		for($i = 0; $i < count($this->allDetailsTablesArr); $i ++) 
+		for($i = 0; $i < count($this->allDetailsTablesArr ?? array()); $i ++) 
 		{
 			$permis =($this->permis[$this->allDetailsTablesArr[$i]['dDataSourceTable']]['add'] || $this->permis[$this->allDetailsTablesArr[$i]['dDataSourceTable']]['search']);
 			if($permis)
@@ -215,7 +215,7 @@ class ListPage_Simple extends ListPage
 		$panelSearchFields = array();
 		$allSearchFields = $this->pSet->getAllSearchFields();
 		
-		for($i=0; $i<count($allSearchFields); $i++)
+		for($i=0; $i<count($allSearchFields ?? array()); $i++)
 		{
 			if( !$this->matchWithDetailKeys($allSearchFields[$i]) )
 				$panelSearchFields[] = $allSearchFields[$i];

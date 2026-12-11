@@ -44,7 +44,7 @@ class DateField extends DateTimeControl
 		$tvalue = $value;
 			
 		$time = db2time($tvalue);
-		if(!count($time))
+		if(!count($time ?? array()))
 			$time = array(0, 0, 0, 0, 0, 0);
 		
 		$dp = 0;

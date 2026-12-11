@@ -73,7 +73,7 @@ function ExportExcelRecord($arrdata, $datatype, $numberRow, $objPHPExcel,$pageOb
 		elseif($datatype[$field] == "file")
 		{
 			$arr = my_json_decode($row[$field]);
-			if(count($arr) == 0)
+			if(count($arr ?? array()) == 0)
 			{
 				$data = PHPExcel_Shared_String::ConvertEncoding($data, 'UTF-8', $cCharset);
 				if($data == "<img src=\"images/no_image.gif\" />")

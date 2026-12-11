@@ -251,7 +251,7 @@ class ListPage_Lookup extends ListPage_Embed
 				$addedInlineAddContainer = true;
 			}
 			
-			for($i = 0; $i < count($this->allDetailsTablesArr); $i ++) 
+			for($i = 0; $i < count($this->allDetailsTablesArr ?? array()); $i ++) 
 			{
 				//detail tables
 				$dDataSourceTable = $this->allDetailsTablesArr[$i]['dDataSourceTable'];
@@ -271,7 +271,7 @@ class ListPage_Lookup extends ListPage_Embed
 			}
 			
 			$this->addSpansForGridCells('add', $record);
-			for($i = 0; $i < count($this->listFields); $i ++) 
+			for($i = 0; $i < count($this->listFields ?? array()); $i ++) 
 			{
 				$field = $this->listFields[$i]['fName'];
 				$gFieldName = GoodFieldName( $field );				
@@ -382,16 +382,16 @@ class ListPage_Lookup extends ListPage_Embed
 			$arWhereClause[] = whereAdd($this->strWhereClause, $this->getFieldSQLDecrypt($this->categoryField) . "=" . $lookupValue);
 		}
 		
-		if(count($arWhereClause) > 1)
+		if(count($arWhereClause ?? array()) > 1)
 			$this->strWhereClause = "(".implode(" OR ", $arWhereClause).")";
-		elseif(count($arWhereClause) == 1)
+		elseif(count($arWhereClause ?? array()) == 1)
 			$this->strWhereClause = $arWhereClause[0];
 		
 		if(strlen($this->strLookupWhere))
 			$this->strWhereClause = whereAdd($this->strWhereClause,$this->strLookupWhere);
 		
 		// add 1=0 if parent control contain empty value and no search used	
-		if($this->mainPSet->useCategory($this->mainField) && postvalue('editMode') != MODE_SEARCH && !count($this->lookupCategory)/* && !$this->searchClauseObj->isUsedSrch()*/)
+		if($this->mainPSet->useCategory($this->mainField) && postvalue('editMode') != MODE_SEARCH && !count($this->lookupCategory ?? array())/* && !$this->searchClauseObj->isUsedSrch()*/)
 			$this->strWhereClause = whereAdd($this->strWhereClause, "1=0");
 	}
 	

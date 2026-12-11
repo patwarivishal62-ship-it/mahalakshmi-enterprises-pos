@@ -109,7 +109,7 @@ class paramsLogger
 		if( $this->cookie )	
 			$wheres[] = $this->dbCookieFieldName."=".$this->connection->prepareString( $this->cookie );
 		
-		if( !count( $wheres ) )
+		if( !count($wheres ?? array()) )
 			return "1=0";
 
 		$typeWhere = "1=1";

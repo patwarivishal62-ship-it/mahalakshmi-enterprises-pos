@@ -729,7 +729,7 @@ $mlang_charsets["English"]="Windows-1252";;
 		$quickjump = false;
 		$horizontal = false;
 		
-		if(count($menuparams))
+		if(count($menuparams ?? array()))
 		{
 			if($menuparams[0]=="horizontal")
 				$horizontal = true;
@@ -779,7 +779,7 @@ $mlang_charsets["English"]="Windows-1252";;
 				$countLinks++;
 			if ($val->showAsGroup)
 			{
-				if (count($val->children))
+				if (count($val->children ?? array()))
 					$showMenuCollapseExpandAll = true;
 				$countGroups++;
 			}
@@ -853,15 +853,15 @@ function xt_buildeditcontrol(&$params)
 		$id = $params["id"];
 	
 	$validate = array();
-	if(count(@$params["validate"]))
+	if(count(@$params["validate"] ?? array()))
 		$validate = @$params["validate"];
 	
 	$additionalCtrlParams = array();
-	if(count(@$params["additionalCtrlParams"]))
+	if(count(@$params["additionalCtrlParams"] ?? array()))
 		$additionalCtrlParams = @$params["additionalCtrlParams"];
 	
 	$extraParams = array();
-	if( count(@$params["extraParams"]) )
+	if( count(@$params["extraParams"] ?? array()) )
 		$extraParams = @$params["extraParams"];	
 	
 	$pageObj->getControl($field, $id, $extraParams)->buildControl(@$params["value"], $mode, $fieldNum, $validate, $additionalCtrlParams, $data);

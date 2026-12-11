@@ -72,7 +72,7 @@ class ViewHTMLField extends ViewControl
 		{	
 			$searchWordParts = preg_split($tagPattern, $searchWord);
 		
-			if( count($searchWordParts) == 1 )
+			if( count($searchWordParts ?? array()) == 1 )
 			{
 				$res = "";
 				$highlighted = false;
@@ -167,7 +167,7 @@ class ViewHTMLField extends ViewControl
 		}
 			
 		$keys = array_keys($tags, $tagName);
-		if( !count($keys) ) 
+		if( !count($keys ?? array()) ) 
 			$data['removeTag'] = true;
 		else	
 			//pop all elements upto the preceeding element of the openin tag

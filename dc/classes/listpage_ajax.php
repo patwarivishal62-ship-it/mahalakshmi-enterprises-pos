@@ -33,7 +33,7 @@ class ListPage_Ajax extends ListPage_Simple
 			$this->xt->displayBrickHidden("recordcontrol");
 	
 		$advSearchPargeFields = $this->pSetEdit->getAdvSearchFields();
-		$this->xt->assign("moreButtons", $exportPermis || $this->permis[$this->tName]['import'] || $searchPermis && count($advSearchPargeFields) > 0 );
+		$this->xt->assign("moreButtons", $exportPermis || $this->permis[$this->tName]['import'] || $searchPermis && count($advSearchPargeFields ?? array()) > 0 );
 		$this->xt->assign("widhtSelected", $exportPermis || $this->permis[$this->tName]['edit'] || $this->permis[$this->tName]['delete']);
 	
 		//export selected link and attr	
@@ -49,8 +49,8 @@ class ListPage_Ajax extends ListPage_Simple
 		$this->saveAllLinkAttrs();
 		$this->selectAllLinkAttrs();	
 		
-		//$this->xt->assign("recordspp_block", $searchPermis && count($this->arrRecsPerPage) && $this->rowsFound );
-		if($searchPermis && count($this->arrRecsPerPage) && $this->rowsFound)
+		//$this->xt->assign("recordspp_block", $searchPermis && count($this->arrRecsPerPage ?? array()) && $this->rowsFound );
+		if($searchPermis && count($this->arrRecsPerPage ?? array()) && $this->rowsFound)
 		{
 			$this->xt->assign("recordspp_block", true );
 			$this->createPerPage();

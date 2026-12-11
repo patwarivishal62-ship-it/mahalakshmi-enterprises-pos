@@ -99,7 +99,7 @@ class ViewFileDownloadField extends ViewFileField
 	public function getFileSizeAndUnits($size, $deepLevel = 0)
 	{
 		$shrinkedSize = $size / 1024;
-		if($shrinkedSize > 1024 && $deepLevel < count($this->sizeUnits) - 1)
+		if($shrinkedSize > 1024 && $deepLevel < count($this->sizeUnits ?? array()) - 1)
 			return $this->getFileSizeAndUnits($shrinkedSize, $deepLevel + 1);
 		return array("size" => $shrinkedSize, "unitIndex" => $deepLevel);
 	}

@@ -57,7 +57,7 @@ class ListPage_DPDash extends ListPage_Dashboard
 	function processMasterKeyValue() 
 	{
 		parent::processMasterKeyValue();
-		for($i = 1; $i <= count($this->masterKeysReq); $i++)
+		for($i = 1; $i <= count($this->masterKeysReq ?? array()); $i++)
 			$this->dpMasterKey[] = $this->masterKeysReq[$i];
 	}
 	
@@ -67,7 +67,7 @@ class ListPage_DPDash extends ListPage_Dashboard
 	function getStrMasterKey()
 	{
 		$strkey = array();
-		for($i = 0; $i < count($this->dpMasterKey); $i++)
+		for($i = 0; $i < count($this->dpMasterKey ?? array()); $i++)
 		{
 			$strkey[$i] = $this->dpMasterKey[$i];
 		}

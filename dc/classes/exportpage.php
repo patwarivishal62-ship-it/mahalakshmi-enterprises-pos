@@ -336,7 +336,7 @@ class ExportPage extends RunnerPage
 				$row = $this->cipherer->DecryptFetchedArray( $this->connection->fetch_array( $rs ) );
 		}
 		
-		if( count($totalFieldsData) )
+		if( count($totalFieldsData ?? array()) )
 		{
 			echo "<tr>";
 			foreach( $totalFieldsData as $data )

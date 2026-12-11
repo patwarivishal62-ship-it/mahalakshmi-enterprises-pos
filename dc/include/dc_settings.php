@@ -101,7 +101,7 @@ if(mlang_getcurrentlang()=="English")
 	$fieldToolTipsdc["English"]["gstin_no"] = "";
 	$fieldLabelsdc["English"]["transporter"] = "Transporter";
 	$fieldToolTipsdc["English"]["transporter"] = "";
-	if (count($fieldToolTipsdc["English"]))
+	if (count($fieldToolTipsdc["English"] ?? array()))
 		$tdatadc[".isUseToolTips"] = true;
 }
 if(mlang_getcurrentlang()=="")
@@ -111,7 +111,7 @@ if(mlang_getcurrentlang()=="")
 	$pageTitlesdc[""] = array();
 	$fieldLabelsdc[""]["id"] = "Id";
 	$fieldToolTipsdc[""]["id"] = "";
-	if (count($fieldToolTipsdc[""]))
+	if (count($fieldToolTipsdc[""] ?? array()))
 		$tdatadc[".isUseToolTips"] = true;
 }
 	

@@ -40,7 +40,7 @@ class EditSelectedPage extends EditPage
 		foreach( $this->selection as $s )
 		{
 			$arr = explode("&", refine($s));
-			if( count($arr) != count($this->keyFields) )
+			if( count($arr ?? array()) != count($this->keyFields ?? array()) )
 				continue;
 			
 			foreach($arr as $i => $v)
@@ -355,11 +355,11 @@ class EditSelectedPage extends EditPage
 			$returnJSON['nonEditable'] = true;
 
 		$dmapIconsData = $this->getDashMapsIconsData( $data );
-		if( count( $dmapIconsData ) )
+		if( count($dmapIconsData ?? array()) )
 			$returnJSON['mapIconsData'] = $dmapIconsData;	
 
 		$fieldsIconsData = $this->getFieldMapIconsData( $data );
-		if( count( $fieldsIconsData ) )
+		if( count($fieldsIconsData ?? array()) )
 			$returnJSON['fieldsMapIconsData'] = $fieldsIconsData;
 			
 		return $returnJSON;
@@ -526,7 +526,7 @@ class EditSelectedPage extends EditPage
 
 		$strWhereClause = "";
 		
-		if( count( $this->keyFields ) == 1 ) {
+		if( count($this->keyFields ?? array()) == 1 ) {
 			$selectionDecrypted = array();
 			foreach( $this->selection as $s )
 			{

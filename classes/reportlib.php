@@ -131,7 +131,7 @@ class ReportField
 	{
 		$ret = false;
 		$out = array();
-		for($nCnt = 0; $nCnt < count($range); $nCnt++)
+		for($nCnt = 0; $nCnt < count($range ?? array()); $nCnt++)
 		{
 			$b = false;
 			if($range[$nCnt] === null)
@@ -230,12 +230,12 @@ class ReportNumericField extends ReportField
 		$ssql = $this->getStringSql();
 		$hasNull = $this->cutNull($groups);
 
-		if(count($groups) > 0)
+		if(count($groups ?? array()) > 0)
 		{
 			$lt = '';
 			$gt = '';
 			$this->getLtGt($lt, $gt);
-			$ret = '('.$ssql.$gt.$groups[0].' AND '.$ssql.$lt.$groups[count($groups) - 1].')';
+			$ret = '('.$ssql.$gt.$groups[0].' AND '.$ssql.$lt.$groups[count($groups ?? array()) - 1].')';
 		}
 
 		if($hasNull)
@@ -323,7 +323,7 @@ class ReportCharField extends ReportField
 		$ssql = $this->getStringSql();
 		$hasNull = $this->cutNull($groups);
 
-		if(count($groups) > 0)
+		if(count($groups ?? array()) > 0)
 		{
 			$gr = array();
 			foreach($groups as $g)
@@ -334,7 +334,7 @@ class ReportCharField extends ReportField
 			$this->getLtGt($lt, $gt);
 
 			$ret = "(".$ssql.$gt.$this->_connection->prepareString( $groups[0] )
-				." AND ".$ssql.$lt.$this->_connection->prepareString($groups[count($groups) - 1]).")";
+				." AND ".$ssql.$lt.$this->_connection->prepareString($groups[count($groups ?? array()) - 1]).")";
 		}
 
 		if($hasNull)
@@ -433,7 +433,7 @@ class ReportDateField extends ReportField
 		{
 			$grp = $this->getSqlList();
 
-			for($nCnt = 0; $nCnt < count($grp); $nCnt ++)
+			for($nCnt = 0; $nCnt < count($grp ?? array()); $nCnt ++)
 			{
 				$grp[$nCnt] .=  ' as ' . cached_ffn($this->_alias.($nCnt + $this->_start));
 			}
@@ -485,7 +485,7 @@ class ReportDateField extends ReportField
 		$ret = '';
 		$hasNull = $this->cutNull($groups, true);
 
-		if(count($groups) > 0)
+		if(count($groups ?? array()) > 0)
 		{
 			$lt = '';
 			$gt = '';
@@ -495,19 +495,19 @@ class ReportDateField extends ReportField
 				$this->getLtGt($lt, $gt);
 
 				$ret = '('.cached_ffn($this->_name).' '.$gt.' '.$this->_connection->addDateQuotes($groups[0]).
-					' AND '.cached_ffn($this->_name).' '.$lt.' '.$this->_connection->addDateQuotes($groups[count($groups)-1]).')';
+					' AND '.cached_ffn($this->_name).' '.$lt.' '.$this->_connection->addDateQuotes($groups[count($groups ?? array())-1]).')';
 			}
 			else
 			{
-				if($groups[0]['MIN'] <= $groups[count($groups) - 1]['MAX'])
+				if($groups[0]['MIN'] <= $groups[count($groups ?? array()) - 1]['MAX'])
 				{
 					$ret = '('.cached_ffn($this->_name).' >= '.$this->_connection->addDateQuotes($groups[0]['MIN']).
-						' AND '.cached_ffn($this->_name).' <= '.$this->_connection->addDateQuotes($groups[count($groups)-1]['MAX']).')';
+						' AND '.cached_ffn($this->_name).' <= '.$this->_connection->addDateQuotes($groups[count($groups ?? array())-1]['MAX']).')';
 				}
 				else
 				{
 					$ret = '('.cached_ffn($this->_name).' <= '.$this->_connection->addDateQuotes($groups[0]['MAX']).
-						' AND '.cached_ffn($this->_name).' >= '.$this->_connection->addDateQuotes($groups[count($groups)-1]['MIN']).')';
+						' AND '.cached_ffn($this->_name).' >= '.$this->_connection->addDateQuotes($groups[count($groups ?? array())-1]['MIN']).')';
 				}
 			}
 		}
@@ -662,7 +662,7 @@ class ReportDateField extends ReportField
 	{
 		$ret = false;
 		$out = array();
-		for($nCnt = 0; $nCnt < count($range); $nCnt++)
+		for($nCnt = 0; $nCnt < count($range ?? array()); $nCnt++)
 		{
 			$b = false;
 			if($range[$nCnt] === null)
@@ -903,9 +903,9 @@ class SQLStatement
 
 		$fields = array();
 
-        for($i=0; $i<count($this->repGroupFields); $i++)
+        for($i=0; $i<count($this->repGroupFields ?? array()); $i++)
         {
-	        for($j=0; $j<count($this->fieldsArr); $j++)
+	        for($j=0; $j<count($this->fieldsArr ?? array()); $j++)
 	        {
 		        if ($this->repGroupFields[$i]['strGroupField'] == $this->fieldsArr[$j]['name'])
 		        {
@@ -940,7 +940,7 @@ class SQLStatement
 					}elseif ($this->repLayout == REPORT_BLOCK){
 						$add['rowsinheader'] = 0;
 					}elseif ($this->repLayout == REPORT_OUTLINE || $this->repLayout == REPORT_ALIGN){
-						if ($j == count($this->fieldsArr)-1)
+						if ($j == count($this->fieldsArr ?? array())-1)
 						{
 							$add['rowsinheader'] = 2;
 						}else{
@@ -955,7 +955,7 @@ class SQLStatement
 			}
         }
 
-		$this->_hasGroups = count($fields) > 0;
+		$this->_hasGroups = count($fields ?? array()) > 0;
 
 		foreach($fields as $field)
 		{
@@ -984,9 +984,9 @@ class SQLStatement
 				$order_out []= cached_ffn('originalorder'.$o[0]).' '.$o[1];
 				$groupField = false;
 
-				for($i=0; $i<count($this->repGroupFields); $i++)
+				for($i=0; $i<count($this->repGroupFields ?? array()); $i++)
 	        	{
-			        for($j=0; $j<count($this->fieldsArr); $j++)
+			        for($j=0; $j<count($this->fieldsArr ?? array()); $j++)
 			        {
 				        if ($this->repGroupFields[$i]['strGroupField'] == $this->fieldsArr[$j]['name'])
 				        {
@@ -1009,7 +1009,7 @@ class SQLStatement
 			$this->_order_old = join(', ', $order_old);
 		}
 
-        for($i=0; $i<count($this->fieldsArr); $i++)
+        for($i=0; $i<count($this->fieldsArr ?? array()); $i++)
         {
 			if ($this->fieldsArr[$i]['totalMax'])
 			{
@@ -1069,7 +1069,7 @@ class SQLStatement
 	function setRecordBasedRequest($recordBasedRequest)
 	{
 		$this->_recordBasedRequest = $recordBasedRequest;
-		for($nCnt = 0; $nCnt < count($this->_fields); $nCnt++)
+		for($nCnt = 0; $nCnt < count($this->_fields ?? array()); $nCnt++)
 			$this->_fields[$nCnt]->_recordBasedRequest = $recordBasedRequest;
 	}
 
@@ -1126,11 +1126,11 @@ class SQLStatement
 			$o []= $this->_fields[0]->getOrderSql();
 		}
 
-		if(count($s))
+		if(count($s ?? array()))
 			$hsql['select'] []= join(', ', $s);
-		if(count($g))
+		if(count($g ?? array()))
 			$hsql['groupby'] []= join(', ', $g);
-		if(count($o) && $doorder)
+		if(count($o ?? array()) && $doorder)
 			$hsql['orderby'] = join(', ', $o);
 
 		if($this->_limitLevel == 1 && !$donotlimit)
@@ -1149,7 +1149,7 @@ class SQLStatement
 	{
 		$hsql = array();
 		$hsql['select'] []= 'count(1) as '.cached_ffn('countField');
-		if(count($this->_aggregates))
+		if(count($this->_aggregates ?? array()))
 			$hsql['select'] []= join(', ', $this->_aggregates);
 		return $this->buildsql($hsql);
 	}
@@ -1165,7 +1165,7 @@ class SQLStatement
 			$o = array();
 			foreach($this->_fields as $f)
 				$o []= $f->getOrderSql();
-			if(count($o))
+			if(count($o ?? array()))
 				$hsql['orderby'] = join(', ', $o);
 		}
 		else
@@ -1176,7 +1176,7 @@ class SQLStatement
 			}
 			else
 			{
-				if(count($this->_aggregates))
+				if(count($this->_aggregates ?? array()))
 					$hsql['select'] []= join(', ', $this->_aggregates);
 			}
 
@@ -1197,24 +1197,24 @@ class SQLStatement
 				$hsql['select'] []= 'count(1) as '.cached_ffn('countField');
 			}
 
-			if(count($s))
+			if(count($s ?? array()))
 			{
 				$hsql['select'] []= join(', ', $s);
 			}
 
-			if($groups !== null && count($groups))
+			if($groups !== null && count($groups ?? array()))
 			{
 				$where = $this->_fields[0]->getWhereSql($groups);
 				if($where)
 					$hsql['where'] = $where;
 			}
 
-			if(count($g))
+			if(count($g ?? array()))
 			{
 				$hsql['groupby'] = $g;
 			}
 
-			if(count($o))
+			if(count($o ?? array()))
 			{
 				$hsql['orderby'] = join(', ', $o);
 			}
@@ -1238,26 +1238,26 @@ class SQLStatement
 		$this->_skipCount = 0;
 		$ordered = false;
 
-		if(count($hsql) == 0 || $hsql['original'])
+		if(count($hsql ?? array()) == 0 || $hsql['original'])
 		{
 			$sql = $this->getOriginal();
 		}
 		else
 		{
 			$sql = 'SELECT ';
-			if($hsql['select'] && count($hsql['select']) > 0)
+			if($hsql['select'] && count($hsql['select'] ?? array()) > 0)
 				$sql .= join(', ', $hsql['select']);
 			else
 				$sql .= ' * ';
 			$sql .= ' FROM ('.$this->getOriginal($hsql['origorder']).') original';
-			if($hsql['where'] && count($hsql['where']) > 0)
+			if($hsql['where'] && count($hsql['where'] ?? array()) > 0)
 				$sql .= ' WHERE '.$hsql['where'];
-			if($hsql['groupby'] && count($hsql['groupby']) > 0)
+			if($hsql['groupby'] && count($hsql['groupby'] ?? array()) > 0)
 				$sql .= ' GROUP BY '.join(', ', $hsql['groupby']);
 		}
 
 		$osql = '';
-		if($hsql['orderby'] && count($hsql['orderby']) > 0)
+		if($hsql['orderby'] && count($hsql['orderby'] ?? array()) > 0)
 		{
 			$osql .= $hsql['orderby'];
 			$ordered = true;
@@ -1317,7 +1317,7 @@ class SQLStatement
 
 	function setOldAlgorithm($useOldAlgorithm = true)
 	{
-		for($nCnt = 0; $nCnt < count($this->_fields); $nCnt ++)
+		for($nCnt = 0; $nCnt < count($this->_fields ?? array()); $nCnt ++)
 		{
 			$this->_fields[$nCnt]->_oldAlgorithm = $useOldAlgorithm;
 		}
@@ -1406,7 +1406,7 @@ class Summarable
 		if($recordsMode)
 		{
 			//	report is built from raw query results
-			for($i=0; $i<count($this->fieldsArr); $i++)
+			for($i=0; $i<count($this->fieldsArr ?? array()); $i++)
 			{
 				$field = &$this->fieldsArr[$i];
 				$fieldName = $field['name'];
@@ -1460,7 +1460,7 @@ class Summarable
 		else
 		{
 			//	report is built from grouped query results
-			for($i=0; $i<count($this->fieldsArr); $i++)
+			for($i=0; $i<count($this->fieldsArr ?? array()); $i++)
 			{
 				$field = &$this->fieldsArr[$i];
 				if ( !$field['totalMax'] && !$field['totalMin'] && !$field['totalAvg'] && !$field['totalSum'] )
@@ -1538,7 +1538,7 @@ class Summarable
 
 			if(!is_array($summary['summary']))
 				$summary['summary']=array();
-			for($i=0; $i<count($this->fieldsArr); $i++)
+			for($i=0; $i<count($this->fieldsArr ?? array()); $i++)
 			{
 				if(!is_array($summary['summary'][$this->fieldsArr[$i]['name']]))
 					$summary['summary'][$this->fieldsArr[$i]['name']]=array();
@@ -1718,7 +1718,7 @@ class ReportGroups extends Summarable
 				{
 					$groups[] = $this->_sql->getGroup($data);
 				}
-				if(count($groups) < $this->_groupsTotal)
+				if(count($groups ?? array()) < $this->_groupsTotal)
 					$this->_allGroupsUsed = true;
 			}
 
@@ -1733,7 +1733,7 @@ class ReportGroups extends Summarable
 				$this->_allGroupsUsed = false;
 			}
 
-			$this->_countGroups = count($groups);
+			$this->_countGroups = count($groups ?? array());
 
 			return $groups;
 		}
@@ -1910,7 +1910,7 @@ class ReportLogic extends Summarable
 	{
 		if($this->_doPaging)
 		{
-			for($nCnt = 0; $nCnt < count($this->_list); $nCnt++)
+			for($nCnt = 0; $nCnt < count($this->_list ?? array()); $nCnt++)
 			{
 				if(!isset($this->_pages[$nCnt]))
 					$this->_pages[$nCnt]=array();
@@ -1936,7 +1936,7 @@ class ReportLogic extends Summarable
 			$this->_summary = $result;
 		}
 
-		if(0 == count($this->_pages) && count($this->_list) > 0)
+		if(0 == count($this->_pages ?? array()) && count($this->_list ?? array()) > 0)
 			$this->_pages []= $this->_summary;
 	}
 
@@ -1961,7 +1961,7 @@ class ReportLogic extends Summarable
 		{
 			// get array of keys for current record
 			$recordkeys = array();
-			for( $i = 0; $i < count( $this->repGroupFields ); $i++ )
+			for( $i = 0; $i < count($this->repGroupFields ?? array()); $i++ )
       		{
 				$groupIndex = $this->repGroupFields[ $i ][ 'groupOrder' ] - 1;
 				$field = $this->_sql->field( $groupIndex );
@@ -1969,11 +1969,11 @@ class ReportLogic extends Summarable
 			}
 
 			// add empty record for each closed group to hold its summary
-			if( count($this->_groupKeys) > 0 )
+			if( count($this->_groupKeys ?? array()) > 0 )
 			{
 				$changed = false;
 				$nKey = 0;
-				for(; $nKey < count($recordkeys); $nKey ++)
+				for(; $nKey < count($recordkeys ?? array()); $nKey ++)
 				{
 					if($recordkeys[$nKey] != $this->_groupKeys[$nKey])
 					{
@@ -1984,7 +1984,7 @@ class ReportLogic extends Summarable
 				if($changed)
 				{
 					// in reverse order
-					for($nKey2 = count($recordkeys) - 1; $nKey2 >= $nKey; $nKey2 --)
+					for($nKey2 = count($recordkeys ?? array()) - 1; $nKey2 >= $nKey; $nKey2 --)
 					{
 						$emptyRow =& $this->appendRow(array());
 						$field = $this->_sql->field($nKey2);
@@ -2003,7 +2003,7 @@ class ReportLogic extends Summarable
 
 			// find current summary
 			$levels = array();
-			for($i=0;$i<count($this->repGroupFields); $i++)
+			for($i=0;$i<count($this->repGroupFields ?? array()); $i++)
       		{
 				$groupIndex = $this->repGroupFields[$i]['groupOrder'] - 1;
 				$groupKey = $recordkeys[ $groupIndex ];
@@ -2043,7 +2043,7 @@ class ReportLogic extends Summarable
 
 			if($setBegin && $this->repGroupFieldsCount)
 			{
-				for($nCnt = 0; $nCnt < count($levels); $nCnt ++)
+				for($nCnt = 0; $nCnt < count($levels ?? array()); $nCnt ++)
 					if(!isset($levels[$nCnt]['_begin']))
 						$levels[$nCnt]['_begin'] =& $added;
 			}
@@ -2053,7 +2053,7 @@ class ReportLogic extends Summarable
 		{
 			if($this->_doPaging && $rowToAppend)
 			{
-				$nPage = count($this->_list) - 1;
+				$nPage = count($this->_list ?? array()) - 1;
 				if(!isset($this->_pageSummary[$nPage]))
 					$this->_pageSummary[$nPage]["count"]=0;
 
@@ -2066,9 +2066,9 @@ class ReportLogic extends Summarable
 
 	function setFinish()
 	{
-		if(count($this->_groupKeys) > 0)
+		if(count($this->_groupKeys ?? array()) > 0)
 		{
-			for($nKey = count($this->_groupKeys) - 1; $nKey >= 0; $nKey --)
+			for($nKey = count($this->_groupKeys ?? array()) - 1; $nKey >= 0; $nKey --)
 			{
 				$field = $this->_sql->field($nKey);
 				$this->_printRecordCount += $field->_rowsInSummary;
@@ -2091,12 +2091,12 @@ class ReportLogic extends Summarable
 
 
 			$this->_list[$page][] = $row;
-			return $this->_list[$page][count($this->_list[$page]) - 1];
+			return $this->_list[$page][count($this->_list[$page] ?? array()) - 1];
 		}
 		else
 		{
 			$this->_list[] = $row;
-			return $this->_list[count($this->_list) - 1];
+			return $this->_list[count($this->_list ?? array()) - 1];
 		}
 	}
 
@@ -2151,7 +2151,7 @@ class ReportLogic extends Summarable
 		$this->_doPaging = ( $this->_groupsPerPage != 0 );
 
 		$isExistTimeFormatField = false;
-		for($i=0;$i<count($this->fieldsArr); $i++)
+		for($i=0;$i<count($this->fieldsArr ?? array()); $i++)
       	{
       		if ($this->fieldsArr[$i]['viewFormat'] == "Time")
       		{
@@ -2273,7 +2273,7 @@ class ReportLogic extends Summarable
 					$this->pageObject->recId = $nRow;
 					$this->setSummary(true, $data, $this->getFormattedRow($data));
 				}
-				else if(!$this->_fullRequest && count($this->_list) > 0)
+				else if(!$this->_fullRequest && count($this->_list ?? array()) > 0)
 				{
 					// exit loop at the end of visible recordset
 					break;
@@ -2345,21 +2345,21 @@ class Report extends ReportLogic
 		$row =  array('row_data' => true);
 
 		$keylink = "";
-		for($i=0; $i<count($this->tKeyFields); $i++)
+		for($i=0; $i<count($this->tKeyFields ?? array()); $i++)
 		{
 			$keylink .= "&key".($i+1)."=".runner_htmlspecialchars(rawurlencode(@$value[$this->tKeyFields[$i]]));
 		}
 
 		if($this->forExport)
 			$this->pageObject->setForExportVar($this->forExport);
-		for($i=0; $i<count($this->fieldsArr); $i++)
+		for($i=0; $i<count($this->fieldsArr ?? array()); $i++)
 		{
 			// for change pseudo foreach with condition with PHP for
 			// foreach Fields as @f filter @f.bReportPage && (@TABLE.bReportShowDetails || @TABLE.arrReportGroupFields[strGroupField==@f.strName && nGroupInterval==0].len) order nReportPageOrder
 
 			$pass = false;
 
-			for($j=0; $j<count($this->repGroupFields); $j++)
+			for($j=0; $j<count($this->repGroupFields ?? array()); $j++)
 			{
 				if (!$this->fieldsArr[$i]['repPage'] || !($this->repShowDet
 					|| ($this->repGroupFields[$j]['strGroupField'] == $this->fieldsArr[$i]['name']
@@ -2390,7 +2390,7 @@ class Report extends ReportLogic
 		$field = $this->_sql->field($nField);
         $gname = $field->name();
 
-        for($i=0;$i<count($this->repGroupFields); $i++)
+        for($i=0;$i<count($this->repGroupFields ?? array()); $i++)
         {
 			if($gname == $this->repGroupFields[$i]['strGroupField'])
 			{
@@ -2425,7 +2425,7 @@ class Report extends ReportLogic
 					$end[GoodFieldName('group'.$gname.'_total_cnt')] = str_format_number($grp['count'],0);
 				}
 
-				for($j=0; $j<count($this->fieldsArr); $j++)
+				for($j=0; $j<count($this->fieldsArr ?? array()); $j++)
 				{
 					if(is_array($grp['summary']))
 					{
@@ -2482,7 +2482,7 @@ class Report extends ReportLogic
 		$page['page_summary'] = true;
 		if ($this->repPageSummary)
 		{
-	        for($i=0; $i<count($this->fieldsArr); $i++)
+	        for($i=0; $i<count($this->fieldsArr ?? array()); $i++)
 	        {
 				$field = & $this->fieldsArr[$i];
 				$fieldName = $field['name'];
@@ -2516,7 +2516,7 @@ class Report extends ReportLogic
 			return $result;
 		if(is_array($source["summary"]))
 		{
-			for($i=0; $i<count($this->fieldsArr); $i++)
+			for($i=0; $i<count($this->fieldsArr ?? array()); $i++)
 			{
 				$field = & $this->fieldsArr[$i];
 				$fieldName = $field['name'];

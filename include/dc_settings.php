@@ -147,7 +147,7 @@ if(mlang_getcurrentlang()=="English")
 	$fieldToolTipsdc["English"]["transporter"] = "";
 	$placeHoldersdc["English"]["transporter"] = "";
 	$pageTitlesdc["English"]["add"] = "Delivery Challan Form";
-	if (count($fieldToolTipsdc["English"]))
+	if (count($fieldToolTipsdc["English"] ?? array()))
 		$tdatadc[".isUseToolTips"] = true;
 }
 if(mlang_getcurrentlang()=="")
@@ -165,7 +165,7 @@ if(mlang_getcurrentlang()=="")
 	$fieldLabelsdc[""]["transporter"] = "Transporter";
 	$fieldToolTipsdc[""]["transporter"] = "";
 	$placeHoldersdc[""]["transporter"] = "";
-	if (count($fieldToolTipsdc[""]))
+	if (count($fieldToolTipsdc[""] ?? array()))
 		$tdatadc[".isUseToolTips"] = true;
 }
 

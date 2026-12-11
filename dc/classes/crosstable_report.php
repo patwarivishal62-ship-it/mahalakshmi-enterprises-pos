@@ -172,14 +172,14 @@ class CrossTableReport
 			if( !in_array($data[1], $group_y) )
 			{
 				$group_y[] = $data[1];
-				$sort_y[] = count($sort_y);
+				$sort_y[] = count($sort_y ?? array());
 			}
 			
 			if( !in_array($data[2], $group_x) )
 			{
 				$group_x[] = $data[2];
-				$this->col_summary["data"][ count($group_x) - 1 ]["col_summary"] = "&nbsp;";
-				$this->col_summary["data"][ count($group_x) - 1 ]["id_col_summary"] = "total_x_".( count($group_x) - 1);
+				$this->col_summary["data"][ count($group_x ?? array()) - 1 ]["col_summary"] = "&nbsp;";
+				$this->col_summary["data"][ count($group_x ?? array()) - 1 ]["id_col_summary"] = "total_x_".( count($group_x ?? array()) - 1);
 			}
 			
 			$key_y = array_search( $data[1], $group_y );
@@ -239,9 +239,9 @@ class CrossTableReport
 				$this->group_header["data"][ $key_x ]["gr_value"]="&nbsp;";
 		}
 
-		$sum_x = $this->xml_array["group_fields"][ count($this->xml_array["group_fields"]) - 1 ]["sum_x"];
-		$sum_y = $this->xml_array["group_fields"][ count($this->xml_array["group_fields"]) - 1 ]["sum_y"];
-		$sum_total = $this->xml_array["group_fields"][ count($this->xml_array["group_fields"]) - 1 ]["sum_total"];
+		$sum_x = $this->xml_array["group_fields"][ count($this->xml_array["group_fields"] ?? array()) - 1 ]["sum_x"];
+		$sum_y = $this->xml_array["group_fields"][ count($this->xml_array["group_fields"] ?? array()) - 1 ]["sum_y"];
+		$sum_total = $this->xml_array["group_fields"][ count($this->xml_array["group_fields"] ?? array()) - 1 ]["sum_total"];
 		
 		$this->total_summary = "&nbsp;";
 		foreach($this->rowinfo as $key_y => $obj_y)
@@ -382,7 +382,7 @@ class CrossTableReport
 	 */
 	protected function updateRecordsDisplayedFields()
 	{		
-		if( !count($this->rowinfo) )
+		if( !count($this->rowinfo ?? array()) )
 			return;
 		
 		if( !$this->fromWizard )
@@ -627,7 +627,7 @@ class CrossTableReport
 		$ftype = $this->getFieldType($field);
 		
 		$arr = $this->xml_array["group_fields"];
-		for($i = 0; $i < count($arr) - 1; $i++)
+		for($i = 0; $i < count($arr ?? array()) - 1; $i++)
 		{
 			if($field == $arr[$i]["name"] && $index == $i)
 			{
@@ -808,14 +808,14 @@ class CrossTableReport
 		$firstarr = array();
 		foreach($this->xml_array["totals"] as $key => $value)
 		{
-			if(count($firstarr) == 0)
+			if(count($firstarr ?? array()) == 0)
 				$firstarr[] = $this->FullFieldName($value["name"],$value["table"]);
 			if($value["min"] == true || $value["max"] == true || $value["sum"] == true || $value["avg"] == true)
 			{
 				$arr[] = $this->FullFieldName($value["name"],$value["table"]);
 			}
 		}
-		if(count($arr) == 0)
+		if(count($arr ?? array()) == 0)
 			$arr = $firstarr;
 		return $arr;
 	}
@@ -851,7 +851,7 @@ class CrossTableReport
 			$arr[] = "avg";
 		}
 
-		if(!count($arr))
+		if(!count($arr ?? array()))
 		{
 				$arr[] = "sum";
 				$arrDisplay[] = "Sum";
@@ -859,7 +859,7 @@ class CrossTableReport
 		
 		$res = "";	
 		$onclick = "onclick='refresh_crosstable(\"".$hostPageLocation."\", \"".$hostPageId."\", \"".$this->dashBased."\", \"".$this->dashTName."\");'";
-		for($j = 0; $j < count($arr); $j++)
+		for($j = 0; $j < count($arr ?? array()); $j++)
 		{
 			$s = "";
 			if($res == "" || $this->dataGroupFunction == $arr[$j])
@@ -889,7 +889,7 @@ class CrossTableReport
 		$res = "";
 		$label = $this->xml_array["totals"];
 		$arr = $this->xml_array["group_fields"];
-		for($i = 0; $i < count($arr) - 1; $i++)
+		for($i = 0; $i < count($arr ?? array()) - 1; $i++)
 		{
 			$s = "";
 			if($axis == "x" && $arr[$i]["group_type"] == "x" || $axis == "y" && $arr[$i]["group_type"] == "y" || $arr[$i]["group_type"] == "all")
@@ -921,7 +921,7 @@ class CrossTableReport
 		$arrY = array();
 		$arrAll = array();
 		
-		for($i = 0; $i < count($arr) - 1; $i++)
+		for($i = 0; $i < count($arr ?? array()) - 1; $i++)
 		{
 			if($arr[$i]["group_type"] == "x")
 				$arrX[] = $i;
@@ -930,15 +930,15 @@ class CrossTableReport
 			if($arr[$i]["group_type"] == "all")
 				$arrAll[] = $i;
 		}	
-		if(count($arrX) > 0 && $axis == "x")
+		if(count($arrX ?? array()) > 0 && $axis == "x")
 			return $arrX[0];
-		if(count($arrY) > 0 && $axis == "y")
+		if(count($arrY ?? array()) > 0 && $axis == "y")
 			return $arrY[0];
-		if(count($arrX) == 0 && $axis == "x")
+		if(count($arrX ?? array()) == 0 && $axis == "x")
 			return $arrAll[0];
-		if(count($arrY) == 0 && $axis == "y")
+		if(count($arrY ?? array()) == 0 && $axis == "y")
 		{
-			if(count($arrX) == 0)
+			if(count($arrX ?? array()) == 0)
 				return $arrAll[1];
 			else
 				return $arrAll[0];
@@ -1024,7 +1024,7 @@ class CrossTableReport
 				$dvalue.=" ".substr($value, 8, 2).":".substr($value, 10, 2).":00";
 			
 			$tm = db2time($dvalue);
-			if( !count($tm) )
+			if( !count($tm ?? array()) )
 				return "";
 		
 			switch( $int_type )
@@ -1092,7 +1092,7 @@ class CrossTableReport
 		$res = "";
 		$first_field = 0;
 		$i = 0;
-		if(count($arr_list) != 0 )
+		if(count($arr_list ?? array()) != 0 )
 		{
 			foreach($arr_list as $value)
 			{
@@ -1203,7 +1203,7 @@ class CrossTableReport
 	{
 		$idx = 0+$idx;
 		$arr_value = $this->getSelectedValue();	
-		if($idx >= count($arr_value))
+		if($idx >= count($arr_value ?? array()))
 			return "";
 		return $arr_value[$idx];
 	}

@@ -20,7 +20,7 @@ function getLookupMainTableSettings($lookupTable, $mainTableShortName, $mainFiel
 		$effectivePage = PAGE_EDIT;
 		if(!isset($arr[$effectivePage]))
 		{
-			if($desiredPage == "" && 0 < count($arr))
+			if($desiredPage == "" && 0 < count($arr ?? array()))
 			{
 				$effectivePage = $arr[0];
 			}

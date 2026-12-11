@@ -311,7 +311,7 @@ class FilterValuesList extends FilterControl
 		
 		foreach( $this->dependentFilterNames as $dName )
 		{ 
-			if( count( $this->filteredFields[ $dName ] ) && $this->pSet->getFilterFiledMultiSelect($dName) == FM_ON_DEMAND )
+			if( count($this->filteredFields[ $dName ] ?? array()) && $this->pSet->getFilterFiledMultiSelect($dName) == FM_ON_DEMAND )
 				return true;
 		}
 		
@@ -331,14 +331,14 @@ class FilterValuesList extends FilterControl
 			return $parentFiltersData;
 		
 		$parentValuesData = $this->filteredFields[ $this->fName ]["parentValues"];
-		if( count($parentValuesData) <= 1 )
+		if( count($parentValuesData ?? array()) <= 1 )
 		{		
 			foreach($this->parentFiltersNames as $pName)
 			{
 				//parent filter is single selected
 				$pValue = $this->filteredFields[ $pName ]["values"][0];
 				//parent filter is not presented in filter params string
-				if(	!isset($this->filteredFields[ $pName ]) && count( $parentValuesData[0] ) )
+				if(	!isset($this->filteredFields[ $pName ]) && count($parentValuesData[0] ?? array()) )
 					$pValue = $parentValuesData[0][0];
 					
 				$parentFiltersData[ $pName ] = $pValue;
@@ -376,7 +376,7 @@ class FilterValuesList extends FilterControl
 	 * @param Array parentFiltersData (optional)
 	 * @return Array
 	 */
-	protected function getFilterBlockStructure( $filterControl, $visibilityClass, $value, $parentFiltersData = array() )
+	protected function getFilterBlockStructure( $filterControl, $visibilityClass = "", $value = "", $parentFiltersData = array() )
 	{
 		$sortValue = $value;
 		if( $this->useFormatedValueInSorting )
@@ -450,7 +450,7 @@ class FilterValuesList extends FilterControl
 		if( $this->multiSelect == FM_NONE || $this->filtered && !in_array($value, $filteredValues) )
 			return '';
 		
-		if( $this->filtered && $this->dependent && $this->multiSelect == FM_ON_DEMAND && count($filteredValues) == 1 )
+		if( $this->filtered && $this->dependent && $this->multiSelect == FM_ON_DEMAND && count($filteredValues ?? array()) == 1 )
 			return 'checked="checked"';
 		
 		if( !$this->filtered || !$this->dependent || is_null($parentFiltersData) )
@@ -493,7 +493,7 @@ class FilterValuesList extends FilterControl
 			$ctrlsMap['dependent'] = true;
 			$ctrlsMap['parentFilterNames'] = $this->parentFiltersNames;
 			$ctrlsMap['goodParentName'] = GoodFieldName( $this->parentFilterName );
-			$ctrlsMap['goodOutermostParentName'] = GoodFieldName( $this->parentFiltersNames[ count($this->parentFiltersNames) - 1 ] );
+			$ctrlsMap['goodOutermostParentName'] = GoodFieldName( $this->parentFiltersNames[ count($this->parentFiltersNames ?? array()) - 1 ] );
 		}
 		
 		if( $this->hasDependent )
@@ -555,7 +555,7 @@ class FilterValuesList extends FilterControl
 		
 		if( $this->filtered && $this->multiSelect == FM_ON_DEMAND )
 		{
-			if( count($this->filteredFields[ $this->fName ]["values"]) < $this->numberOfVisibleItems && $hiddenItemsCounter > $this->numberOfVisibleItems )
+			if( count($this->filteredFields[ $this->fName ]["values"] ?? array()) < $this->numberOfVisibleItems && $hiddenItemsCounter > $this->numberOfVisibleItems )
 			{
 				$this->truncated = true;
 				$this->hideShowMore = true;

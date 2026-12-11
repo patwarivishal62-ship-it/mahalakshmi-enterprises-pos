@@ -18,7 +18,7 @@ if($contentType=='application/x-javascript')
 {
 	foreach($yuiFiles as $yuiFile) {
 		$parts = explode("/", $yuiFile);
-		if(count($parts) == 4)
+		if(count($parts ?? array()) == 4)
 		{
 			if (isset($parts[0]) && isset($parts[1]) && isset($parts[2])) {
 				//Add module to array for loading

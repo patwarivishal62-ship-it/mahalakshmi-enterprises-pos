@@ -125,7 +125,7 @@ class SearchPage extends RunnerPage
 	
 			$srchFields = $this->searchClauseObj->getSearchCtrlParams( $field );
 			$firstFieldParams = array();
-			if (count($srchFields))
+			if (count($srchFields ?? array()))
 			{
 				$firstFieldParams = $srchFields[0];
 			}

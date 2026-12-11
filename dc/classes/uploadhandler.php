@@ -196,7 +196,7 @@ class UploadHandler
     public function getUploadFilesCount(){
     	$result = 0;
     	foreach($_SESSION["mupload_".$this->formStamp] as $fileArray)
-    		if(!$fileArray["deleted"] && count($fileArray)>0)
+    		if(!$fileArray["deleted"] && count($fileArray ?? array())>0)
     			$result++;
     	return $result;
     }

@@ -1,0 +1,162 @@
+<?php
+/**
+ * cardio12 — PHP 8.x runtime compatibility shims.
+ *
+ * The application was generated for PHP 5.x. This prepend file restores the
+ * removed ext/mysql constants and functions so the unmodified app source runs
+ * on modern PHP. Loaded via `php -d auto_prepend_file=...`; no app file is
+ * touched.
+ */
+
+// --- ext/mysql constants (removed in PHP 7) --------------------------------
+if (!defined('MYSQL_ASSOC')) {
+	define('MYSQL_ASSOC', defined('MYSQLI_ASSOC') ? MYSQLI_ASSOC : 1);
+}
+if (!defined('MYSQL_NUM')) {
+	define('MYSQL_NUM', defined('MYSQLI_NUM') ? MYSQLI_NUM : 2);
+}
+if (!defined('MYSQL_BOTH')) {
+	define('MYSQL_BOTH', defined('MYSQLI_BOTH') ? MYSQLI_BOTH : 3);
+}
+
+// --- ext/mysql functions (removed in PHP 7), backed by mysqli --------------
+if (!function_exists('mysql_connect')) {
+	function __mysql_shim_conn($link = null)
+	{
+		return $link ? $link : (isset($GLOBALS['__mysql_shim_link']) ? $GLOBALS['__mysql_shim_link'] : null);
+	}
+
+	function mysql_connect($server = null, $username = null, $password = null, $new_link = false, $client_flags = 0)
+	{
+		$GLOBALS['__mysql_shim_link'] = @mysqli_connect(
+			$server !== null ? $server : 'localhost',
+			$username !== null ? $username : '',
+			$password !== null ? $password : ''
+		);
+		return $GLOBALS['__mysql_shim_link'];
+	}
+
+	function mysql_select_db($database_name, $link_identifier = null)
+	{
+		$conn = __mysql_shim_conn($link_identifier);
+		return $conn ? @mysqli_select_db($conn, $database_name) : false;
+	}
+
+	function mysql_query($query, $link_identifier = null)
+	{
+		$conn = __mysql_shim_conn($link_identifier);
+		return $conn ? @mysqli_query($conn, $query) : false;
+	}
+
+	function mysql_fetch_assoc($result)
+	{
+		return $result ? mysqli_fetch_assoc($result) : false;
+	}
+
+	function mysql_fetch_array($result, $result_type = MYSQL_BOTH)
+	{
+		return $result ? mysqli_fetch_array($result, $result_type) : false;
+	}
+
+	function mysql_fetch_row($result)
+	{
+		return $result ? mysqli_fetch_row($result) : false;
+	}
+
+	function mysql_fetch_object($result)
+	{
+		return $result ? mysqli_fetch_object($result) : false;
+	}
+
+	function mysql_num_rows($result)
+	{
+		return $result ? mysqli_num_rows($result) : 0;
+	}
+
+	function mysql_num_fields($result)
+	{
+		return $result ? mysqli_num_fields($result) : 0;
+	}
+
+	function mysql_error($link_identifier = null)
+	{
+		$conn = __mysql_shim_conn($link_identifier);
+		return $conn ? mysqli_error($conn) : mysqli_connect_error();
+	}
+
+	function mysql_errno($link_identifier = null)
+	{
+		$conn = __mysql_shim_conn($link_identifier);
+		return $conn ? mysqli_errno($conn) : mysqli_connect_errno();
+	}
+
+	function mysql_real_escape_string($unescaped_string, $link_identifier = null)
+	{
+		$conn = __mysql_shim_conn($link_identifier);
+		return $conn ? mysqli_real_escape_string($conn, $unescaped_string) : addslashes($unescaped_string);
+	}
+
+	function mysql_escape_string($unescaped_string)
+	{
+		return addslashes($unescaped_string);
+	}
+
+	function mysql_result($result, $row, $field = 0)
+	{
+		if (!$result) {
+			return false;
+		}
+		mysqli_data_seek($result, $row);
+		$data = mysqli_fetch_array($result, MYSQLI_BOTH);
+		return $data === null || $data === false ? false : $data[$field];
+	}
+
+	function mysql_close($link_identifier = null)
+	{
+		$conn = __mysql_shim_conn($link_identifier);
+		if ($conn) {
+			return mysqli_close($conn);
+		}
+		return false;
+	}
+
+	function mysql_get_client_info()
+	{
+		return mysqli_get_client_info();
+	}
+}
+
+// --- Removed language constructs / functions --------------------------------
+if (!function_exists('each')) {
+	function each(&$array)
+	{
+		$key = key($array);
+		if ($key === null) {
+			return false;
+		}
+		$value = current($array);
+		next($array);
+		return array(1 => $value, 'value' => $value, 0 => $key, 'key' => $key);
+	}
+}
+
+if (!function_exists('create_function')) {
+	function create_function($args, $code)
+	{
+		return eval('return function(' . $args . ') {' . $code . '};');
+	}
+}
+
+if (!function_exists('get_magic_quotes_gpc')) {
+	function get_magic_quotes_gpc()
+	{
+		return 0;
+	}
+}
+
+if (!function_exists('get_magic_quotes_runtime')) {
+	function get_magic_quotes_runtime()
+	{
+		return 0;
+	}
+}

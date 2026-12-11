@@ -200,7 +200,7 @@ if(mlang_getcurrentlang()=="English")
 	$fieldLabelspurchase_invoice["English"]["rupees_in_words"] = "Rupees In Words";
 	$fieldToolTipspurchase_invoice["English"]["rupees_in_words"] = "";
 	$placeHolderspurchase_invoice["English"]["rupees_in_words"] = "";
-	if (count($fieldToolTipspurchase_invoice["English"]))
+	if (count($fieldToolTipspurchase_invoice["English"] ?? array()))
 		$tdatapurchase_invoice[".isUseToolTips"] = true;
 }
 if(mlang_getcurrentlang()=="")
@@ -209,7 +209,7 @@ if(mlang_getcurrentlang()=="")
 	$fieldToolTipspurchase_invoice[""] = array();
 	$placeHolderspurchase_invoice[""] = array();
 	$pageTitlespurchase_invoice[""] = array();
-	if (count($fieldToolTipspurchase_invoice[""]))
+	if (count($fieldToolTipspurchase_invoice[""] ?? array()))
 		$tdatapurchase_invoice[".isUseToolTips"] = true;
 }
 

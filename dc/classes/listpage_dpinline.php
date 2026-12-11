@@ -79,7 +79,7 @@ class ListPage_DPInline extends ListPage_Embed
 	function processMasterKeyValue() 
 	{
 		parent::processMasterKeyValue();
-		for($i = 1; $i <= count($this->masterKeysReq); $i++)
+		for($i = 1; $i <= count($this->masterKeysReq ?? array()); $i++)
 			$this->dpMasterKey[] = $this->masterKeysReq[$i];
 	}
 	
@@ -89,7 +89,7 @@ class ListPage_DPInline extends ListPage_Embed
 	function initDPInlineParams()
 	{
 		$strkey = "";
-		for($i = 0; $i < count($this->dpMasterKey); $i++)
+		for($i = 0; $i < count($this->dpMasterKey ?? array()); $i++)
 		{
 			$strkey.="&masterkey".($i+1)."=".rawurlencode($this->dpMasterKey[$i]);
 		}
@@ -105,7 +105,7 @@ class ListPage_DPInline extends ListPage_Embed
 	function getStrMasterKey()
 	{
 		$strkey = array();
-		for($i = 0; $i < count($this->dpMasterKey); $i++)
+		for($i = 0; $i < count($this->dpMasterKey ?? array()); $i++)
 		{
 			$strkey[$i] = $this->dpMasterKey[$i];
 		}
@@ -209,7 +209,7 @@ class ListPage_DPInline extends ListPage_Embed
 			$this->cancelAllLinkAttrs();
 		}
 		
-		for($i=0;$i<count($this->allDetailsTablesArr);$i++)
+		for($i=0;$i<count($this->allDetailsTablesArr ?? array());$i++)
 		{
 			$permis = ($this->isGroupSecurity && ($this->permis[$this->allDetailsTablesArr[$i]['dDataSourceTable']]['add'] || $this->permis[$this->allDetailsTablesArr[$i]['dDataSourceTable']]['search'])) || (!$this->isGroupSecurity);	
 			if($permis)

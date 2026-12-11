@@ -30,10 +30,10 @@ function str_format_number($val,$valDigits = false)
 	$out = number_format($int,0,'','');
 //	grouping
     $grouping=explode(";",$locale_info["LOCALE_SGROUPING"]);
-	if(count($grouping) && $grouping[0])
+	if(count($grouping ?? array()) && $grouping[0])
 	{
 		$ptr=strlen($out);
-		for($gi=0;$gi<count($grouping);$gi++)
+		for($gi=0;$gi<count($grouping ?? array());$gi++)
 		{
 			if(!$grouping[$gi])
 				$gi--;
@@ -103,10 +103,10 @@ function str_format_currency($val)
 	$out = number_format($int,0,'','');
 //	grouping
     $grouping=explode(";",$locale_info["LOCALE_SMONGROUPING"]);
-	if(count($grouping) && $grouping[0])
+	if(count($grouping ?? array()) && $grouping[0])
 	{
 		$ptr=strlen($out);
-		for($gi=0;$gi<count($grouping);$gi++)
+		for($gi=0;$gi<count($grouping ?? array());$gi++)
 		{
 			if(!$grouping[$gi])
 				$gi--;
@@ -194,7 +194,7 @@ function str_format_currency($val)
 function format_datetime_custom($time,$format)
 {
 	global $locale_info;
-	if(count($time)<3)
+	if(count($time ?? array())<3)
 		return "";
 	$i=0;
 	$subst=array();
@@ -333,9 +333,9 @@ function simpledate2db($strdate,$formatid)
 {
 	$str=$strdate;
 	$numbers=parsenumbers($str);
-	if(!count($numbers))
+	if(!count($numbers ?? array()))
 		return $strdate;
-	while(count($numbers)<3)
+	while(count($numbers ?? array())<3)
 		$numbers[]=1;
 	if(!$formatid)
 	{
@@ -417,7 +417,7 @@ function localtime2db($strtime)
 
 	$str = $strtime;
 	$numbers = parsenumbers($str);
-	while ( count($numbers) < 3 )
+	while ( count($numbers ?? array()) < 3 )
 		$numbers[] = 0;
 	$h = $numbers[0];
 	$m = $numbers[1];
@@ -480,10 +480,10 @@ function localdatetime2db($strdatetime,$format="")
 	}
 
 	$numbers = parsenumbers($strdatetime);
-	if( !$numbers || count($numbers) < 2 )
+	if( !$numbers || count($numbers ?? array()) < 2 )
 		return "null";
 //	add current year if not specified
-	if(count($numbers)<3)
+	if(count($numbers ?? array())<3)
 	{	
 		if($locale_idate!=1)
 		{
@@ -523,7 +523,7 @@ function localdatetime2db($strdatetime,$format="")
 	}		
 	if(!$vMonth || !$vDay)
 		return "null";
-	while(count($numbers)<6)
+	while(count($numbers ?? array())<6)
 		$numbers[]=0;
 	$h=$numbers[3];
 	$m=$numbers[4];
@@ -1146,21 +1146,21 @@ function getMonthNameByNumber ($numMon, $format){
 function dateInDbFormat($str) 
 {
 	$dbdate = db2time($str);
-	if( count( $dbdate ) < 3 || count( $dbdate ) > 6 )
+	if( count($dbdate ?? array()) < 3 || count($dbdate ?? array()) > 6 )
 		return false;
 	if( $dbdate[1] < 1 || $dbdate[1] > 12 || $dbdate[2] < 1 || $dbdate[2] > 31 )
 		return false;
-	if( count( $dbdate ) >= 4 ) 
+	if( count($dbdate ?? array()) >= 4 ) 
 	{
 		if( $dbdate[3] < 0 || $dbdate[3] > 23 )
 			return false;
 	}
-	if( count( $dbdate ) >= 5 ) 
+	if( count($dbdate ?? array()) >= 5 ) 
 	{
 		if( $dbdate[4] < 0 || $dbdate[4] > 59 )
 			return false;
 	}
-	if( count( $dbdate ) == 6 ) 
+	if( count($dbdate ?? array()) == 6 ) 
 	{
 		if( $dbdate[5] < 0 || $dbdate[5] > 59 )
 			return false;

@@ -84,7 +84,7 @@ class searchParamsLogger extends paramsLogger
 	 */
 	public function getSavedSeachesParams()
 	{
-		if( count($this->savedSearchesParams) )
+		if( count($this->savedSearchesParams ?? array()) )
 			return $this->savedSearchesParams; 			
 	
 		$where = $this->getCommonWhere();			

@@ -24,7 +24,7 @@ class ChartPage_Master extends ChartPage
 
 	public function preparePage() 
 	{
-		if( !$this->masterRecordData || !count($this->masterRecordData) )
+		if( !$this->masterRecordData || !count($this->masterRecordData ?? array()) )
 			return;
 
 		$this->xt->assign("chart_block", true);		
@@ -36,7 +36,7 @@ class ChartPage_Master extends ChartPage
 		$keylink = "";
 
 				
-		for($i = 0; $i < count($tKeys); $i ++) {
+		for($i = 0; $i < count($tKeys ?? array()); $i ++) {
 			$keylink.= "&key".($i + 1)."=".runner_htmlspecialchars(rawurlencode(@$this->masterRecordData[$tKeys[$i]]));
 		}
 		
@@ -60,7 +60,7 @@ class ChartPage_Master extends ChartPage
 	public function showMaster( $params ) 
 	{
 
-		if( !$this->masterRecordData || !count($this->masterRecordData) )
+		if( !$this->masterRecordData || !count($this->masterRecordData ?? array()) )
 			return;
 
 		$this->xt->assign( "masterlist_title", false );

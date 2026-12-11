@@ -143,7 +143,7 @@ class Chart
 		$this->footer = $this->chrt_array['appearance']['foot'];    
 		$this->y_axis_label = $this->chrt_array['appearance']['y_axis_label'];    
 
-		for ( $i=0; $i<count($this->chrt_array['parameters'])-1; $i++) 
+		for ( $i=0; $i<count($this->chrt_array['parameters'] ?? array())-1; $i++) 
 		{
 			if(isset($this->chrt_array['parameters'][$i]['currencyFormat']))
 				$this->arrFormatCurrency[]=$this->chrt_array['parameters'][$i]['currencyFormat'];
@@ -220,12 +220,12 @@ class Chart
 									
 				if($this->chrt_array["chart_type"]["type"]=="gauge")
 				{
-					for ($k=0;is_array($this->chrt_array["parameters"][$i]["gaugeColorZone"]) && $k<count($this->chrt_array["parameters"][$i]["gaugeColorZone"]);$k++) 
+					for ($k=0;is_array($this->chrt_array["parameters"][$i]["gaugeColorZone"]) && $k<count($this->chrt_array["parameters"][$i]["gaugeColorZone"] ?? array());$k++) 
 					{
 						$beginColor=(float)@$this->chrt_array["parameters"][$i]["gaugeColorZone"][$k]["gaugeBeginColor"];
 						$endColor=(float)@$this->chrt_array["parameters"][$i]["gaugeColorZone"][$k]["gaugeEndColor"];
 						$gColor="#".@$this->chrt_array["parameters"][$i]["gaugeColorZone"][$k]["gaugeColor"];
-						$this->arrGaugeColor[count($this->arrDataSeries)-1][]=array($beginColor,$endColor,$gColor);
+						$this->arrGaugeColor[count($this->arrDataSeries ?? array())-1][]=array($beginColor,$endColor,$gColor);
 					}
 				}
 			}
@@ -255,21 +255,21 @@ class Chart
 	    if($this->chrt_array["chart_type"]["type"]!="gauge")
 	    {
 			if($this->table_type!="db")
-				$this->strLabel = $this->chrt_array['parameters'][count($this->chrt_array['parameters'])-1]['name'];
+				$this->strLabel = $this->chrt_array['parameters'][count($this->chrt_array['parameters'] ?? array())-1]['name'];
 			else
 			{
-				$this->strLabel = ($this->chrt_array['parameters'][count($this->chrt_array['parameters'])-1]['agr_func']) ?
-				$this->chrt_array['parameters'][count($this->chrt_array['parameters'])-1]['agr_func']."_".$this->chrt_array['parameters'][count($this->chrt_array['parameters'])-1]['table']."_".$this->chrt_array['parameters'][count($this->chrt_array['parameters'])-1]['name']:
-				$this->chrt_array['parameters'][count($this->chrt_array['parameters'])-1]['table']."_".$this->chrt_array['parameters'][count($this->chrt_array['parameters'])-1]['name'];
+				$this->strLabel = ($this->chrt_array['parameters'][count($this->chrt_array['parameters'] ?? array())-1]['agr_func']) ?
+				$this->chrt_array['parameters'][count($this->chrt_array['parameters'] ?? array())-1]['agr_func']."_".$this->chrt_array['parameters'][count($this->chrt_array['parameters'] ?? array())-1]['table']."_".$this->chrt_array['parameters'][count($this->chrt_array['parameters'] ?? array())-1]['name']:
+				$this->chrt_array['parameters'][count($this->chrt_array['parameters'] ?? array())-1]['table']."_".$this->chrt_array['parameters'][count($this->chrt_array['parameters'] ?? array())-1]['name'];
 			}
-			for($j = 0; $j<count($this->chrt_array['fields']); $j++)
+			for($j = 0; $j<count($this->chrt_array['fields'] ?? array()); $j++)
 			{
-				if($this->chrt_array['parameters'][count($this->chrt_array['parameters'])-1]['name']==$this->chrt_array['fields'][$j]['name'])
+				if($this->chrt_array['parameters'][count($this->chrt_array['parameters'] ?? array())-1]['name']==$this->chrt_array['fields'][$j]['name'])
 				{
 					if($this->table_type=="project")
-						$this->label2=$this->chart_xmlencode(GetFieldLabel($TableName,GoodFieldName($this->chrt_array['parameters'][count($this->chrt_array['parameters'])-1]['name'])));
+						$this->label2=$this->chart_xmlencode(GetFieldLabel($TableName,GoodFieldName($this->chrt_array['parameters'][count($this->chrt_array['parameters'] ?? array())-1]['name'])));
 					else
-						$this->label2=$this->chart_xmlencode($this->chrt_array['parameters'][count($this->chrt_array['parameters'])-1]['name']);
+						$this->label2=$this->chart_xmlencode($this->chrt_array['parameters'][count($this->chrt_array['parameters'] ?? array())-1]['name']);
 				}
 			}
 		}
@@ -303,9 +303,9 @@ class Chart
 		{
 			$masterTable = $_SESSION[$this->sessionPrefix."_mastertable"];
 			$detailKeysByM = $this->pSet->getDetailKeysByMasterTable($masterTable);
-			if(count($detailKeysByM)) 
+			if(count($detailKeysByM ?? array())) 
 			{
-				for($i=0;$i<count($detailKeysByM);$i++) 
+				for($i=0;$i<count($detailKeysByM ?? array());$i++) 
 				{
 					if($i != 0) 
 						$masterWhere.= " and ";
@@ -658,7 +658,7 @@ class Chart
 		}
 		
 		echo "<title enabled=\"true\">"."\n";
-		if(count($this->arrDataLabels)==1)
+		if(count($this->arrDataLabels ?? array())==1)
 			echo "<text>".$this->arrDataLabels[0]."</text>"."\n";
 		else
 			echo "<text>".$this->y_axis_label."</text>"."\n";
@@ -736,7 +736,7 @@ class Chart
 		if ($this->chrt_array["appearance"]["saxes"] == "true" )
 		{
 			echo "<extra>"."\n";
-			for ( $i=1; $i < count($this->arrDataSeries); $i++ ) 
+			for ( $i=1; $i < count($this->arrDataSeries ?? array()); $i++ ) 
 			{
 				$position = ( $i % 2 == 0 ) ? "Normal" : "Opposite";
 				echo "<y_axis name=\"".$this->chart_xmlencode($this->arrDataSeries[$i])."\" position=\"".$position."\" enabled=\"true\">"."\n";
@@ -780,7 +780,7 @@ class Chart
 	}
 	function color_series($series)
 	{
-		if(count($this->arrDataSeries)>1)
+		if(count($this->arrDataSeries ?? array())>1)
 		{
 			$this->scol="color=\"#".$this->arrDataColor[$series]."\"";
 			$this->sleg="Series";
@@ -795,7 +795,7 @@ class Chart
 	function labelFormat($fieldName,$data)
 	{
 		$table = $this->sessionPrefix;
-		if($this->table_type=="db" && count($this->chrt_array['customLabels']))		
+		if($this->table_type=="db" && count($this->chrt_array['customLabels'] ?? array()))		
 			$fieldName=$this->chrt_array['customLabels'][$fieldName];	
 		$strViewFormat = $this->pSet->getViewFormat($fieldName);
 		$strEditFormat = $this->pSet->getEditFormat($fieldName);
@@ -847,7 +847,7 @@ class Chart
 			$res=$this->formatCurrency("{%YValue}{numDecimals:".$this->arrFormatDecimal[$series]."}",$series);
 		}
 		
-		if( count($this->detailTablesData) )
+		if( count($this->detailTablesData ?? array()) )
 		{
 			$tableCaption = GetTableCaption( $this->detailTablesData[0]['dDataSourceTable'] );
 			$tableCaption = $tableCaption ?  $tableCaption : runner_htmlspecialchars( $this->detailTablesData[0]['dDataSourceTable'] );
@@ -891,7 +891,7 @@ class Chart
 	function get_data($refr)
 	{
 		$arrSer = array();
-		for ( $i=0; $i < count($this->arrDataSeries); $i++ ) 
+		for ( $i=0; $i < count($this->arrDataSeries ?? array()); $i++ ) 
 		{
 			$this->color_series($i);
 			//$this->arrAxesColor[$i] = "#".$this->chrt_array["appearance"]["scolor".($i+1)."1"];
@@ -919,7 +919,7 @@ class Chart
 			if ( $j > $recPerRow && $recPerRow>0) 
 				break;
 
-			for ( $i=0; $i < count($this->arrDataSeries); $i++ ) 
+			for ( $i=0; $i < count($this->arrDataSeries ?? array()); $i++ ) 
 			{
 				$arrSer["series".$i].=$this->get_point($i,$row)."\n";
 			}
@@ -931,7 +931,7 @@ class Chart
 		}
 		
 		$this->totalRecords = $j;
-		for ( $i=0; $i < count($this->arrDataSeries); $i++ ) 
+		for ( $i=0; $i < count($this->arrDataSeries ?? array()); $i++ ) 
 		{
 			if($refr)
 			{
@@ -942,7 +942,7 @@ class Chart
 			if($j>0)
 				echo $arrSer["series".$i] . "</series>";
 			
-			if(!$refr || $i<count($this->arrDataSeries)-1)
+			if(!$refr || $i<count($this->arrDataSeries ?? array())-1)
 			{
 				echo "\n";
 			}
@@ -974,7 +974,7 @@ class Chart
 	 */
 	function getActions( $data )
 	{		
-		if( !count($this->detailTablesData) )
+		if( !count($this->detailTablesData ?? array()) )
 			return '';
 		
 		global $strTableName, $useFlashChartLibrary;
@@ -1154,7 +1154,7 @@ class Chart_Bar extends Chart
 	function get_point($series,$row)
 	{
 		$strLabelFormat=$this->labelFormat($this->strLabel, $row);
-		if($this->table_type!="db" || !count($this->chrt_array['customLabels']))
+		if($this->table_type!="db" || !count($this->chrt_array['customLabels'] ?? array()))
 			$strDataSeries = $row[$this->arrDataSeries[$series]];
 		else
 			$strDataSeries = $row[$this->chrt_array['customLabels'][$this->arrDataSeries[$series]]];
@@ -1231,7 +1231,7 @@ class Chart_Line extends Chart
 	function get_point($series,$row)
 	{
 		$strLabelFormat=$this->labelFormat($this->strLabel, $row);
-		if($this->table_type!="db" || !count($this->chrt_array['customLabels']))
+		if($this->table_type!="db" || !count($this->chrt_array['customLabels'] ?? array()))
 			$strDataSeries = $row[$this->arrDataSeries[$series]];
 		else
 			$strDataSeries = $row[$this->chrt_array['customLabels'][$this->arrDataSeries[$series]]];
@@ -1244,7 +1244,7 @@ class Chart_Line extends Chart
 	function color_series($series)
 	{
 		$this->scol="color=\"#".$this->arrDataColor[$series]."\"";
-		if(count($this->arrDataSeries)>1)
+		if(count($this->arrDataSeries ?? array())>1)
 		{
 			$this->sleg="Series";
 		}
@@ -1342,7 +1342,7 @@ class Chart_Area extends Chart
 	function get_point($series,$row)
 	{
 		$strLabelFormat=$this->labelFormat($this->strLabel, $row);
-		if($this->table_type!="db" || !count($this->chrt_array['customLabels']))
+		if($this->table_type!="db" || !count($this->chrt_array['customLabels'] ?? array()))
 			$strDataSeries = $row[$this->arrDataSeries[$series]];
 		else
 			$strDataSeries = $row[$this->chrt_array['customLabels'][$this->arrDataSeries[$series]]];
@@ -1434,7 +1434,7 @@ class Chart_Pie extends Chart
 	function get_point($series,$row)
 	{
 		$strLabelFormat=$this->labelFormat($this->strLabel, $row);
-		if($this->table_type!="db" || !count($this->chrt_array['customLabels']))
+		if($this->table_type!="db" || !count($this->chrt_array['customLabels'] ?? array()))
 			$strDataSeries = $row[$this->arrDataSeries[$series]];
 		else
 			$strDataSeries = $row[$this->chrt_array['customLabels'][$this->arrDataSeries[$series]]];
@@ -1476,7 +1476,7 @@ class Chart_Pie extends Chart
 			if($this->chrt_array["appearance"]["sval"]=="true" || $this->chrt_array["appearance"]["sname"]=="true")
 				$showvalname="true";
 			$mode="";
-			if(count($this->arrDataSeries)==1)
+			if(count($this->arrDataSeries ?? array())==1)
 				$mode="mode=\"Outside\"";
 			echo "<label_settings enabled=\"".$showvalname."\" ".$mode." multi_line_align=\"Center\">"."\n";
 			echo "<font color=\"#".$this->chrt_array["appearance"]["color61"]."\" bold=\"false\" italic=\"false\" underline=\"false\" render_as_html=\"false\">"."\n";
@@ -1505,7 +1505,7 @@ class Chart_Combined extends Chart
 	}
 	function color_series($series)
 	{
-		if(count($this->arrDataSeries)>1)
+		if(count($this->arrDataSeries ?? array())>1)
 		{
 			$this->scol="color=\"#".$this->arrDataColor[$series]."\"";
 			$this->sleg="Series";
@@ -1532,7 +1532,7 @@ class Chart_Combined extends Chart
 	function get_data($refr)
 	{
 		$arrSer = array();
-		for ( $i=0; $i < count($this->arrDataSeries); $i++ ) 
+		for ( $i=0; $i < count($this->arrDataSeries ?? array()); $i++ ) 
 		{
 			$this->color_series($i);
 			
@@ -1559,7 +1559,7 @@ class Chart_Combined extends Chart
 			if ( $j > $recPerRow && $recPerRow>0) 
 				break;
 
-			for ( $i=0; $i < count($this->arrDataSeries); $i++ ) 
+			for ( $i=0; $i < count($this->arrDataSeries ?? array()); $i++ ) 
 			{
 				$arrSer["series".$i].=$this->get_point($i,$row)."\n";
 			}
@@ -1571,7 +1571,7 @@ class Chart_Combined extends Chart
 		}
 		
 		$this->totalRecords = $j;
-		for ( $i=0; $i < count($this->arrDataSeries); $i++ ) 
+		for ( $i=0; $i < count($this->arrDataSeries ?? array()); $i++ ) 
 		{
 			if($refr)
 			{
@@ -1582,7 +1582,7 @@ class Chart_Combined extends Chart
 			if( $j > 0 )
 				echo $arrSer["series".$i] . "</series>";
 			
-			if( !$refr || $i < count($this->arrDataSeries) - 1 )
+			if( !$refr || $i < count($this->arrDataSeries ?? array()) - 1 )
 				echo "\n";
 		}		
 	}
@@ -1590,7 +1590,7 @@ class Chart_Combined extends Chart
 	function get_point($series,$row)
 	{
 		$strLabelFormat=$this->labelFormat($this->strLabel, $row);
-		if($this->table_type!="db" || !count($this->chrt_array['customLabels']))
+		if($this->table_type!="db" || !count($this->chrt_array['customLabels'] ?? array()))
 			$strDataSeries = $row[$this->arrDataSeries[$series]];
 		else
 			$strDataSeries = $row[$this->chrt_array['customLabels'][$this->arrDataSeries[$series]]];
@@ -1716,7 +1716,7 @@ class Chart_Funnel extends Chart
 	function get_point($series,$row)
 	{
 		$strLabelFormat=$this->labelFormat($this->strLabel, $row);
-		if($this->table_type!="db" || !count($this->chrt_array['customLabels']))
+		if($this->table_type!="db" || !count($this->chrt_array['customLabels'] ?? array()))
 			$strDataSeries = $row[$this->arrDataSeries[$series]];
 		else
 			$strDataSeries = $row[$this->chrt_array['customLabels'][$this->arrDataSeries[$series]]];
@@ -1842,7 +1842,7 @@ class Chart_Bubble extends Chart
 	function get_point($series,$row)
 	{
 		$strLabelFormat=$this->labelFormat($this->strLabel, $row);
-		if($this->table_type!="db" || !count($this->chrt_array['customLabels']))
+		if($this->table_type!="db" || !count($this->chrt_array['customLabels'] ?? array()))
 			$strDataSeries = $row[$this->arrDataSeries[$series]];
 		else
 			$strDataSeries = $row[$this->chrt_array['customLabels'][$this->arrDataSeries[$series]]];
@@ -1868,7 +1868,7 @@ class Chart_Bubble extends Chart
 		echo "</font>"."\n";
 		echo "</labels>"."\n";		
 		echo "<title enabled=\"true\">"."\n";
-		if(count($this->arrDataLabels)==1)
+		if(count($this->arrDataLabels ?? array())==1)
 			echo "<text>".$this->arrDataLabels[0]."</text>"."\n";
 		else
 			echo "<text>".$this->y_axis_label."</text>"."\n";
@@ -1958,8 +1958,8 @@ class Chart_Gauge extends Chart
 	}
 	function write_templates()
 	{
-		$strwidth=100/count($this->arrDataSeries);
-		for($t=0;$t<count($this->arrDataSeries);$t++)
+		$strwidth=100/count($this->arrDataSeries ?? array());
+		for($t=0;$t<count($this->arrDataSeries ?? array());$t++)
 		{
 			echo "<".$this->type_gauge."_template width=\"".($strwidth-1)."\" x=\"".($t*$strwidth+1)."\" name=\"template_".$this->chart_xmlencode($this->arrDataSeries[$t])."\">"."\n";
 			$this->gauge_style();
@@ -2021,7 +2021,7 @@ class Chart_Gauge extends Chart
 			$i=0;
 			
 			$p=strpos(strtolower($this->strSQL),"order by");
-			if($p>0 && count($g_orderindexes))
+			if($p>0 && count($g_orderindexes ?? array()))
 			{
 				$ob="ORDER BY";
 				foreach($g_orderindexes as $ind=>$val)
@@ -2031,7 +2031,7 @@ class Chart_Gauge extends Chart
 						$ob.="DESC";
 					else
 						$ob.="ASC";
-					if($ind+1!=count($g_orderindexes))
+					if($ind+1!=count($g_orderindexes ?? array()))
 						$ob.=",";
 				}
 				
@@ -2046,14 +2046,14 @@ class Chart_Gauge extends Chart
 		else 
 			$row = $qResult->fetchAssoc();
 			
-		for($i = 0; $i < count($this->arrDataSeries); $i++)
+		for($i = 0; $i < count($this->arrDataSeries ?? array()); $i++)
 		{
 			$j = 0;
 			if($row) 
 			{
 				$j=1;
 				
-				if($this->table_type!="db" || !count($this->chrt_array['customLabels']))
+				if($this->table_type!="db" || !count($this->chrt_array['customLabels'] ?? array()))
 					$strDataSeries = $row[$this->arrDataSeries[$i]];
 				else
 					$strDataSeries = $row[$this->chrt_array['customLabels'][$this->arrDataSeries[$i]]];
@@ -2080,7 +2080,7 @@ class Chart_Gauge extends Chart
 			}
 
 			
-			if( !$refr || $i < count($this->arrDataSeries) - 1)
+			if( !$refr || $i < count($this->arrDataSeries ?? array()) - 1)
 				echo "\n";
 		}
 		
@@ -2204,7 +2204,7 @@ class Chart_Gauge extends Chart
 		echo "</labels>"."\n";
 		$this->get_tickmark();
 		
-		if(count($this->arrGaugeColor)>0 && array_key_exists($series,$this->arrGaugeColor))
+		if(count($this->arrGaugeColor ?? array())>0 && array_key_exists($series,$this->arrGaugeColor))
 		{
 			echo "<color_ranges>"."\n";
 		
@@ -2309,7 +2309,7 @@ class Chart_Ohlc extends Chart
 	function ohls_styles()
 	{
 		echo "<styles>"."\n";
-		for ( $i=0; $i < count($this->arrOHLC_open); $i++ ) 
+		for ( $i=0; $i < count($this->arrOHLC_open ?? array()); $i++ ) 
 		{
 			if($this->ohcl_type=="ohcl")
 			{
@@ -2404,7 +2404,7 @@ class Chart_Ohlc extends Chart
 	{
 		$arrSer = array();
 		
-		for ( $i=0; $i < count($this->arrOHLC_open); $i++ ) 
+		for ( $i=0; $i < count($this->arrOHLC_open ?? array()); $i++ ) 
 		{
 			$this->arrOHLC_color_up[$i] = $this->arrOHLC_color[$i];
 			if($this->chrt_array["chart_type"]["type"]=="candlestick")
@@ -2432,7 +2432,7 @@ class Chart_Ohlc extends Chart
 			if ( $j > $recPerRow && $recPerRow > 0 ) 
 				break;
 
-			for ( $i=0; $i < count($this->arrOHLC_open); $i++ ) 
+			for ( $i=0; $i < count($this->arrOHLC_open ?? array()); $i++ ) 
 			{
 				$arrSer["series".$i].= $this->get_point($row,$i)."\n";
 			}
@@ -2444,7 +2444,7 @@ class Chart_Ohlc extends Chart
 		}
 		
 		$this->totalRecords = $j;
-		for ( $i=0; $i < count($this->arrOHLC_open); $i++ ) 
+		for ( $i=0; $i < count($this->arrOHLC_open ?? array()); $i++ ) 
 		{
 			if($refr)
 			{
@@ -2455,7 +2455,7 @@ class Chart_Ohlc extends Chart
 			if($j > 0)
 				echo $arrSer["series".$i] . "</series>\n";
 		
-			if( !$refr || $i < count($this->arrOHLC_open) - 1 )
+			if( !$refr || $i < count($this->arrOHLC_open ?? array()) - 1 )
 			{
 				echo "\n";
 			}
@@ -2467,7 +2467,7 @@ class Chart_Ohlc extends Chart
 	function get_point($row,$series)
 	{
 		$strLabelFormat=$this->labelFormat($this->strLabel, $row);
-		if($this->table_type!="db" || !count($this->chrt_array['customLabels']))
+		if($this->table_type!="db" || !count($this->chrt_array['customLabels'] ?? array()))
 		{
 			$strDataSeriesHigh = $row[$this->arrOHLC_high[$series]];
 			$strDataSeriesLow = $row[$this->arrOHLC_low[$series]];
@@ -2504,7 +2504,7 @@ class Chart_Ohlc extends Chart
 		if ($this->chrt_array["appearance"]["saxes"] == "true" )
 		{
 			echo "<extra>"."\n";
-			for ( $i=1; $i < count($this->arrOHLC_open); $i++ ) 
+			for ( $i=1; $i < count($this->arrOHLC_open ?? array()); $i++ ) 
 			{
 				$position = ( $i % 2 == 0 ) ? "Normal" : "Opposite";
 				echo "<y_axis name=\"".$this->chart_xmlencode($this->arrOHLC_high[$i])."\" position=\"".$position."\" enabled=\"true\">"."\n";

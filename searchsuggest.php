@@ -52,13 +52,13 @@ $controls = new EditControlsContainer(null, $pSet, PAGE_LIST, $cipherer);
 if(@$_SESSION[$strTableName."_mastertable"] != "")
 {
 	$masterTablesInfoArr = $pSet->getMasterTablesArr($strTableName);
-	for($i = 0; $i < count($masterTablesInfoArr); $i++) 
+	for($i = 0; $i < count($masterTablesInfoArr ?? array()); $i++) 
 	{
 		if( $_SESSION[$strTableName."_mastertable"] != $masterTablesInfoArr[$i]['mDataSourceTable'] )
 			continue;
 		
 		$detailKeys = $masterTablesInfoArr[$i]['detailKeys'];
-		for($j = 0; $j < count($detailKeys); $j++)
+		for($j = 0; $j < count($detailKeys ?? array()); $j++)
 		{
 			$masterWhere.= " and ";
 			$mastervalue = $cipherer->MakeDBValue($detailKeys[$j], @$_SESSION[$strTableName."_masterkey".($j + 1)], "", true);
@@ -140,7 +140,7 @@ foreach($allSearchFields as $f)
 	$qResult = $_connection->query( $strSQL );
 	
 	// fill $response array with the field's suggest value
-	while( ( $row = $qResult->fetchNumeric() ) && count($response) < $numberOfSuggests ) 
+	while( ( $row = $qResult->fetchNumeric() ) && count($response ?? array()) < $numberOfSuggests ) 
 	{
 		$val = $cipherer->DecryptField($f, $row[0]);
 		if(IsGuid($fType))
@@ -156,7 +156,7 @@ ksort($response, SORT_STRING);
 
 foreach($response as $value => $realValue)
 {
-	if( count($result) > $numberOfSuggests ) 
+	if( count($result ?? array()) > $numberOfSuggests ) 
 		break;
 	
 	$strValue = $value[0] == '_' ? substr($value, 1) : $value; // .net compatibility issue

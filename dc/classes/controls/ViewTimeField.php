@@ -24,15 +24,15 @@ class ViewTimeField extends ViewControl
 		
 		$numbers = parsenumbers( $data[ $this->field ] );
 		
-		if( !count($numbers) )
+		if( !count($numbers ?? array()) )
 			return "";
 			
-		while( count($numbers) < 3 )
+		while( count($numbers ?? array()) < 3 )
 		{
 			$numbers[] = 0;
 		}
 		
-		if( count($numbers) == 6 )
+		if( count($numbers ?? array()) == 6 )
 			return str_format_time( array(0, 0, 0, $numbers[3], $numbers[4], $numbers[5]) ); // sometimes data is datetime
 	 
 		return str_format_time( array(0, 0, 0, $numbers[0], $numbers[1], $numbers[2]) );		

@@ -91,7 +91,7 @@ class FilterControl
 		$this->filteredFields = $pageObj->searchClauseObj->filteredFields; 
 		$this->fieldType = $this->pSet->getFieldType($this->fName);
 		
-		if( count($this->filteredFields[ $this->fName ]) )
+		if( count($this->filteredFields[ $this->fName ] ?? array()) )
 			$this->filtered = true;
 			
 		$this->assignViewControls($viewControls);
@@ -299,7 +299,7 @@ class FilterControl
 		if( $this->multiSelect != FM_NONE && $this->filtered )
 			$this->addOutRangeValuesToFilter($filterCtrlBlocks);		
 		
-		if( !count($filterCtrlBlocks) )
+		if( !count($filterCtrlBlocks ?? array()) )
 			$this->visible = false;
 		
 		$this->extraBlocksProcessing($filterCtrlBlocks);

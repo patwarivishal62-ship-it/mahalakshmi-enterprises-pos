@@ -164,7 +164,7 @@ class EditControlsContainer
 	 */
 	function getControl($field, $id = "", $extraParmas = array())
 	{
-		if( count($extraParmas) && $extraParmas["getDetKeyReadOnlyCtrl"] ) 
+		if( count($extraParmas ?? array()) && $extraParmas["getDetKeyReadOnlyCtrl"] ) 
 		{
 			include_once(getabspath("classes/controls/Control.php"));
 			$className = $this->classNamesForEdit[ EDIT_FORMAT_READONLY ];
@@ -175,7 +175,7 @@ class EditControlsContainer
 			return $ctrl;
 		}
 		
-		if( count($extraParmas) && $extraParmas["getConrirmFieldCtrl"] ) 
+		if( count($extraParmas ?? array()) && $extraParmas["getConrirmFieldCtrl"] ) 
 		{
 			include_once(getabspath("classes/controls/Control.php"));
 			$className = $this->classNamesForEdit[ EDIT_FORMAT_PASSWORD ];

@@ -255,7 +255,7 @@ class ImportPage extends RunnerPage
 	{
 		parent::clearSessionKeys();
 		
-		if( !count($_POST) && !count($_GET) )
+		if( !count($_POST ?? array()) && !count($_GET ?? array()) )
 		{
 			unset( $_SESSION[ $this->sessionPrefix ."_tempImportFilePath" ] );
 			unset( $_SESSION[ $this->sessionPrefix ."_tempImportLogFilePath" ] );
@@ -307,7 +307,7 @@ class ImportPage extends RunnerPage
 	{		
 		$lines = $this->importExplode($importText);	
 		$lines = $this->removeEmptyLines( $lines );
-		if( !count($lines) )
+		if( !count($lines ?? array()) )
 			return array();
 			
 		$previewData = array();
@@ -327,7 +327,7 @@ class ImportPage extends RunnerPage
 		$linesData = array();
 		foreach($lines as $line)
 		{
-			if( count( $linesData ) >= 100 )
+			if( count($linesData ?? array()) >= 100 )
 				break;
 				
 			$linesData[] = $line;
@@ -406,7 +406,7 @@ class ImportPage extends RunnerPage
 		$hasDTFields = ImportPage::hasDateTimeFields( $fieldsData );		
 		
 		// traversing CSV file lines starting from the second one
-		while( ($line = getLineFromFile($fileHandle, 1000000)) !== FALSE && count( $linesData ) < 100 ) 
+		while( ($line = getLineFromFile($fileHandle, 1000000)) !== FALSE && count($linesData ?? array()) < 100 ) 
 		{
 			if( !strlen( trim($line) ) )
 				break;
@@ -444,7 +444,7 @@ class ImportPage extends RunnerPage
 		global $locale_info;
 		
 		$dateComponents = parsenumbers( $dateString );
-		if( count($dateComponents) < 3 )
+		if( count($dateComponents ?? array()) < 3 )
 			return "";
 		
 		$dateSeparator = $locale_info["LOCALE_SDATE"];	
@@ -483,7 +483,7 @@ class ImportPage extends RunnerPage
 	protected function getNLinesFromFile( $fileHandle, $N )
 	{
 		$lines = array();
-		while( count($lines) < $N )
+		while( count($lines ?? array()) < $N )
 		{
 			$line = getLineFromFile( $fileHandle, 1000000 );
 			if( $line === FALSE )
@@ -529,10 +529,10 @@ class ImportPage extends RunnerPage
 		
 		foreach($delimitersData as $delim => $data)
 		{
-			if( !count($data) )
+			if( !count($data ?? array()) )
 				continue;
 			
-			if( (count($firstTwoLines) == 1 || count($firstTwoLines) == 2 && $data[0] == $data[1]) && $data[0] > $maxNumOfElems )
+			if( (count($firstTwoLines ?? array()) == 1 || count($firstTwoLines ?? array()) == 2 && $data[0] == $data[1]) && $data[0] > $maxNumOfElems )
 			{
 				$maxNumOfElems = $data[0];
 				$delimiter = $delim;
@@ -599,13 +599,13 @@ class ImportPage extends RunnerPage
 			}
 		}
 		
-		if( !count($tempFieldArray) && !count($tempGNamesArray) && !count($tempLabelArray) )
+		if( !count($tempFieldArray ?? array()) && !count($tempGNamesArray ?? array()) && !count($tempLabelArray ?? array()) )
 			return array();
 			
-		if( count($tempFieldArray) >= count($tempLabelArray) && count($tempFieldArray) >= count($tempGNamesArray) )	
+		if( count($tempFieldArray ?? array()) >= count($tempLabelArray ?? array()) && count($tempFieldArray ?? array()) >= count($tempGNamesArray ?? array()) )	
 			return $tempFieldArray;
 			
-		if( count($tempLabelArray) >= count($tempFieldArray) && count($tempLabelArray) >= count($tempGNamesArray) )	
+		if( count($tempLabelArray ?? array()) >= count($tempFieldArray ?? array()) && count($tempLabelArray ?? array()) >= count($tempGNamesArray ?? array()) )	
 			return $tempLabelArray;
 			
 		return $tempGNamesArray;
@@ -631,7 +631,7 @@ class ImportPage extends RunnerPage
 		
 		$resultData = array();
 		$resultData["reportText"] = $this->getBasicReportText( $metaData["totalRecords"], $metaData["addedRecords"], $metaData["updatedRecords"] );
-		$resultData["unprocessedRecordsNumber"] = count( $metaData["errorMessages"] );
+		$resultData["unprocessedRecordsNumber"] = count($metaData["errorMessages"] ?? array());
 		$resultData["totalRecordsNumber"] = $metaData["totalRecords"] - $resultData["unprocessedRecordsNumber"];	
 			
 		// prepare a report file
@@ -640,7 +640,7 @@ class ImportPage extends RunnerPage
 		runner_save_file( $logFilePath, $reportFileText );
 		$resultData["logFilePath"] = $logFilePath;
 		
-		if( count( $metaData["unprocessedData"] ) )
+		if( count($metaData["unprocessedData"] ?? array()) )
 		{		
 			// prepare an unprocessed data log
 			$unprocFilePath = getabspath("templates_c/".$this->getUnprocessedDataFileName().".csv");
@@ -1002,7 +1002,7 @@ class ImportPage extends RunnerPage
 			$keyFieldsNames = array_intersect($fieldNames, $keys);
 
 			//	don't update if we don't have all the key field values
-			if( !$keyFieldsNames || count($keyFieldsNames) != count($keys) )
+			if( !$keyFieldsNames || count($keyFieldsNames ?? array()) != count($keys ?? array()) )
 				$failed = true;
 		}
 
@@ -1050,7 +1050,7 @@ class ImportPage extends RunnerPage
 		if( $failed )
 		{	
 			// report error
-			if( !count($unprocessedData) )
+			if( !count($unprocessedData ?? array()) )
 				$unprocessedData[] = $this->getImportFieldsLogCSVLine( $fieldNames );			
 			// nothing to update
 			$unprocessedData[] = $this->parseValuesDataInLogCSVLine( $rawvalues );
@@ -1140,10 +1140,10 @@ class ImportPage extends RunnerPage
 		if( $notImportedRecords )
 			$reportText.= mysprintf("%s records processed with errors", array($boldBegin.$notImportedRecords.$boldEnd));
 		
-		if( $notImportedRecords && count($errorMessages) )
+		if( $notImportedRecords && count($errorMessages ?? array()) )
 		{
 			$reportText .= ":";
-			for( $i = 0; $i < count($errorMessages); $i++ )
+			for( $i = 0; $i < count($errorMessages ?? array()); $i++ )
 			{
 				if( $isNotLogFile )
 				{

@@ -94,7 +94,7 @@ function ExportToExcel($rs, $nPageSize, $eventObj, $cipherer, $pageObj)
 			$row = $cipherer->DecryptFetchedArray( $pageObj->connection->fetch_array( $rs ) );
 	}
 	
-	if(count($arrTmpTotal))
+	if(count($arrTmpTotal ?? array()))
 	{
 		foreach($arrFields as $fName)
 		{

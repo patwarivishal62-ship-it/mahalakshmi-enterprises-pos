@@ -30,7 +30,7 @@ if(@$_SERVER["REQUEST_URI"])
 
 
 //E_STRICT has become a part of E_ALL since php 5.4 only
-error_reporting( (E_ALL | E_STRICT) & ~E_STRICT & ~E_NOTICE );
+error_reporting( (E_ALL | E_STRICT) & ~E_STRICT & ~E_NOTICE & ~E_DEPRECATED & ~E_WARNING ); //PHP 8.x runtime mask
 
 /// include php specific code
 include("phpfunctions.php");
@@ -74,7 +74,7 @@ if(!function_exists('json_encode') || !$useUTF8)
 
     function my_json_decode($value){
         $result = $GLOBALS['JSON_OBJECT']->decode($value);
-        if(is_null($result) || count($result) == 0)
+        if(is_null($result) || count($result ?? array()) == 0)
     		return array();
     	else
     		return $result;
@@ -88,7 +88,7 @@ else
 
     function my_json_decode($value){
         $result = json_decode($value,true);
-        if(is_null($result) || count($result) == 0)
+        if(is_null($result) || count($result ?? array()) == 0)
     		return array();
     	else
     		return $result;

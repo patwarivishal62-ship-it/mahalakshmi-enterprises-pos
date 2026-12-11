@@ -45,7 +45,7 @@ class OrderClause
 	
 	function hasFieldInList($fieldIndex)
 	{
-		for($i = 0; $i < count($this->fieldsList); $i++)
+		for($i = 0; $i < count($this->fieldsList ?? array()); $i++)
 			if($this->fieldsList[$i]->fieldIndex == $fieldIndex)
 				return $i;
 		return -1;
@@ -67,7 +67,7 @@ class OrderClause
 	function removeNonUserDefinedFields()
 	{
 		$newFieldsArray = array();
-		for($i = 0; $i < count($this->fieldsList); $i++)
+		for($i = 0; $i < count($this->fieldsList ?? array()); $i++)
 			if($this->fieldsList[$i]->userDefined)
 				$newFieldsArray[] = $this->fieldsList[$i];
 		$this->fieldsList = $newFieldsArray;
@@ -93,7 +93,7 @@ class OrderClause
 		$this->buildFieldLabels();
 		
 		//Shape sorting line for a request
-		for($i = 0; $i < count($this->fieldsList); $i ++)
+		for($i = 0; $i < count($this->fieldsList ?? array()); $i ++)
 		{
 			$this->listObject->strOrderBy .= ($this->listObject->pSet->GetFieldByIndex($this->fieldsList[$i]->fieldIndex) 
 				? ($this->listObject->strOrderBy != "" ? ", " : " ORDER BY ").$this->fieldsList[$i]->fieldIndex." "
@@ -131,7 +131,7 @@ class OrderClause
 		{
 			$keys = array();
 			$tKeys = $this->listObject->pSet->getTableKeys();
-			for($i = 0; $i < count($tKeys); $i ++) 
+			for($i = 0; $i < count($tKeys ?? array()); $i ++) 
 			{
 				if($this->listObject->pSet->getFieldIndex($tKeys[$i]))
 					$keys[] = $this->listObject->pSet->getFieldIndex($tKeys[$i]);
@@ -146,9 +146,9 @@ class OrderClause
 	function buildFieldsArrayForSortOrder()
 	{
 		$this->fieldsList = array();
-		if(count($this->listObject->gOrderIndexes)) 
+		if(count($this->listObject->gOrderIndexes ?? array())) 
 		{
-			for($i = 0; $i < count($this->listObject->gOrderIndexes); $i ++) 
+			for($i = 0; $i < count($this->listObject->gOrderIndexes ?? array()); $i ++) 
 				$this->fieldsList[] = new OrderField($this->listObject->gOrderIndexes[$i][0]
 					, $this->listObject->gOrderIndexes[$i][1], false);
 		}
@@ -191,9 +191,9 @@ class OrderClause
 	function addKeyFieldsToSortOrder()
 	{
 		$keys = $this->getKeyFieldsForSortOrder();
-		if(count($keys) && $this->moveNext) 
+		if(count($keys ?? array()) && $this->moveNext) 
 		{
-			for($i = 0; $i < count($keys); $i++)
+			for($i = 0; $i < count($keys ?? array()); $i++)
 			{ 
 				$this->addField($keys[$i], 'a', false);
 			}
@@ -205,7 +205,7 @@ class OrderClause
 	 */
 	function buildFieldLabels()
 	{
-		for($i = 0; $i < count($this->fieldsList); $i ++) 
+		for($i = 0; $i < count($this->fieldsList ?? array()); $i ++) 
 		{
 			$order_field = $this->listObject->pSet->GetFieldByIndex( $this->fieldsList[$i]->fieldIndex );
 			$orderFieldName = GoodFieldName($order_field);

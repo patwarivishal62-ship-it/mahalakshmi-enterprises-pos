@@ -130,11 +130,11 @@ function db2time($str)
 		if(preg_match($pattern,$str,$parsed))
 		{
 		  $y=$parsed[1];
-		  $mo=(count($parsed)>2)?$parsed[2]:1;
-		  $d=(count($parsed)>3)?$parsed[3]:1;
-		  $h=(count($parsed)>4)?$parsed[4]:0;
-		  $mi=(count($parsed)>5)?$parsed[5]:0;
-		  $s=(count($parsed)>6)?$parsed[6]:0;
+		  $mo=(count($parsed ?? array())>2)?$parsed[2]:1;
+		  $d=(count($parsed ?? array())>3)?$parsed[3]:1;
+		  $h=(count($parsed ?? array())>4)?$parsed[4]:0;
+		  $mi=(count($parsed ?? array())>5)?$parsed[5]:0;
+		  $s=(count($parsed ?? array())>6)?$parsed[6]:0;
 		}
 		else
 		  return array();

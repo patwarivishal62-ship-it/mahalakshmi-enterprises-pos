@@ -133,7 +133,7 @@ switch ($requestAction) {
     	{
     		$keys = array();
 	    	$tKeys = $pSet->getTableKeys();
-			for($i = 0; $i < count($tKeys); $i++)
+			for($i = 0; $i < count($tKeys ?? array()); $i++)
 			{
 				if($isPDF)
 					$keys[$tKeys[$i]] = $params["key".($i+1)];
@@ -168,7 +168,7 @@ switch ($requestAction) {
 				if( $row )
 				{
 					$filesArray = my_json_decode($row[$field]);
-					if(!is_array($filesArray) || count($filesArray) == 0)
+					if(!is_array($filesArray) || count($filesArray ?? array()) == 0)
 					{
 						if($row[$field] == "")
 							$filesArray = array();

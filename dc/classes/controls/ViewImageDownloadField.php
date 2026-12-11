@@ -186,7 +186,7 @@ class ViewImageDownloadField extends ViewFileField
 				$resultValues[] = $imageValue;
 		}
 		
-		if(count($resultValues) > 1 || count($resultValues) == 1 && $this->setOfThumbnails)
+		if(count($resultValues ?? array()) > 1 || count($resultValues ?? array()) == 1 && $this->setOfThumbnails)
 		{
 			if($this->container->pageType == PAGE_EXPORT || $this->container->forExport != '')
 				return implode(', ', $resultValues);
@@ -194,7 +194,7 @@ class ViewImageDownloadField extends ViewFileField
 			if($this->container->pageType == PAGE_PRINT)
 				return implode('<br />', $resultValues);
 				
-			for($i = 0; $i < count($resultValues); $i++)
+			for($i = 0; $i < count($resultValues ?? array()); $i++)
 			{
 				if($i == 0)
 					$resultValues[$i] = '<li>'.$resultValues[$i].'</li>';
@@ -203,7 +203,7 @@ class ViewImageDownloadField extends ViewFileField
 			}
 
 			$divBigThumbnails = '';
-			if( count($arBigThumbnails) )	
+			if( count($arBigThumbnails ?? array()) )	
 				$divBigThumbnails = '<div class="big-thumbnails" '.$divBigThumbnailsSize.'>'.implode('', $arBigThumbnails).'</div>';
 			
 			if( !$divSize && !$this->setOfThumbnails )
@@ -214,7 +214,7 @@ class ViewImageDownloadField extends ViewFileField
 			return '<div style="position:relative;" class="viewImage">'.$presudoSlider.'</div>';
 		}
 		
-		if(count($resultValues) == 1)
+		if(count($resultValues ?? array()) == 1)
 			return $resultValues[0];
 		
 		return '<img src="'.GetRootPathForResources("images/no_image.gif").'" />';

@@ -73,7 +73,7 @@ class AuditTrailTable
 		if($retval)
 		{
 			$str="";
-			if(count($keys)>0)
+			if(count($keys ?? array())>0)
 			{
 				$str.=$this->strKeysHeader."\r\n";
 				foreach($keys as $idx=>$val)
@@ -118,7 +118,7 @@ class AuditTrailTable
 		if($retval)
 		{
 			$str="";
-			if(count($keys)>0)
+			if(count($keys ?? array())>0)
 			{
 				$str.=$this->strKeysHeader."\r\n";
 				foreach($newvalues as $idx=>$val)
@@ -201,7 +201,7 @@ class AuditTrailTable
 		if($retval)
 		{
 			$str="";
-			if(count($keys)>0)
+			if(count($keys ?? array())>0)
 			{
 				$str.=$this->strKeysHeader."\r\n";
 				foreach($keys as $idx=>$val)
@@ -415,7 +415,7 @@ class AuditTrailFile
 			$retval=$globalEvents->OnAuditLog($this->strAdd, $this->params, $table, $keys, $values, $arr);
 		if($retval)
 		{
-			if(count($keys)>0)
+			if(count($keys ?? array())>0)
 			{
 				$key="";
 				foreach($keys as $idx=>$val)
@@ -465,7 +465,7 @@ class AuditTrailFile
 			$retval=$globalEvents->OnAuditLog($this->strEdit, $this->params, $table, $keys, $newvalues, $oldvalues);
 		if($retval)
 		{
-			if(count($keys)>0)
+			if(count($keys ?? array())>0)
 			{
 				$key="";
 				foreach($keys as $idx=>$val)
@@ -539,7 +539,7 @@ class AuditTrailFile
 			$retval=$globalEvents->OnAuditLog($this->strDelete, $this->params, $table, $keys, $values, $arr);
 		if($retval)
 		{
-			if(count($keys)>0)
+			if(count($keys ?? array())>0)
 			{
 				$key="";
 				foreach($keys as $idx=>$val)

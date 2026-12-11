@@ -142,7 +142,7 @@ class ViewControlsContainer
 		$getFieldsFunc = "get".$pageTypeStr."Fields";
 		$appearOnPageFunc = "appearOn".$pageTypeStr."Page";
 		$fields = $this->pSet->$getFieldsFunc();
-		for($i = 0; $i < count($fields); $i++)
+		for($i = 0; $i < count($fields ?? array()); $i++)
 		{
 			if($this->pSet->$appearOnPageFunc($fields[$i]))
 			{

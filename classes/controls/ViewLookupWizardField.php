@@ -223,7 +223,7 @@ class ViewLookupWizardField extends ViewControl
 		if( !strlen($in) )
 			return array( $value );
 		 
-		if( count($this->resolvedLookupValues[ $value ]) )
+		if( count($this->resolvedLookupValues[ $value ] ?? array()) )
 			return $this->resolvedLookupValues[ $value ];	
 		
 		$LookupSQL = $this->getMultiselectLookupResolvingSQL($value, $in);
@@ -245,7 +245,7 @@ class ViewLookupWizardField extends ViewControl
 			$lookupValues[] = $this->getDecryptLookupValue( $lookupvalue );
 		}
 		
-		if( count($lookupValues) ) 
+		if( count($lookupValues ?? array()) ) 
 			$this->resolvedLookupValues[ $value ] = $lookupValues;
 		
 		return $lookupValues;	

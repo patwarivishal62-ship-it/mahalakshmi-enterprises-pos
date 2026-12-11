@@ -32,7 +32,7 @@ if(mlang_getcurrentlang()=="English")
 	$fieldLabelscustomers["English"]["customer_address"] = "Customer Address";
 	$fieldToolTipscustomers["English"]["customer_address"] = "";
 	$placeHolderscustomers["English"]["customer_address"] = "";
-	if (count($fieldToolTipscustomers["English"]))
+	if (count($fieldToolTipscustomers["English"] ?? array()))
 		$tdatacustomers[".isUseToolTips"] = true;
 }
 if(mlang_getcurrentlang()=="")
@@ -41,7 +41,7 @@ if(mlang_getcurrentlang()=="")
 	$fieldToolTipscustomers[""] = array();
 	$placeHolderscustomers[""] = array();
 	$pageTitlescustomers[""] = array();
-	if (count($fieldToolTipscustomers[""]))
+	if (count($fieldToolTipscustomers[""] ?? array()))
 		$tdatacustomers[".isUseToolTips"] = true;
 }
 

@@ -87,7 +87,7 @@ class OrderClause
 	 */
 	protected function hasFieldInList( $fieldIndex )
 	{
-		for($i = 0; $i < count( $this->fieldsList ); $i++)
+		for($i = 0; $i < count($this->fieldsList ?? array()); $i++)
 		{
 			if( $this->fieldsList[ $i ]->fieldIndex == $fieldIndex )
 				return $i;
@@ -126,7 +126,7 @@ class OrderClause
 	{
 		$newFieldsArray = array();
 		
-		for($i = 0; $i < count( $this->fieldsList ); $i++)
+		for($i = 0; $i < count($this->fieldsList ?? array()); $i++)
 		{
 			if( $this->fieldsList[ $i ]->userDefined )
 				$newFieldsArray[] = $this->fieldsList[ $i ];
@@ -148,7 +148,7 @@ class OrderClause
 			if( $this->sortByCtrlIdx )
 				return $this->getOrderClauseBySortByCtrlIdx( $this->sortByCtrlIdx - 1 );
 			
-			if( !count( $this->orderIndexes ) && ( !$this->reoderByHeaderClickingEnabled || !$this->sortedByColumnHeaders() ) )
+			if( !count($this->orderIndexes ?? array()) && ( !$this->reoderByHeaderClickingEnabled || !$this->sortedByColumnHeaders() ) )
 				return $this->getOrderClauseBySortByCtrlIdx( 0 );
 		}	
 			
@@ -180,7 +180,7 @@ class OrderClause
 			// Add key fields to the order clause
 			$keys = $this->getKeyFieldsForSortOrder();
 			
-			for($i = 0; $i < count( $keys ); $i++)
+			for($i = 0; $i < count($keys ?? array()); $i++)
 			{
 				if( !in_array( $keys[ $i ] , $indices ) )
 					$orderClause.= ($orderClause != "" ? ", " : "").$keys[ $i ]." ASC";
@@ -201,7 +201,7 @@ class OrderClause
 		
 		$orderByClauseParts = array();
 		
-		for($i = 0; $i < count( $this->fieldsList ); $i ++)
+		for($i = 0; $i < count($this->fieldsList ?? array()); $i ++)
 		{
 			if( !$this->pSet->GetFieldByIndex( $this->fieldsList[ $i ]->fieldIndex ) )
 				continue;
@@ -238,7 +238,7 @@ class OrderClause
 	public function adjustFiledList()
 	{
 		//if( !strlen( $this->storedPageOrderByClause ) )
-		if( !count( $this->fieldsList ) )
+		if( !count($this->fieldsList ?? array()) )
 			$this->buildFieldsArrayForSortOrder();
 		
 		if( $this->requestOrderParams || $this->sortByCtrlIdx )
@@ -262,7 +262,7 @@ class OrderClause
 		{
 			$keys = array();
 			$tKeys = $this->pSet->getTableKeys();
-			for($i = 0; $i < count($tKeys); $i ++) 
+			for($i = 0; $i < count($tKeys ?? array()); $i ++) 
 			{
 				if( $this->pSet->getFieldIndex( $tKeys[ $i ] ) )
 					$keys[] = $this->pSet->getFieldIndex( $tKeys[ $i ] );
@@ -281,9 +281,9 @@ class OrderClause
 	{
 		$this->fieldsList = array();
 		
-		if( count( $this->orderIndexes ) ) 
+		if( count($this->orderIndexes ?? array()) ) 
 		{
-			for($i = 0; $i < count( $this->orderIndexes ); $i ++)
+			for($i = 0; $i < count($this->orderIndexes ?? array()); $i ++)
 			{
 				$this->fieldsList[] = new OrderField( $this->orderIndexes[ $i ][0], $this->orderIndexes[ $i ][1], false );
 			}
@@ -342,9 +342,9 @@ class OrderClause
 	{
 		$keys = $this->getKeyFieldsForSortOrder();
 		
-		if( count($keys) && $this->moveNext ) 
+		if( count($keys ?? array()) && $this->moveNext ) 
 		{
-			for($i = 0; $i < count($keys); $i++)
+			for($i = 0; $i < count($keys ?? array()); $i++)
 			{ 
 				$this->addField( $keys[ $i ], "a", false );
 			}
@@ -377,7 +377,7 @@ class OrderClause
 		if( !is_array( $sortByFieldsData ) )
 		{		
 			// default order by
-			for( $i = 0; $i < count( $this->orderIndexes ); $i++ )
+			for( $i = 0; $i < count($this->orderIndexes ?? array()); $i++ )
 			{
 				$pos = array_search( $this->orderIndexes[ $i ][0]." ".$this->orderIndexes[ $i ][1], $orderDataStrings );
 				if( $pos !== FALSE )
@@ -409,7 +409,7 @@ class OrderClause
 	{
 		$arrFieldForSort = array();
 		$arrHowFieldSort = array();
-		for($i = 0; $i < count($this->fieldsList); $i++)
+		for($i = 0; $i < count($this->fieldsList ?? array()); $i++)
 		{
 			$arrFieldForSort[] = $this->fieldsList[ $i ]->fieldIndex; 
 			$arrHowFieldSort[] = $this->fieldsList[ $i ]->orderDirection; 
@@ -431,7 +431,7 @@ class OrderClause
 			
 		$sortSettings = $this->pSet->getSortControlSettingsJSONString();
 		$sortSettings = my_json_decode( $sortSettings );
-		if( !$sortSettings || !count( $sortSettings ) )
+		if( !$sortSettings || !count($sortSettings ?? array()) )
 		{
 			$sortSettings = array();
 			
@@ -496,12 +496,12 @@ class OrderClause
 			$orderData[] = array( "fieldIndex" => $fieldIndex, "orderDirection" => $orderDirection );	
 		}
 
-		if( count( $orderData ) && $this->moveNext )
+		if( count($orderData ?? array()) && $this->moveNext )
 		{
 			// Add key fields to the order clause
 			$keys = $this->getKeyFieldsForSortOrder();
 			
-			for($i = 0; $i < count( $keys ); $i++)
+			for($i = 0; $i < count($keys ?? array()); $i++)
 			{
 				if( !in_array( $keys[ $i ] , $indices ) )
 					$orderData[] =  array( "fieldIndex" => $keys[ $i ], "orderDirection" => "ASC" );
@@ -516,7 +516,7 @@ class OrderClause
 	 */
 	public function sortedByColumnHeaders()
 	{
-		for($i = 0; $i < count($this->fieldsList); $i++)
+		for($i = 0; $i < count($this->fieldsList ?? array()); $i++)
 		{
 			if( $this->fieldsList[ $i ]->userDefined )
 				return true; 
@@ -552,17 +552,17 @@ class OrderClause
 		if( !$this->sortedByColumnHeaders() )
 		{		
 			// default
-			if( !count( $this->orderIndexes ) )
+			if( !count($this->orderIndexes ?? array()) )
 				return 0;
 
-			for($i = 0; $i < count( $this->orderIndexes ); $i ++)
+			for($i = 0; $i < count($this->orderIndexes ?? array()); $i ++)
 			{
 				$orderMarkParts[] = $this->orderFieldDataString( $this->orderIndexes[ $i ][0], $this->orderIndexes[ $i ][1] );
 			}
 		} 
 		else
 		{
-			for($i = 0; $i < count( $this->fieldsList ); $i++)
+			for($i = 0; $i < count($this->fieldsList ?? array()); $i++)
 			{
 				$fieldName = $this->pSet->GetFieldByIndex( $this->fieldsList[ $i ]->fieldIndex );
 				if( !$this->fieldsList[ $i ]->userDefined || !$fieldName )

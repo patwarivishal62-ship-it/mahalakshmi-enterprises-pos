@@ -60,7 +60,7 @@ class ViewFileField extends ViewControl
 	function getFilesArray($value)
 	{
 		$filesArray = my_json_decode($value);
-		if(!is_array($filesArray) || count($filesArray) == 0)
+		if(!is_array($filesArray) || count($filesArray ?? array()) == 0)
 		{
 			if($value == "")
 				$filesArray = array();

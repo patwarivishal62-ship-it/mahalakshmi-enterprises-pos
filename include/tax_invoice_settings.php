@@ -410,7 +410,7 @@ if(mlang_getcurrentlang()=="English")
 	$fieldLabelstax_invoice["English"]["state_code"] = "State Code";
 	$fieldToolTipstax_invoice["English"]["state_code"] = "";
 	$placeHolderstax_invoice["English"]["state_code"] = "";
-	if (count($fieldToolTipstax_invoice["English"]))
+	if (count($fieldToolTipstax_invoice["English"] ?? array()))
 		$tdatatax_invoice[".isUseToolTips"] = true;
 }
 if(mlang_getcurrentlang()=="")
@@ -428,7 +428,7 @@ if(mlang_getcurrentlang()=="")
 	$fieldLabelstax_invoice[""]["state_code"] = "State Code";
 	$fieldToolTipstax_invoice[""]["state_code"] = "";
 	$placeHolderstax_invoice[""]["state_code"] = "";
-	if (count($fieldToolTipstax_invoice[""]))
+	if (count($fieldToolTipstax_invoice[""] ?? array()))
 		$tdatatax_invoice[".isUseToolTips"] = true;
 }
 

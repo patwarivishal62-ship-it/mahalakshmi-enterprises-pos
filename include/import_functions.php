@@ -109,7 +109,7 @@ function testMonth( $number )
 	$match = array();
 	$matched = preg_match('/0[1-9]|1[0-2]/', $number, $match);
 	
-	if( $matched && count($match) || 1 <= $number && $number <= 12 )
+	if( $matched && count($match ?? array()) || 1 <= $number && $number <= 12 )
 		return true;
 		
 	return false;	

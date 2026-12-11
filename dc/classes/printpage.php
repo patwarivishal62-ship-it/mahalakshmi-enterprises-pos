@@ -79,7 +79,7 @@ class PrintPage extends RunnerPage
 
 		$this->printGridLayout = $this->pSet->getPrintGridLayout();
 		
-		for($i = 0; $i < count($this->detailKeysByM); $i++)
+		for($i = 0; $i < count($this->detailKeysByM ?? array()); $i++)
 		{
 			$this->masterKeys[] = $_SESSION[ $this->sessionPrefix . "_masterkey" . ( $i + 1 ) ];
 		}
@@ -105,7 +105,7 @@ class PrintPage extends RunnerPage
 		foreach(@$_REQUEST["selection"] as $keyblock)
 		{
 			$arr = explode("&",refine($keyblock));
-			if(count($arr) < count($keyFields))
+			if(count($arr ?? array()) < count($keyFields ?? array()))
 				continue;
 			$keys = array();
 			foreach($arr as $i => $value)
@@ -222,7 +222,7 @@ class PrintPage extends RunnerPage
 		$arrHowFieldSort = array();
 		require_once getabspath('classes/orderclause.php');
 		$fieldList = unserialize( $_SESSION[ $this->sessionPrefix . "_orderFieldsList" ] );
-		for($i = 0; $i < count($fieldList); $i++)
+		for($i = 0; $i < count($fieldList ?? array()); $i++)
 		{
 			$this->customFieldForSort[] = $fieldList[$i]->fieldIndex; 
 			$this->customHowFieldSort[] = $fieldList[$i]->orderDirection; 
@@ -463,7 +463,7 @@ class PrintPage extends RunnerPage
 		
 		$keyFields = $this->pSet->getTableKeys();
 		$keylink = "";
-		for($i = 0; $i < count( $keyFields ); $i ++)
+		for($i = 0; $i < count($keyFields ?? array()); $i ++)
 			$keylink.= "&key".($i + 1) . "=" . runner_htmlspecialchars( rawurlencode( @$data[ $keyFields[$i] ] ) );
 
 
@@ -472,7 +472,7 @@ class PrintPage extends RunnerPage
 		
 
 		$printFields = &$this->pSet->getPrinterFields();
-		for($i = 0; $i < count($printFields); $i++) 
+		for($i = 0; $i < count($printFields ?? array()); $i++) 
 		{
 			$record[GoodFieldName($printFields[$i])."_value"] = $this->showDBValue( $printFields[$i], $data, $keylink );
 			$this->setRowClassNames($record, $printFields[$i]);
@@ -699,7 +699,7 @@ class PrintPage extends RunnerPage
 	public function printMasterTableInfo() 
 	{
 		$masterTablesInfoArr = $this->pSet->getMasterTablesArr( $this->tName );
-		if( !count($masterTablesInfoArr)  )
+		if( !count($masterTablesInfoArr ?? array())  )
 			return;
 			
 		foreach( $masterTablesInfoArr as $masterTableData )

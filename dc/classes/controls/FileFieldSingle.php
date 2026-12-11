@@ -55,7 +55,7 @@ class FileFieldSingle extends EditControl
 		{
 			// show current file
 			$newUploaderFilesData = my_json_decode($value);		
-			$newUploaderWasUsed = is_array($newUploaderFilesData) && count($newUploaderFilesData) > 0;
+			$newUploaderWasUsed = is_array($newUploaderFilesData) && count($newUploaderFilesData ?? array()) > 0;
 			
 			$fileData = $newUploaderWasUsed ? $newUploaderFilesData[0] : array();		
 			$fileName = $newUploaderWasUsed ? $fileData["usrName"] : $value;

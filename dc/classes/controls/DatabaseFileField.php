@@ -201,7 +201,7 @@ class DatabaseFileField extends EditControl
 					$ext = CheckImageExtension(GetUploadedFileName("value_".$this->goodFieldName."_".$this->id));
 					$thumb = CreateThumbnail($this->webValue, $this->pageObject->pSetEdit->getThumbnailSize($this->field), $ext);
 					$blobfields[] = $this->pageObject->pSetEdit->getStrThumbnail($this->field);
-					$avalues[$blobfields[count($blobfields) - 1]] = $thumb;
+					$avalues[$blobfields[count($blobfields ?? array()) - 1]] = $thumb;
 				}
 				if($this->pageObject->pSetEdit->getResizeOnUpload($this->field))
 				{
@@ -212,7 +212,7 @@ class DatabaseFileField extends EditControl
 			else if($this->pageObject->pageType == PAGE_EDIT && $this->pageObject->pSetEdit->getCreateThumbnail($this->field))
 			{
 				$blobfields[] = $this->pageObject->pSetEdit->getStrThumbnail($this->field);
-				$avalues[$blobfields[count($blobfields) - 1]] = "";
+				$avalues[$blobfields[count($blobfields ?? array()) - 1]] = "";
 			}
 			$blobfields[] = $this->field;		
 			$avalues[$this->field] = $this->webValue;

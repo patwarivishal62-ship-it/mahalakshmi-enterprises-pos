@@ -106,7 +106,7 @@ class RunnerLdap
 	function runner_ldap_getData($filter, $attributes = array())
 	{
 		$ldap_dn = $this->ldap_DomainToDN($this->ldap_domainName);
-		if( !count($attributes) )
+		if( !count($attributes ?? array()) )
 			$query = ldap_search($this->ldapconn, $ldap_dn, $filter);
 		else 
 			$query = ldap_search($this->ldapconn, $ldap_dn, $filter, $attributes);	

@@ -490,7 +490,7 @@ class ViewControl
 		foreach($chars as $char) 
 		{
 			$valueArr = $this->getSplitStringWithCapturedDelimiters('/'.$char.'/', $value);
-			if( count($valueArr) == 1 || !preg_match($pattern, $char, $matches) ) 
+			if( count($valueArr ?? array()) == 1 || !preg_match($pattern, $char, $matches) ) 
 				continue;
 				
 			$valueArr2 = array();

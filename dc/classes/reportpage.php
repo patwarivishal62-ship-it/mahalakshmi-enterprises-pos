@@ -173,7 +173,7 @@ class ReportPage extends RunnerPage
 		$sum_x = $_options['bReportHorizontalSummary']; 
 		$sum_y = $_options['bReportVerticalSummary'];
 
-		$lastPos = count($cross_array["group_fields"]);	
+		$lastPos = count($cross_array["group_fields"] ?? array());	
 		$cross_array["group_fields"][ $lastPos ]["sum_total"] = $sum_x || $sum_y;
 		$cross_array["group_fields"][ $lastPos ]["sum_x"] = $sum_x;
 		$cross_array["group_fields"][ $lastPos ]["sum_y"] = $sum_y;		
@@ -227,7 +227,7 @@ class ReportPage extends RunnerPage
 		
 		$grid_row["data"] = $crosstableObj->getCrossTableData();		
 		
-		if( count($grid_row["data"]) > 0 )
+		if( count($grid_row["data"] ?? array()) > 0 )
 		{
 			$this->xt->assign("grid_row", $grid_row);
 			$this->xt->assignbyref("group_header", $crosstableObj->getCrossTableHeader());
@@ -314,7 +314,7 @@ class ReportPage extends RunnerPage
 			$this->xt->assign($key, $value);
 		}			
 		
-		if( count($this->arrReport['list']) > 0)
+		if( count($this->arrReport['list'] ?? array()) > 0)
 		{
 			$this->xt->assign('grid_row', array('data' => $this->arrReport['list']));
 		}
@@ -407,14 +407,14 @@ class ReportPage extends RunnerPage
 			$record = array();
 			$this->genId();
 			
-			$gridRowInd = count($this->controlsMap['gridRows']);
+			$gridRowInd = count($this->controlsMap['gridRows'] ?? array());
 			$this->controlsMap['gridRows'][$gridRowInd] = array();
 			$this->controlsMap['gridRows'][$gridRowInd]['id'] = $this->recId;
 			$this->controlsMap['gridRows'][$gridRowInd]['rowInd'] = $gridRowInd;
 			//Add the connection with containing row. It's important for vertical layout's multiple records per row mode
 			$this->controlsMap['gridRows'][$gridRowInd]['keyFields'] = array();
 			$this->controlsMap['gridRows'][$gridRowInd]['keys'] = array();
-			for($i = 0; $i < count($tKeys); $i ++) {
+			for($i = 0; $i < count($tKeys ?? array()); $i ++) {
 				$this->controlsMap['gridRows'][$gridRowInd]['keyFields'][$i] = $tKeys[$i];
 				$this->controlsMap['gridRows'][$gridRowInd]['keys'][$i] = $data[$tKeys[$i].'_value'];
 			}
@@ -457,7 +457,7 @@ class ReportPage extends RunnerPage
 	 */
 	protected function getnoRecOnFirstPageWhereCondition()
 	{
-		if( $this->pSet->noRecordsOnFirstPage() && !count($_GET) && !count($_POST) ||
+		if( $this->pSet->noRecordsOnFirstPage() && !count($_GET ?? array()) && !count($_POST ?? array()) ||
 			$this->pSet->noRecordsOnFirstPage() && $this->mode == REPORT_DASHBOARD && !$this->searchClauseObj->isSearchFunctionalityActivated() )
 			return "1=0";
 		
@@ -530,7 +530,7 @@ class ReportPage extends RunnerPage
 		
 		// report field info
 		$extraParams['repGroupFields'] = $this->pSet->getReportGroupFieldsData();
-		$extraParams['repGroupFieldsCount'] = count( $extraParams['repGroupFields'] );		
+		$extraParams['repGroupFieldsCount'] = count($extraParams['repGroupFields'] ?? array());		
 		
 		$paramfieldArr = array();
 		$reportFields = $this->pSet->getFieldsList();
@@ -572,7 +572,7 @@ class ReportPage extends RunnerPage
 		
 		if( $reportGroupFields )
 		{			
-			for($i = 0; $i < count($this->arrGroupsPerPage); $i++)
+			for($i = 0; $i < count($this->arrGroupsPerPage ?? array()); $i++)
 			{			
 				if($this->arrGroupsPerPage[$i] != -1)
 					$rpp.= "<option value=\"".$this->arrGroupsPerPage[$i]."\" ".($this->pageSize == $this->arrGroupsPerPage[$i] ? "selected" : "").">".$this->arrGroupsPerPage[$i]."</option>";
@@ -582,7 +582,7 @@ class ReportPage extends RunnerPage
 		}	
 		else
 		{		
-			for($i = 0; $i < count($this->arrRecsPerPage); $i++)
+			for($i = 0; $i < count($this->arrRecsPerPage ?? array()); $i++)
 			{
 				if($this->arrRecsPerPage[$i] != -1)
 					$rpp.= "<option value=\"".$this->arrRecsPerPage[$i]."\" ".($this->pageSize == $this->arrRecsPerPage[$i] ? "selected" : "").">".$this->arrRecsPerPage[$i]."</option>";
@@ -660,7 +660,7 @@ class ReportPage extends RunnerPage
 		$this->xt->assign("prints_block", $allow_export && ($this->crossTable || $this->arrReport['countRows'] > 0));
 		$this->xt->assign("advsearchlink_attrs", "id=\"advButton".$this->id."\"");
 
-		if( !$this->crossTable && $allow_search && count($this->arrGroupsPerPage) )
+		if( !$this->crossTable && $allow_search && count($this->arrGroupsPerPage ?? array()) )
 		{
 			$this->xt->assign("recordspp_block", true);
 			$this->createPerPage();

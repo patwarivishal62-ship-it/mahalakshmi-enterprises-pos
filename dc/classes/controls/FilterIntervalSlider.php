@@ -388,7 +388,7 @@ class FilterIntervalSlider extends FilterControl
 		$filterCtrlBlocks = array(); 
 		$this->addFilterBlocksFromDB($filterCtrlBlocks);
 
-		if( !count($filterCtrlBlocks) )
+		if( !count($filterCtrlBlocks ?? array()) )
 			$this->visible = false;
 			
 		if($this->visible)

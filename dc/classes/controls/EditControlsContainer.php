@@ -136,7 +136,7 @@ class EditControlsContainer
 			$fields = array_merge($searchFields, $fields);
 			$fields = array_unique($fields);			
 		}
-		for($i = 0; $i < count($fields); $i++)
+		for($i = 0; $i < count($fields ?? array()); $i++)
 		{
 			$appear = false;
 			if($this->pageType == PAGE_REGISTER || $this->pageType == PAGE_SEARCH || in_array($fields[$i], $searchFields))
@@ -159,7 +159,7 @@ class EditControlsContainer
 	 */
 	function getControl($field, $id = "", $extraParmas = array())
 	{
-		if( count($extraParmas) && $extraParmas["getDetKeyReadOnlyCtrl"] ) 
+		if( count($extraParmas ?? array()) && $extraParmas["getDetKeyReadOnlyCtrl"] ) 
 		{
 			include_once(getabspath("classes/controls/Control.php"));
 			$cTypes = new ControlTypes();
@@ -171,7 +171,7 @@ class EditControlsContainer
 			return $ctrl;
 		}
 		
-		if( count($extraParmas) && $extraParmas["getConrirmFieldCtrl"] ) 
+		if( count($extraParmas ?? array()) && $extraParmas["getConrirmFieldCtrl"] ) 
 		{
 			include_once(getabspath("classes/controls/Control.php"));
 			$cTypes = new ControlTypes();

@@ -29,7 +29,7 @@ class SearchPage extends RunnerPage
 		$this->formBricks["header"] = "searchheader";
 		$this->formBricks["footer"] = "searchbuttons";
 		
-		if( count( $this->extraPageParams ) )
+		if( count($this->extraPageParams ?? array()) )
 			$this->jsSettings["tableSettings"][ $this->tName ]["extraSearchPageParams"] = $this->extraPageParams;
 	}
 		
@@ -119,7 +119,7 @@ class SearchPage extends RunnerPage
 	
 			$srchFields = $this->searchClauseObj->getSearchCtrlParams( $field );
 			$firstFieldParams = array();
-			if( count( $srchFields ) )
+			if( count($srchFields ?? array()) )
 			{
 				$firstFieldParams = $srchFields[0];
 			}

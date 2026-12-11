@@ -128,7 +128,7 @@ class DashboardPage extends RunnerPage
 	{
 		parent::clearSessionKeys();
 		
-		if( !count($_POST) && ( !count($_GET) || count($_GET) == 1 && isset($_GET["menuItemId"]) ) )
+		if( !count($_POST ?? array()) && ( !count($_GET ?? array()) || count($_GET ?? array()) == 1 && isset($_GET["menuItemId"]) ) )
 		{
 			$this->unsetAllPageSessionKeys();
 		}

@@ -219,14 +219,14 @@ class DashboardPage extends RunnerPage
 	 */
 	function clearSessionKeys()
 	{
-		if ( count($_POST) && $_POST["mode"] == "dashsearch" )
+		if ( count($_POST ?? array()) && $_POST["mode"] == "dashsearch" )
 		{
 			return;
 		}
 
 		parent::clearSessionKeys();
 		
-		if( !count($_POST) && ( !count($_GET) || count($_GET) == 1 && isset($_GET["menuItemId"]) ) )
+		if( !count($_POST ?? array()) && ( !count($_GET ?? array()) || count($_GET ?? array()) == 1 && isset($_GET["menuItemId"]) ) )
 		{
 			$this->unsetAllPageSessionKeys();
 		}

@@ -61,7 +61,7 @@ class FileField extends EditControl
 		$this->initUploadHandler();
 		$this->upload_handler->formStamp = $this->formStamp;
 		$filesArray = my_json_decode($value);
-		if(!is_array($filesArray) || count($filesArray) == 0)
+		if(!is_array($filesArray) || count($filesArray ?? array()) == 0)
 		{
 			if(!$value)
 				$jsonValue = "[]";
@@ -77,7 +77,7 @@ class FileField extends EditControl
 		
 		if($this->pageObject->pageType == PAGE_EDIT)
 		{
-			if(count($this->pageObject->keys) > 0)
+			if(count($this->pageObject->keys ?? array()) > 0)
 			{
 				$i = 1;
 				foreach($this->pageObject->keys as $keyName => $keyValue)
@@ -275,11 +275,11 @@ class FileField extends EditControl
 		if (FieldSubmitted($this->goodFieldName."_".$this->id) && $this->formStamp != "")
 		{
 			$filesArray = my_json_decode($this->webValue);
-			if(!is_array($filesArray) || count($filesArray) == 0)
+			if(!is_array($filesArray) || count($filesArray ?? array()) == 0)
 				$this->webValue = "";
 			else 
 			{
-				if(count($_SESSION["mupload_".$this->formStamp]) > 0)
+				if(count($_SESSION["mupload_".$this->formStamp] ?? array()) > 0)
 				{
 					foreach($_SESSION["mupload_".$this->formStamp] as $fileArray)
 						$fileArray["deleted"] = true;
@@ -299,7 +299,7 @@ class FileField extends EditControl
 						if($this->pageObject->pSetEdit->getCreateThumbnail($this->field) 
 							&& $sessionFile["thumbnail"] != "")
 						{
-							$lastIndex = count($result) - 1; 
+							$lastIndex = count($result ?? array()) - 1; 
 							$result[$lastIndex]["thumbnail"] = $sessionFile["thumbnail"];
 							$result[$lastIndex]["thumbnail_type"] = $sessionFile["thumbnail_type"];
 							$result[$lastIndex]["thumbnail_size"] = $sessionFile["thumbnail_size"];
@@ -307,7 +307,7 @@ class FileField extends EditControl
 						$_SESSION["mupload_".$this->formStamp][$file["name"]]["deleted"] = false;
 					}
 				}
-				if(count($result) > 0)
+				if(count($result ?? array()) > 0)
 				{
 					$result[0]["searchStr"] = $searchStr.":sStrEnd";
 					$this->webValue = my_json_encode_unescaped_unicode($result);
@@ -336,7 +336,7 @@ class FileField extends EditControl
 		$this->initUploadHandler();
 		$this->upload_handler->tkeys = $keyLink;
 		$filesArray = my_json_decode($value);
-		if(!is_array($filesArray) || count($filesArray) == 0)
+		if(!is_array($filesArray) || count($filesArray ?? array()) == 0)
 		{
 			if($value == "")
 				$filesArray = array();
@@ -514,11 +514,11 @@ class FileField extends EditControl
 		
 		$filesArray = my_json_decode($value);
 		
-		if(!is_array($filesArray) || count($filesArray) == 0)
+		if(!is_array($filesArray) || count($filesArray ?? array()) == 0)
 			$response[ "_".$value ] = "_".$value;
 		else 
 		{
-			for($i = 0; $i < count($filesArray) && count($response) < 10; $i++)
+			for($i = 0; $i < count($filesArray ?? array()) && count($response ?? array()) < 10; $i++)
 			{
 				if($this->pageObject->pSetEdit->getNCSearch())
 					$pos = stripos($filesArray[$i]["usrName"], $searchFor); 
@@ -533,7 +533,7 @@ class FileField extends EditControl
 	
 	function afterSuccessfulSave()
 	{
-		if(count($_SESSION["mupload_".$this->formStamp]) > 0)
+		if(count($_SESSION["mupload_".$this->formStamp] ?? array()) > 0)
 		{
 			foreach($_SESSION["mupload_".$this->formStamp] as $fileArray)
 			{
@@ -567,7 +567,7 @@ class FileField extends EditControl
 		$absoluteUploadDirPath = $this->pageObject->pSetEdit->getFinalUploadFolder( $this->field );
 		
 		$filesData = my_json_decode( $fieldValue );	
-		if( !is_array($filesData) || count($filesData) == 0 )
+		if( !is_array($filesData) || count($filesData ?? array()) == 0 )
 			return $fieldValue;
 			
 		foreach( $filesData as $idx => $fileData )

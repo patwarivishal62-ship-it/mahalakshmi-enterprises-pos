@@ -504,12 +504,12 @@ class EditPage extends RunnerPage
 		$dpParams = $this->getDetailsParams( $this->id );
 		$this->jsSettings['tableSettings'][ $this->tName ]['dpParams'] = array('tableNames' => $dpParams['strTableNames'], 'ids' => $dpParams['ids']);
 
-		if( !count($dpParams['ids']) )
+		if( !count($dpParams['ids'] ?? array()) )
 			return;
 
 		$this->xt->assign("detail_tables", true);
-		$this->flyId = $dpParams['ids'][ count($dpParams['ids']) - 1 ] + 1;
-		for($d = 0; $d < count($dpParams['ids']); $d++)
+		$this->flyId = $dpParams['ids'][ count($dpParams['ids'] ?? array()) - 1 ] + 1;
+		for($d = 0; $d < count($dpParams['ids'] ?? array()); $d++)
 		{
 			$this->setDetailPreview( $dpParams['type'][ $d ], $dpParams['strTableNames'][ $d ], $dpParams['ids'][ $d ], $this->getCurrentRecordInternal() );
 			$this->displayDetailsButtons( $dpParams['type'][ $d ], $dpParams['strTableNames'][ $d ], $dpParams['ids'][ $d ] );
@@ -602,7 +602,7 @@ class EditPage extends RunnerPage
 		$this->getNextPrevRecordKeys( $this->getCurrentRecordInternal(), "Edit", $next, $prev, $this->mode == EDIT_DASHBOARD );
 
 		//show Prev/Next buttons
-		$this->assignPrevNextButtons( count( $next ) > 0, count( $prev ) > 0, $this->mode == EDIT_DASHBOARD && ($this->hasTableDashGridElement() || $this->hasDashMapElement()) ); // TODO: haMajorDashElem
+		$this->assignPrevNextButtons( count($next ?? array()) > 0, count($prev ?? array()) > 0, $this->mode == EDIT_DASHBOARD && ($this->hasTableDashGridElement() || $this->hasDashMapElement()) ); // TODO: haMajorDashElem
 
 		$this->jsSettings["tableSettings"][ $this->tName] ["prevKeys"] = $prev;
 		$this->jsSettings["tableSettings"][ $this->tName ]["nextKeys"] = $next;
@@ -792,11 +792,11 @@ class EditPage extends RunnerPage
 			$returnJSON['nonEditable'] = true;
 
 		$dmapIconsData = $this->getDashMapsIconsData( $data );
-		if( count( $dmapIconsData ) )
+		if( count($dmapIconsData ?? array()) )
 			$returnJSON['mapIconsData'] = $dmapIconsData;	
 
 		$fieldsIconsData = $this->getFieldMapIconsData( $data );
-		if( count( $fieldsIconsData ) )
+		if( count($fieldsIconsData ?? array()) )
 			$returnJSON['fieldsMapIconsData'] = $fieldsIconsData;
 			
 		return $returnJSON;
@@ -861,7 +861,7 @@ class EditPage extends RunnerPage
 		$query = $this->pSet->getQueryObject();
 
 		$fieldsList = $this->getOrderClauseFieldsListData();
-		if( !count( $fieldsList ) )
+		if( !count($fieldsList ?? array()) )
 			return array();
 
 		$option = $isNext ? "next" : "prev";
@@ -1497,7 +1497,7 @@ class EditPage extends RunnerPage
 	 */
 	protected function auditLogEdit( $keys = array() )
 	{
-		if( !count( $keys ) )
+		if( !count($keys ?? array()) )
 			$keys = $this->keys;
 			
 		if( $this->auditObj )
@@ -1897,7 +1897,7 @@ class EditPage extends RunnerPage
 		
 		if( $params["selection"] && is_array( $params["selection"] ) )
 		{
-			if( count( $params["selection"] ) > 0 )
+			if( count($params["selection"] ?? array()) > 0 )
 			{
 				if( $params["mode"] == EDIT_SIMPLE )
 					$params["mode"] = EDIT_SELECTED_SIMPLE;

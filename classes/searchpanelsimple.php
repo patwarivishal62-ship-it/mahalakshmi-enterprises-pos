@@ -21,7 +21,7 @@ class SearchPanelSimple extends SearchPanel {
 		if( $this->pageObj->mobileTemplateMode() && !$this->isDisplaySearchPanel ) 
 		{
 			$advSearchFields = $this->pSet->getAdvSearchFields();
-			if( count( $advSearchFields ) )
+			if( count($advSearchFields ?? array()) )
 				$this->isDisplaySearchPanel = true;
 		}
 
@@ -136,7 +136,7 @@ class SearchPanelSimple extends SearchPanel {
 			$srchFields = $this->searchClauseObj->getSearchCtrlParams($searchField);
 			$isSrchPanelField = in_array($searchField, $this->panelSearchFields);
 
-			if( !count($srchFields) )
+			if( !count($srchFields ?? array()) )
 			{
 				$defaultValue = $this->pSet->getDefaultValue( $searchField );
 				
@@ -152,10 +152,10 @@ class SearchPanelSimple extends SearchPanel {
 				}
 			}
 					
-			if( count($srchFields) )
+			if( count($srchFields ?? array()) )
 			{
 				if($isSrchPanelField) 
-					$srchFields[ count($srchFields) - 1 ]['immutable'] = true;
+					$srchFields[ count($srchFields ?? array()) - 1 ]['immutable'] = true;
 
 				foreach($srchFields as $srchField)
 				{
@@ -188,7 +188,7 @@ class SearchPanelSimple extends SearchPanel {
 		//add cached searhc fields
 		if( $srchCtrlBlocksNumber > 0 && $srchCtrlBlocksNumber < $gLoadSearchControls )
 		{
-			$otherSearchControlsMaxNumber = $gLoadSearchControls - $srchCtrlBlocksNumber + count($otherFieldsBlocks);
+			$otherSearchControlsMaxNumber = $gLoadSearchControls - $srchCtrlBlocksNumber + count($otherFieldsBlocks ?? array());
 			foreach($notAddedFileds as $searchField)
 			{			
 				$defaultValue = $this->pSet->getDefaultValue( $searchField );
@@ -196,7 +196,7 @@ class SearchPanelSimple extends SearchPanel {
 				$otherFieldsBlocks[] = $this->searchControlBuilder->buildSearchCtrlBlockArr($recId, $searchField, 0, '', false, true, $defaultValue, '');
 				$this->addSearchFieldToControlsMap($searchField, $recId);
 				
-				if( count($otherFieldsBlocks) >= $otherSearchControlsMaxNumber )
+				if( count($otherFieldsBlocks ?? array()) >= $otherSearchControlsMaxNumber )
 					break;
 			}		
 		}

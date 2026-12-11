@@ -847,7 +847,7 @@ class ProjectSettings
 	
 	function isUseAudioOnDetails()
 	{
-		for($i = 0; $i < count($this->_detailsTableData); $i++)
+		for($i = 0; $i < count($this->_detailsTableData ?? array()); $i++)
 		{
 			if($this->_detailsTableData[$i]["isUseAudio"])
 				return true;
@@ -1720,7 +1720,7 @@ class ProjectSettings
 	{
 		foreach($this->_tableData as $key => $value)
 		{
-			if(count($value) > 1)
+			if(count($value ?? array()) > 1)
 			{
 				if($value["GoodName"] == $field)
 					return $key;
@@ -2062,7 +2062,7 @@ class ProjectSettings
 		if( !$defaultOpt )
 		{
 			$searchOptionsList = $this->getSearchOptionsList($field);
-			if( count($searchOptionsList) )
+			if( count($searchOptionsList ?? array()) )
 				$defaultOpt = $searchOptionsList[0];
 		}
 		return $defaultOpt;

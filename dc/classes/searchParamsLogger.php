@@ -160,7 +160,7 @@ class searchParamsLogger
 		if($this->cookie)	
 			$wheres[] = $this->dbCookieFieldName."=".$this->connection->prepareString( $this->cookie );
 		
-		if( !count($wheres) )
+		if( !count($wheres ?? array()) )
 			return "1=0";
 		
 		return whereAdd( $this->dbTableNameFieldName."=".$this->connection->prepareString( $this->tableName ), implode(" OR ", $wheres) );	
@@ -173,7 +173,7 @@ class searchParamsLogger
 	 */
 	public function getSavedSeachesParams()
 	{
-		if( count($this->savedSearchesParams) )
+		if( count($this->savedSearchesParams ?? array()) )
 			return $this->savedSearchesParams; 			
 	
 		$where = $this->getCommonWhere();			

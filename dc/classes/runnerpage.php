@@ -770,7 +770,7 @@ class RunnerPage
 		$this->settingsMap["globalSettings"]["shortTNames"][$this->tName] = $this->shortTableName;
 		
 		$globalPopupPagesLayoutNames = GetGlobalData("popupPagesLayoutNames", array());
-		if( count( $globalPopupPagesLayoutNames ) ) 
+		if( count($globalPopupPagesLayoutNames ?? array()) ) 
 			$this->settingsMap["globalSettings"]["popupPagesLayoutNames"] = $globalPopupPagesLayoutNames;
 		
 				
@@ -849,14 +849,14 @@ class RunnerPage
 			$this->jsSettings['tableSettings'][$this->tName]['warnOnLeaving'] = true;
 		
 		//If current table has detail tables
-		if(count($this->allDetailsTablesArr))
+		if(count($this->allDetailsTablesArr ?? array()))
 		{
 			if($this->pageType==PAGE_LIST)
 				$this->jsSettings['tableSettings'][$this->tName]['detailTables'] = array();
 			
 			$this->jsSettings['tableSettings'][$this->tName]['isShowDetails'] = $this->isShowDetailTables;
 			
-			for($i = 0; $i < count($this->allDetailsTablesArr); $i ++) 
+			for($i = 0; $i < count($this->allDetailsTablesArr ?? array()); $i ++) 
 			{
 				$this->settingsMap["globalSettings"]['shortTNames'][ $this->allDetailsTablesArr[$i]['dDataSourceTable'] ] = $this->allDetailsTablesArr[$i]['dShortTable'];
 				if(($this->pageType == PAGE_LIST) || ($this->pageType == PAGE_REPORT) || ($this->pageType == PAGE_CHART))
@@ -1027,7 +1027,7 @@ class RunnerPage
 		
 		$this->jsSettings['tableSettings'][$this->tName]['searchSaving'] = true;
 		$savedSearches = $this->searchLogger->getSavedSeachesParams();
-		if( count($savedSearches) )
+		if( count($savedSearches ?? array()) )
 		{
 			$this->pageHasSavedSearches = true;
 			$this->controlsMap["search"]["savedSearches"] = $savedSearches;
@@ -1159,7 +1159,7 @@ class RunnerPage
 		$cssRules = array();
 		$rules = explode(";", $unprocessedCss);
 		
-		for($i = 0; $i < count($rules); $i++) 
+		for($i = 0; $i < count($rules ?? array()); $i++) 
 		{
 			if(trim($rules[$i]) != "") 
 				$cssRules[] = $rules[$i] . " !important" ;
@@ -1289,10 +1289,10 @@ class RunnerPage
 	 */
 	function processMasterKeyValue() 
 	{
-		if(count($this->masterKeysReq))
+		if(count($this->masterKeysReq ?? array()))
 		{
 			//	copy keys to session
-			for($i = 1; $i <= count($this->masterKeysReq); $i++)
+			for($i = 1; $i <= count($this->masterKeysReq ?? array()); $i++)
 			{
 				$_SESSION[$this->sessionPrefix."_masterkey".$i] = $this->masterKeysReq[$i];
 			}
@@ -1300,9 +1300,9 @@ class RunnerPage
 			if( isset($_SESSION[$this->sessionPrefix."_masterkey".$i]) )
 				unset($_SESSION[$this->sessionPrefix."_masterkey".$i]);
 		}
-		elseif( count($this->detailKeysByM) )
+		elseif( count($this->detailKeysByM ?? array()) )
 		{
-			for($i = 0; $i < count($this->detailKeysByM); $i++)
+			for($i = 0; $i < count($this->detailKeysByM ?? array()); $i++)
 			{
 				if( isset($_SESSION[$this->sessionPrefix."_masterkey".($i + 1)]) )
 					$this->masterKeysReq[$i + 1] = $_SESSION[$this->sessionPrefix."_masterkey".($i + 1)];
@@ -1316,7 +1316,7 @@ class RunnerPage
 	public function displayMasterTableInfo() 
 	{
 		$masterTablesInfoArr = $this->pSet->getMasterTablesArr( $this->tName );
-		if( !count($masterTablesInfoArr)  )
+		if( !count($masterTablesInfoArr ?? array())  )
 			return;
 			
 		$this->jsSettings["tableSettings"][$this->tName]["hasMasterList"] = true;
@@ -1332,7 +1332,7 @@ class RunnerPage
 				
 				$detailKeys = $masterTableData['detailKeys'];
 				$masterKeys = array();
-				for($j = 0; $j < count($detailKeys); $j ++)
+				for($j = 0; $j < count($detailKeys ?? array()); $j ++)
 				{
 					$masterKeys[]= @$_SESSION[$this->sessionPrefix."_masterkey".($j + 1)];
 				}
@@ -1407,13 +1407,13 @@ class RunnerPage
 		
 		$where = "";
 		$masterTablesInfoArr = $this->pSet->getMasterTablesArr($this->tName);
-		for($i=0; $i < count($masterTablesInfoArr); $i++) 
+		for($i=0; $i < count($masterTablesInfoArr ?? array()); $i++) 
 		{
 			if($this->masterTable == $masterTablesInfoArr[$i]['mDataSourceTable']) 
 			{
 				$masterKeys = $this->getActiveMasterKeys();
 				$cipherer = new RunnerCipherer($this->masterTable);
-				for($j=0; $j < count($masterTablesInfoArr[$i]['masterKeys']); $j++)
+				for($j=0; $j < count($masterTablesInfoArr[$i]['masterKeys'] ?? array()); $j++)
 				{
 					if($j)
 						$where.= " and ";
@@ -1516,7 +1516,7 @@ class RunnerPage
 	 */	
 	function &getMenuNodes($name = 'main')
 	{
-		if(!count($this->menuNodes[$name]))
+		if(!count($this->menuNodes[$name] ?? array()))
 		{
 			global $menuNodesObject;
 			$menuNodesObject  = &$this;
@@ -1586,7 +1586,7 @@ class RunnerPage
 		$menuNodes = $this->getMenuNodes( $menuName );
 		
 		$allowedMenuItems = 0;
-		for($i = 0; $i < count($menuNodes); $i++)
+		for($i = 0; $i < count($menuNodes ?? array()); $i++)
 		{
 			if( $menuNodes[$i]["linkType"] == "Internal" )
 			{
@@ -1665,7 +1665,7 @@ class RunnerPage
 		
 		$redirect = '';
 		$menuNodes = $this->getMenuNodes();
-		for($i=0;$i<count($menuNodes);$i++)
+		for($i=0;$i<count($menuNodes ?? array());$i++)
 		{
 			if($menuNodes[$i]["linkType"] == "Internal")
 			{
@@ -1705,8 +1705,8 @@ class RunnerPage
 	 */
 	function clearSessionKeys() 
 	{
-		if( $this->pageType == PAGE_LIST && !count($_POST) && (!count($_GET) || count($_GET) == 1 && isset($_GET["menuItemId"]) || $this->masterTable && $this->mode != LIST_DETAILS ) 
-			|| ($this->pageType == PAGE_CHART || $this->pageType == PAGE_REPORT || $this->pageType == PAGE_DASHBOARD) && !count($_POST) && !count($_GET)
+		if( $this->pageType == PAGE_LIST && !count($_POST ?? array()) && (!count($_GET ?? array()) || count($_GET ?? array()) == 1 && isset($_GET["menuItemId"]) || $this->masterTable && $this->mode != LIST_DETAILS ) 
+			|| ($this->pageType == PAGE_CHART || $this->pageType == PAGE_REPORT || $this->pageType == PAGE_DASHBOARD) && !count($_POST ?? array()) && !count($_GET ?? array())
 			|| @$_GET["editType"] == ADD_ONTHEFLY )
 		{
 			$this->unsetAllPageSessionKeys();
@@ -1844,7 +1844,7 @@ class RunnerPage
 
 			$isDefault = false;
 			if(is_array($tData))
-				$isDefault = !count($tData);
+				$isDefault = !count($tData ?? array());
 			else if(!is_array($val['default']))
 				$isDefault = ($tData == $val['default']);
 			
@@ -1905,7 +1905,7 @@ class RunnerPage
 				
 				$isDefault = false;
 				if( is_array($fData) )
-					$isDefault = !count($fData);
+					$isDefault = !count($fData ?? array());
 				else if( !is_array($val['default']) )
 					$isDefault = $fData === $val['default'];
 				
@@ -1917,7 +1917,7 @@ class RunnerPage
 			
 			$this->jsSettings['tableSettings'][ $this->tName ]['isUseCK'] = $this->isUseCK;
 			
-			if( count($this->googleMapCfg) != 0 && $this->googleMapCfg['isUseGoogleMap'] )
+			if( count($this->googleMapCfg ?? array()) != 0 && $this->googleMapCfg['isUseGoogleMap'] )
 			{
 				$this->jsSettings['tableSettings'][ $this->tName ]['isUseGoogleMap'] = true;
 				$this->jsSettings['tableSettings'][ $this->tName ]['googleMapCfg'] = $this->googleMapCfg;	
@@ -1963,7 +1963,7 @@ class RunnerPage
 		$match = false;
 		if($this->detailKeysByM)
 		{
-			for($j=0;$j<count($this->detailKeysByM);$j++)
+			for($j=0;$j<count($this->detailKeysByM ?? array());$j++)
 			{
 				if($this->detailKeysByM[$j]==$fName)
 				{
@@ -2191,7 +2191,7 @@ class RunnerPage
 		else if( isset($vals[ $fName ]) )
 			$output = array(0 => @$vals[$fName], 1 => @$vals[$fName]);
 		
-		if( !count($output) )
+		if( !count($output ?? array()) )
 			return false;
 			
 		$fVal = "";
@@ -2244,7 +2244,7 @@ class RunnerPage
 	function getParentVal($fName)
 	{		
 		$categoryFieldParams = $this->searchClauseObj->getSearchCtrlParams($this->getParentCtrlName($fName));
-		if (count($categoryFieldParams))
+		if (count($categoryFieldParams ?? array()))
 			return $categoryFieldParams[0]['value1'];
 		else
 			return false;	
@@ -2272,7 +2272,7 @@ class RunnerPage
 		$doFilter = $parentVal !== false && $parentVal !== '';	
 		$output = $controls->getControl($fName)->loadLookupContent( $parentVal, $vals[$fName], $doFilter );
 		
-		if( !count($output) )
+		if( !count($output ?? array()) )
 			return false;
 		
 		$fVal = $vals[ $fName ];
@@ -2331,16 +2331,16 @@ class RunnerPage
 	 */
 	function fillValidation($fData, $val, &$arrSetVals)
 	{
-		if( !count($fData) )
+		if( !count($fData ?? array()) )
 			return;
 		
-		if( count( $fData['basicValidate'] ) )
+		if( count($fData['basicValidate'] ?? array()) )
 			$arrSetVals[ $val['jsName'] ]["validationArr"] = $fData['basicValidate'];
 		
 		if( array_key_exists("regExp", $fData) ) 
 			$arrSetVals[ $val['jsName'] ]["regExp"] = $fData["regExp"];
 		
-		if( array_key_exists("customMessages", $fData) && count( $fData["customMessages"] ) )
+		if( array_key_exists("customMessages", $fData) && count($fData["customMessages"] ?? array()) )
 			$arrSetVals[ $val['jsName'] ]["customMessages"] = $fData["customMessages"];	
 			
 		if( in_array("IsTime", $fData['basicValidate']) )
@@ -2438,10 +2438,10 @@ class RunnerPage
 			foreach($val as $vkey=>$vval)
 			{
 				if(!$fName)
-					$this->controlsMap[$key][ count($this->controlsMap[$key]) - 1 ][$vkey] = $vval;
+					$this->controlsMap[$key][ count($this->controlsMap[$key] ?? array()) - 1 ][$vkey] = $vval;
 				else
 				{
-					for($i = 0; $i < count($this->controlsMap[$key]); $i++)
+					for($i = 0; $i < count($this->controlsMap[$key] ?? array()); $i++)
 					{
 						if($this->controlsMap[$key][$i]['fieldName']==$fName)
 						{
@@ -2516,10 +2516,10 @@ class RunnerPage
 		$beginGroup = false;
 		$tabGroupName = "";
 		
-		for($i=0;$i<count($arrTabs);$i++)
+		for($i=0;$i<count($arrTabs ?? array());$i++)
 		{
 			$tabC = $arrTabs[$i];//current tab
-			$tabN = (($i+1)<count($arrTabs) ? $arrTabs[$i+1] : false);//next tab
+			$tabN = (($i+1)<count($arrTabs ?? array()) ? $arrTabs[$i+1] : false);//next tab
 			if(!$tabC['nType'])
 			{
 				if(!$beginGroup)
@@ -2534,12 +2534,12 @@ class RunnerPage
 					{
 						//fill array of tabs with name of tab groups
 						$tabsAndFields = array();
-						for($j=0;$j<count($arrTabs);$j++)
+						for($j=0;$j<count($arrTabs ?? array());$j++)
 						{
 							if($arrTabs[$j]['tabGroup'] == $tabC['tabGroup'])
 							{
 								$tabsAndFields[$arrTabs[$j]['tabId']] = array();
-								for($f=0;$f<count($arrTabs[$j]['arrFields']);$f++)
+								for($f=0;$f<count($arrTabs[$j]['arrFields'] ?? array());$f++)
 									$tabsAndFields[$arrTabs[$j]['tabId']][] = $arrTabs[$j]['arrFields'][$f];
 							}
 						}
@@ -2552,7 +2552,7 @@ class RunnerPage
 			{
 				//fill array of sections with name sections
 				$this->controlsMap['sections']['section_'.$tabC['tabId']] = array();
-				for($f = 0; $f < count($arrTabs[$i]['arrFields']); $f++)
+				for($f = 0; $f < count($arrTabs[$i]['arrFields'] ?? array()); $f++)
 				{
 					$this->controlsMap['sections']['section_'.$tabC['tabId']][] = $arrTabs[$i]['arrFields'][$f];
 				}
@@ -2608,7 +2608,7 @@ class RunnerPage
 			$pageType = $this->pageType;
 		
 		$timeAttrs = $pSet->getFormatTimeAttrs($field);
-		if(count($timeAttrs) && $timeAttrs["useTimePicker"])
+		if(count($timeAttrs ?? array()) && $timeAttrs["useTimePicker"])
 		{
 			$convention = $timeAttrs["hours"];
 			$locAmPm = getLacaleAmPmForTimePicker($convention, true);
@@ -2638,7 +2638,7 @@ class RunnerPage
 								 'locale'=>$locAmPm['locale'],
 								 'showSec'=>$timeAttrs["showSeconds"]);
 			
-			if(count($tpVal['dbtime'])>0)
+			if(count($tpVal['dbtime'] ?? array())>0)
 				$timePickSet['hover'] = array('0'=>$tpVal['dbtime'][3],'1'=>$tpVal['dbtime'][4],'2'=>$tpVal['dbtime'][5]);
 			
 			if(!array_key_exists($field,$this->jsSettings['tableSettings'][$this->tName]['fieldSettings']))	
@@ -2971,9 +2971,9 @@ class RunnerPage
 		{
 			$this->AddJSFile("include/ajaxsuggest.js");
 		}
-		elseif(count($this->allDetailsTablesArr))
+		elseif(count($this->allDetailsTablesArr ?? array()))
 		{
-			for($i = 0; $i < count($this->allDetailsTablesArr); $i ++) 
+			for($i = 0; $i < count($this->allDetailsTablesArr ?? array()); $i ++) 
 			{
 				if($this->allDetailsTablesArr[$i]['previewOnList'] == DP_POPUP)
 					$this->AddJSFile("include/ajaxsuggest.js");
@@ -3304,10 +3304,10 @@ class RunnerPage
 		$orderClause = new OrderClause($this);
 		$orderClause->init();
 		
-		if( !$this->pSet->hasListPage() || !count($orderClause->fieldsList) )
+		if( !$this->pSet->hasListPage() || !count($orderClause->fieldsList ?? array()) )
 			$orderClause->adjustFiledList();
 		
-		if( !count($orderClause->fieldsList) )
+		if( !count($orderClause->fieldsList ?? array()) )
 		{
 			$_SESSION[$this->sessionPrefix."_noNextPrev"] = 1;
 			return;
@@ -3318,7 +3318,7 @@ class RunnerPage
 			return;
 		
 		//	make  next & prev ORDER BY strings
-		for($i = 0; $i < count($orderClause->fieldsList); $i++)
+		for($i = 0; $i < count($orderClause->fieldsList ?? array()); $i++)
 		{
 			$field = $orderClause->fieldsList[$i];
 			if( !$this->pSet->GetFieldByIndex($field->fieldIndex) )
@@ -3333,7 +3333,7 @@ class RunnerPage
 
 		// make next & prev where expressions		
 		$tail = "";
-		for($i = 0; $i < count($orderClause->fieldsList); $i++)
+		for($i = 0; $i < count($orderClause->fieldsList ?? array()); $i++)
 		{
 			$field = $orderClause->fieldsList[$i];
 			$fieldName = $this->pSet->GetFieldByIndex($field->fieldIndex);
@@ -3360,7 +3360,7 @@ class RunnerPage
 				else
 					$prevExpr .= " or ".$fullName." IS NULL";
 				
-				if($i < count($orderClause->fieldsList) - 1)
+				if($i < count($orderClause->fieldsList ?? array()) - 1)
 				{
 					$nextExpr .= " or ".$fullName."=".$value;
 					$prevExpr .= " or ".$fullName."=".$value;
@@ -3376,7 +3376,7 @@ class RunnerPage
 				else
 					$prevExpr = $fullName." IS NOT NULL";
 				
-				if($i < count($orderClause->fieldsList) - 1)
+				if($i < count($orderClause->fieldsList ?? array()) - 1)
 				{
 					if($nextExpr != "")
 						$nextExpr.=" or ";
@@ -3518,7 +3518,7 @@ class RunnerPage
 			$orderByList[] = $fullName." ".$fieldObj->orderDirection;	
 		}
 		
-		if( count($orderByList) )
+		if( count($orderByList ?? array()) )
 			return " ORDER BY ".implode(",", $orderByList);
 		
 		return "";	
@@ -3674,7 +3674,7 @@ class RunnerPage
 	{
 		$rpp = "<select id=\"recordspp".$this->id."\">";
 		
-		for($i=0;$i<count($this->arrRecsPerPage);$i++)
+		for($i=0;$i<count($this->arrRecsPerPage ?? array());$i++)
 		{
 			if($this->arrRecsPerPage[$i]!=-1)
 				$rpp.= "<option value=\"".$this->arrRecsPerPage[$i]."\" ".($this->pageSize == $this->arrRecsPerPage[$i] ? "selected" : "").">".$this->arrRecsPerPage[$i]."</option>";
@@ -3938,7 +3938,7 @@ class RunnerPage
 			$dShortTable = $detailsData['dShortTable'];
 			$masterquery = "mastertable=".rawurlencode($this->tName);
 			
-			for($idx = 1; $idx <= count($detailsData["masterKeys"]); $idx ++)
+			for($idx = 1; $idx <= count($detailsData["masterKeys"] ?? array()); $idx ++)
 			{
 				$masterquery.= "&masterkey".($idx)."=".rawurlencode( $data[ $detailsData['dDataSourceTable'] ]["masterkey".$idx] );
 			}
@@ -4373,7 +4373,7 @@ class RunnerPage
 		$returnJSON['viewControlsMap'] = $this->viewControlsHTMLMap;
 		$returnJSON['settings'] = $this->jsSettings;	
 
-		if( count($this->includes_css) )
+		if( count($this->includes_css ?? array()) )
 			$returnJSON['CSSFiles'] = array_unique($this->includes_css);
 
 		$returnJSON['additionalJS'] = $this->grabAllJsFiles();
@@ -4389,7 +4389,7 @@ class RunnerPage
 		$returnJSON['html'] = $this->xt->fetch_loaded('body');
 		
 		$extraParams = $this->getExtraAjaxPageParams();
-		if( count($extraParams) ) 
+		if( count($extraParams ?? array()) ) 
 		{
 			foreach( $extraParams as $param => $paramValue )
 			{
@@ -4488,9 +4488,9 @@ class RunnerPage
 	function getMasterTableSQLClause() 
 	{
 		$where = "";
-		if(count($this->detailKeysByM)) 
+		if(count($this->detailKeysByM ?? array())) 
 		{
-			for($i=0;$i<count($this->detailKeysByM);$i++) 
+			for($i=0;$i<count($this->detailKeysByM ?? array());$i++) 
 			{
 				if($i != 0) 
 					$where.= " and ";
@@ -4545,7 +4545,7 @@ class RunnerPage
 		$nonaggregatedFields = $pSet->getListOfFieldsByExprType(false);
 		$aggregatedFields = $pSet->getListOfFieldsByExprType(true);
 
-		$searchObj->haveAgregateFields = count($agregateFields) > 0;
+		$searchObj->haveAgregateFields = count($agregateFields ?? array()) > 0;
 		
 		$whereComponents["searchWhere"] = $searchObj->getWhere($nonaggregatedFields, $controls);
 		$whereComponents["searchHaving"] = $searchObj->getWhere($aggregatedFields, $controls);
@@ -4628,7 +4628,7 @@ class RunnerPage
 	 */
 	function proccessDetailGridInfo(&$record, &$data, $gridRowInd)
 	{
-		for($i = 0; $i < count($this->allDetailsTablesArr); $i ++) 
+		for($i = 0; $i < count($this->allDetailsTablesArr ?? array()); $i ++) 
 		{
 			$detailTableData = $this->allDetailsTablesArr[$i];
 			$dDataSourceTable = $detailTableData['dDataSourceTable'];
@@ -4913,10 +4913,10 @@ class RunnerPage
 		}
 		
 		$masterKeysReq = $options["masterKeysReq"];
-		if(count($masterKeysReq))
+		if(count($masterKeysReq ?? array()))
 		{
 			//	copy keys to session
-			for($i = 1; $i <= count($masterKeysReq); $i++)
+			for($i = 1; $i <= count($masterKeysReq ?? array()); $i++)
 				$_SESSION[ $cartTName."_masterkey".$i ] = $masterKeysReq[ $i ];
 
 			if( isset($_SESSION[ $cartTName."_masterkey".$i ]) )
@@ -5032,7 +5032,7 @@ class RunnerPage
 		foreach( $devices as $d )
 		{
 			$columnsToHide = $this->pSet->getHiddenFields( $d );
-			if( !count($columnsToHide) || !$this->isColumnHiddenForDevice( $d, $screenWidth, $screenHeight, $orientation ) )
+			if( !count($columnsToHide ?? array()) || !$this->isColumnHiddenForDevice( $d, $screenWidth, $screenHeight, $orientation ) )
 				continue;
 				
 			foreach( $columnsToHide as $hiddenField => $status )
@@ -5331,7 +5331,7 @@ class RunnerPage
 	 */
 	function countTotals(&$totals, &$data) 
 	{
-		for($i = 0; $i < count($this->totalsFields); $i ++)
+		for($i = 0; $i < count($this->totalsFields ?? array()); $i ++)
 		{
 			if($this->totalsFields[$i]['totalsType'] == 'COUNT')
 			{

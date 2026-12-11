@@ -352,12 +352,12 @@ class ViewPage extends RunnerPage
 			
 		$dpParams = $this->getDetailsParams( $this->id ); 
 		
-		if( !count($dpParams['ids']) )
+		if( !count($dpParams['ids'] ?? array()) )
 			return;
 
 		$this->xt->assign("detail_tables", true);	
 		
-		for($d = 0; $d < count($dpParams['ids']); $d++)
+		for($d = 0; $d < count($dpParams['ids'] ?? array()); $d++)
 		{
 			$this->setDetailPreview( $dpParams['type'][ $d ], $dpParams['strTableNames'][ $d ], $dpParams['ids'][ $d ], $this->getCurrentRecordInternal() );
 		}
@@ -415,7 +415,7 @@ class ViewPage extends RunnerPage
 		$this->getNextPrevRecordKeys( $this->getCurrentRecordInternal(), "Search", $next, $prev, $this->mode == VIEW_DASHBOARD );
 		
 		//show Prev/Next buttons
-		$this->assignPrevNextButtons( count( $next ) > 0, count( $prev ) > 0 );
+		$this->assignPrevNextButtons( count($next ?? array()) > 0, count($prev ?? array()) > 0 );
 		
 		$this->jsSettings['tableSettings'][ $this->tName ]["prevKeys"] = $prev;
 		$this->jsSettings['tableSettings'][ $this->tName ]["nextKeys"] = $next; 			

@@ -238,7 +238,7 @@ $xt = new Xtempl( $mode != LIST_SIMPLE ); //#9607 1. Temporary fix
 
 $options["pageType"] = PAGE_LIST;
 $options["id"] = postvalue("id") ? postvalue("id") : 1;
-$options["flyId"] = postvalue("recordId") + 0;
+$options["flyId"] = (int)postvalue("recordId");
 $options["mode"] = $mode;
 $options['xt'] = &$xt;
 $options['mainMasterPageType'] = postvalue("mainmasterpagetype");

@@ -33,7 +33,7 @@ class Button
 			if($this->isManyKeys) 
 			{
 				$this->currentKeys = $this->keys[0];
-				for($i=1; $i<count($this->keys); $i++)
+				for($i=1; $i<count($this->keys ?? array()); $i++)
 					$this->selectedKeys[$i-1] = $this->keys[$i]; 
 			}
 			else
@@ -55,7 +55,7 @@ class Button
 		$keys = array();
 		
 		// if array of keys exists
-		if(count($this->keys))
+		if(count($this->keys ?? array()))
 		{
 			$tKeysNamesArr = $gSettings->getTableKeys();
 			if($this->isManyKeys)
@@ -64,7 +64,7 @@ class Button
 				{
 					$keys[$ind] = array();
 					$recKeyArr = explode('&', $value);
-					for($j=0;$j<count($tKeysNamesArr);$j++)
+					for($j=0;$j<count($tKeysNamesArr ?? array());$j++)
 					{
 						if (isset($recKeyArr[$j])){
 							$keys[$ind][$tKeysNamesArr[$j]] = urldecode($recKeyArr[$j]);
@@ -72,9 +72,9 @@ class Button
 					}
 				}
 			}
-			elseif(count($this->keys))
+			elseif(count($this->keys ?? array()))
 			{
-				for($j=0;$j<count($tKeysNamesArr);$j++)
+				for($j=0;$j<count($tKeysNamesArr ?? array());$j++)
 				{
 					$keys[$tKeysNamesArr[$j]] = urldecode(@$this->keys[$j]);
 				}
@@ -106,7 +106,7 @@ class Button
 	 */
 	function getNextSelectedRecord()
 	{
-		if($this->nextInd < count($this->selectedKeys))
+		if($this->nextInd < count($this->selectedKeys ?? array()))
 		{
 			$this->isGetNext = true;
 			return $this->getRecordData();

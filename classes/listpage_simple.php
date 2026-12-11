@@ -55,7 +55,7 @@ class ListPage_Simple extends ListPage
 			$this->xt->assign("print_friendly_all", true);
 			$this->xt->assign("print_recspp", $this->pSet->getPrinterSplitRecords() );
 
-			for($i = 0; $i < count($this->allDetailsTablesArr); $i ++) 
+			for($i = 0; $i < count($this->allDetailsTablesArr ?? array()); $i ++) 
 			{
 				if( $this->permis[ $this->allDetailsTablesArr[$i]['dDataSourceTable'] ]['add'] || $this->permis[ $this->allDetailsTablesArr[$i]['dDataSourceTable'] ]['search'] )
 				{
@@ -205,7 +205,7 @@ class ListPage_Simple extends ListPage
 		}
 		$this->xt->assign("pages_attrs","id=\"pageOf".$this->id."\" name=\"pageOf".$this->id."\"");
 		
-		if( $searchPermis && count($this->arrRecsPerPage) )
+		if( $searchPermis && count($this->arrRecsPerPage ?? array()) )
 		{
 			$this->xt->assign("recordspp_block", true);
 			$this->createPerPage();
@@ -244,7 +244,7 @@ class ListPage_Simple extends ListPage
 		$panelSearchFields = array();
 		$allSearchFields = $this->pSet->getAllSearchFields();
 		
-		for($i=0; $i<count($allSearchFields); $i++)
+		for($i=0; $i<count($allSearchFields ?? array()); $i++)
 		{
 			if( !$this->matchWithDetailKeys($allSearchFields[$i]) )
 				$panelSearchFields[] = $allSearchFields[$i];

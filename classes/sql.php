@@ -446,7 +446,7 @@ class SQLLogicalExpr extends SQLEntity
 	function SetQuery(&$query)
 	{
 		$this->query = &$query;
-		for($nCnt = 0; $nCnt < count($this->m_contained); $nCnt ++)
+		for($nCnt = 0; $nCnt < count($this->m_contained ?? array()); $nCnt ++)
 		{
 			$this->m_contained[$nCnt]->SetQuery($query);
 		}
@@ -484,13 +484,13 @@ class SQLLogicalExpr extends SQLEntity
 			}
 			
 			// concatenate it
-			if(count($contained) > 0)
+			if(count($contained ?? array()) > 0)
 			{
 				$ret = implode($glue, $contained);
 			}
 			
 			// concatenate result with weak typed sql
-			if(count($this->postSql) > 0)
+			if(count($this->postSql ?? array()) > 0)
 			{
 				if($ret == '')
 				{
@@ -502,7 +502,7 @@ class SQLLogicalExpr extends SQLEntity
 					$ret = '(' . $ret . ')' . $glue . '(' . $this->postSql[0] . ')';
 				}
 				
-				for($nCnt = 1; $nCnt < count($this->postSql); $nCnt++)
+				for($nCnt = 1; $nCnt < count($this->postSql ?? array()); $nCnt++)
 				{
 					// concatenation of logical expressions of one union type
 					$ret .= $glue . '(' . $this->postSql[$nCnt] . ')';
@@ -555,7 +555,7 @@ class SQLLogicalExpr extends SQLEntity
 	
 	function haveContained()
 	{
-		return count($this->m_contained) > 0 || count($this->postSql) > 0;
+		return count($this->m_contained ?? array()) > 0 || count($this->postSql ?? array()) > 0;
 	}
 }
 
@@ -671,14 +671,14 @@ class SQLQuery extends SQLEntity
 		
 		$this->m_srcTableName = $proto["m_srcTableName"];
 		
-		for($nCnt = 0; $nCnt < count($this->m_fromlist); $nCnt++)
+		for($nCnt = 0; $nCnt < count($this->m_fromlist ?? array()); $nCnt++)
 		{
 			$this->m_fromlist[$nCnt]->SetQuery($this);
 		}
 		$this->m_where->SetQuery($this);
 		if(!is_array($this->m_fieldlist))
 			return;
-		for($i=0;$i<count($this->m_fieldlist);$i++)
+		for($i=0;$i<count($this->m_fieldlist ?? array());$i++)
 		{
 			if($this->m_fieldlist[$i]->IsAsterisk())
 			{
@@ -699,7 +699,7 @@ class SQLQuery extends SQLEntity
 			$this->setConnection( $this->m_srcTableName );		
 		
 		$sql = "";
-		if(count($this->m_fromlist) > 0)
+		if(count($this->m_fromlist ?? array()) > 0)
 		{
 			$sql .= "\r\n";
 			$sql .= ' FROM ';
@@ -708,7 +708,7 @@ class SQLQuery extends SQLEntity
 		if( $this->connection->dbType == nDATABASE_Access )
 		{
 			$sqlFromList = '';
-			for($nCnt = 0; $nCnt < count($this->m_fromlist); $nCnt ++)
+			for($nCnt = 0; $nCnt < count($this->m_fromlist ?? array()); $nCnt ++)
 			{
 				if($sqlFromList !== '')
 				{
@@ -721,7 +721,7 @@ class SQLQuery extends SQLEntity
 		else
 		{		
 			$fromlist = array();
-			for($nCnt = 0; $nCnt < count($this->m_fromlist); $nCnt ++)
+			for($nCnt = 0; $nCnt < count($this->m_fromlist ?? array()); $nCnt ++)
 			{
 				$fromlist []= $this->m_fromlist[$nCnt]->toSql($this, $nCnt == 0);
 			}
@@ -774,7 +774,7 @@ class SQLQuery extends SQLEntity
 		}
 
 		// allow derived classes to drop out fields from field list
-		if(count($fields) > 0)
+		if(count($fields ?? array()) > 0)
 		{
 			$sql .= implode(', ', $fields);
 		}
@@ -792,7 +792,7 @@ class SQLQuery extends SQLEntity
 	 */
 	function AddCustomExpression($expression, $pSet, $mainTable, $mainFiled, $alias = "")
 	{
-		$index = count($this->m_fieldlist);
+		$index = count($this->m_fieldlist ?? array());
 		$itemFound = false;	
 		foreach($this->m_fieldlist as $key => $listItem)
 		{
@@ -818,7 +818,7 @@ class SQLQuery extends SQLEntity
 		{
 			$groupby []= $g->toSql($this);
 		}
-		if(count($groupby) > 0)
+		if(count($groupby ?? array()) > 0)
 		{
 			$sql .= ' GROUP BY ';
 			$sql .= implode(',', $groupby);
@@ -889,7 +889,7 @@ class SQLQuery extends SQLEntity
 			{
 				$orderby []= $g->toSql($this);
 			}
-			if(count($orderby) > 0)
+			if(count($orderby ?? array()) > 0)
 			{
 				$sql .= ' ORDER BY ';
 				$sql .= implode(',', $orderby);
@@ -920,7 +920,7 @@ class SQLQuery extends SQLEntity
 	
 	function TableCount()
 	{
-		return count($this->m_fromlist);
+		return count($this->m_fromlist ?? array());
 	}
 	
 	/**
@@ -960,7 +960,7 @@ class SQLQuery extends SQLEntity
 		if($this->HasAsterisks())
 			return;
 		$removeindices=array();
-		for($i=0;$i<count($this->m_fieldlist);$i++)
+		for($i=0;$i<count($this->m_fieldlist ?? array());$i++)
 		{
 			if($i!=$idx-1)
 				$removeindices[]=$i+1;
@@ -990,7 +990,7 @@ class SQLQuery extends SQLEntity
 	
 	function HasGroupBy()
 	{
-		return count($this->m_groupby) > 0;
+		return count($this->m_groupby ?? array()) > 0;
 	}
 	
 	function HasSubQueryInFromClause()
@@ -1005,7 +1005,7 @@ class SQLQuery extends SQLEntity
 	
 	function HasJoinInFromClause()
 	{
-		return count( $this->m_fromlist ) > 1;
+		return count($this->m_fromlist ?? array()) > 1;
 	}
 	
 	function HasTableInFormClause($tName)

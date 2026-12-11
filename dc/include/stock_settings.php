@@ -27,7 +27,7 @@ if(mlang_getcurrentlang()=="English")
 	$fieldToolTipsstock["English"]["products"] = "";
 	$fieldLabelsstock["English"]["qty"] = "Qty";
 	$fieldToolTipsstock["English"]["qty"] = "";
-	if (count($fieldToolTipsstock["English"]))
+	if (count($fieldToolTipsstock["English"] ?? array()))
 		$tdatastock[".isUseToolTips"] = true;
 }
 if(mlang_getcurrentlang()=="")
@@ -35,7 +35,7 @@ if(mlang_getcurrentlang()=="")
 	$fieldLabelsstock[""] = array();
 	$fieldToolTipsstock[""] = array();
 	$pageTitlesstock[""] = array();
-	if (count($fieldToolTipsstock[""]))
+	if (count($fieldToolTipsstock[""] ?? array()))
 		$tdatastock[".isUseToolTips"] = true;
 }
 	

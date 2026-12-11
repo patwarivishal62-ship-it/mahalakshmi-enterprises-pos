@@ -740,7 +740,7 @@ class LookupField extends EditControl
 			return false;
 			
 		$userSearchOptions = $this->pageObject->pSetEdit->getSearchOptionsList( $this->field );
-		return !count($userSearchOptions) || in_array('Contains', $userSearchOptions) || in_array('Starts with', $userSearchOptions); 
+		return !count($userSearchOptions ?? array()) || in_array('Contains', $userSearchOptions) || in_array('Starts with', $userSearchOptions); 
 	}
 	
 	/**
@@ -758,7 +758,7 @@ class LookupField extends EditControl
 			return false;
 
 		$userSearchOptions = $this->pageObject->pSetEdit->getSearchOptionsList( $this->field );
-		if( count($userSearchOptions) && !in_array('Contains', $userSearchOptions) && !in_array('Starts with', $userSearchOptions) ) 
+		if( count($userSearchOptions ?? array()) && !in_array('Contains', $userSearchOptions) && !in_array('Starts with', $userSearchOptions) ) 
 			return false;
 			
 		if( $this->lookupType == LT_LISTOFVALUES || $this->linkAndDisplaySame )
@@ -1439,7 +1439,7 @@ class LookupField extends EditControl
 				$categoryWhere[] = $this->lookupConnection->addFieldWrappers( $strCategoryFilter ).$condition;
 		}
 		
-		return (count($categoryWhere) == 1) ? $categoryWhere[0] : "(".implode(" OR ", $categoryWhere).")";				
+		return (count($categoryWhere ?? array()) == 1) ? $categoryWhere[0] : "(".implode(" OR ", $categoryWhere).")";				
 	}
 	
 	/**

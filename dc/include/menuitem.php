@@ -244,7 +244,7 @@ class MenuItem
 	{			
 		global $menuNodesIndex;
 		// for all menuItems
-		while( $menuNodesIndex < count( $menuNodes ) )
+		while( $menuNodesIndex < count($menuNodes ?? array()) )
 		{
 			$i = $menuNodesIndex;
 			if( $menuNodes[$i]["parent"] != $this->id )
@@ -297,7 +297,7 @@ class MenuItem
 			return false;
 		
 		// for all children
-		for($i=0;$i<count($this->children);$i++)
+		for($i=0;$i<count($this->children ?? array());$i++)
 		{
 			// if there are children to show in this child, we need to show this group
 			if ($this->children[$i]->checkGroupShowStatus())
@@ -397,7 +397,7 @@ class MenuItem
 		elseif ($this->isShowAsGroup())
 			$this->assignGroupOnly($xt);
 		// recursively call for all children
-		for($i=0;$i<count($this->children);$i++)
+		for($i=0;$i<count($this->children ?? array());$i++)
 		{
 			// call children 
 			$this->children[$i]->assignMenuAttrsToTempl($xt);
@@ -441,7 +441,7 @@ class MenuItem
 			}
 		}
 		// recursively call for all children
-		for($i=0;$i<count($this->children);$i++)
+		for($i=0;$i<count($this->children ?? array());$i++)
 		{
 			// If anyone from children assigned as current, we close recursion 
 			if($this->children[$i]->setCurrMenuElem($xt))	

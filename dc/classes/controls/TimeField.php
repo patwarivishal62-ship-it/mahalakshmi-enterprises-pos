@@ -11,7 +11,7 @@ class TimeField extends DateTimeControl
 	function addJSFiles() 
 	{
 		$timeAttrs = $this->pageObject->pSetEdit->getFormatTimeAttrs($this->field);
-		if( count($timeAttrs) && $timeAttrs["useTimePicker"] ) 
+		if( count($timeAttrs ?? array()) && $timeAttrs["useTimePicker"] ) 
 			$this->pageObject->AddJSFile("include/timepickr_jquery.timepickr.js");
 	}
 	
@@ -22,12 +22,12 @@ class TimeField extends DateTimeControl
 		parent::buildControl($value, $mode, $fieldNum, $validate, $additionalCtrlParams, $data);
 		echo '<input id="'.$this->ctype.'" '.$this->inputStyle.' type="hidden" name="'.$this->ctype.'" value="time">';
 		$arr_number=parsenumbers((string)$value);
-		if(count($arr_number) == 6)
+		if(count($arr_number ?? array()) == 6)
 		{
 			$value = mysprintf("%d:%02d:%02d",array($arr_number[3],$arr_number[4],$arr_number[5]));
 		}
 		$timeAttrs = $this->pageObject->pSetEdit->getFormatTimeAttrs($this->field);	
-		if(count($timeAttrs))
+		if(count($timeAttrs ?? array()))
 		{
 			$input = '<input type="text" '.$this->inputStyle.' name="'.$this->cfield.'" '
 					.(($mode==MODE_INLINE_EDIT || $mode==MODE_INLINE_ADD) && $this->is508 == true ? 'alt="'.$this->strLabel.'" ' : '')

@@ -32,7 +32,7 @@ Function randString($stype,$ct)
 
 	$arr = Array();
 	$arr = explode(",",$useList);
-	$randNum=count($arr);
+	$randNum=count($arr ?? array());
 	for($i=0;$i<$ct;$i++)
 	{
 		$randStr=$randStr . $arr[rand(0,$randNum-1)];
