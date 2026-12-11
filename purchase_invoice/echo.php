@@ -94,7 +94,7 @@ $prod_8_rate = $_POST['prod_8_rate'];
 $vat_value = $_POST['vat_value'];
 $vat_amt = $_POST['vat_amt'];
 $shipping_chgs = $_POST['shipping_chgs'];
-$grand_total = $_POST['grand_total'];
+$grand_total = (float)$_POST['grand_total'];
 $rupees_in_words = $_POST['rupees_in_words'];
 
 
@@ -107,28 +107,28 @@ if ($conn->connect_error) {
 }
 
 if ($prod_1_qty == "") { $prod_1_total = "";} else {
-$prod_1_total = $prod_1_qty * $prod_1_rate;
+$prod_1_total = (float)$prod_1_qty * (float)$prod_1_rate;
 }
 if ($prod_2_qty == "") { $prod_2_total = "";} else {
-$prod_2_total = $prod_2_qty * $prod_2_rate;
+$prod_2_total = (float)$prod_2_qty * (float)$prod_2_rate;
 }
 if ($prod_3_qty == '') { $prod_3_total = '';} else {
-$prod_3_total = $prod_3_qty * $prod_3_rate;
+$prod_3_total = (float)$prod_3_qty * (float)$prod_3_rate;
 }
 if ($prod_4_qty == "") { $prod_4_total = "";} else {
-$prod_4_total = $prod_4_qty * $prod_4_rate;
+$prod_4_total = (float)$prod_4_qty * (float)$prod_4_rate;
 }
 if ($prod_5_qty == "") { $prod_5_total = "";} else {
-$prod_5_total = $prod_5_qty * $prod_5_rate;
+$prod_5_total = (float)$prod_5_qty * (float)$prod_5_rate;
 }
 if ($prod_6_qty == "") { $prod_6_total = "";} else {
-$prod_6_total = $prod_6_qty * $prod_6_rate;
+$prod_6_total = (float)$prod_6_qty * (float)$prod_6_rate;
 }
 if ($prod_7_qty == "") { $prod_7_total = "";} else {
-$prod_7_total = $prod_7_qty * $prod_7_rate;
+$prod_7_total = (float)$prod_7_qty * (float)$prod_7_rate;
 }
 if ($prod_8_qty == "") { $prod_8_total = "";} else {
-$prod_8_total = $prod_8_qty * $prod_8_rate;
+$prod_8_total = (float)$prod_8_qty * (float)$prod_8_rate;
 }
 
 
@@ -143,13 +143,13 @@ $prod_8_total = $prod_8_qty * $prod_8_rate;
 
 
 
-$total = $prod_1_total + $prod_2_total + $prod_3_total + $prod_4_total + $prod_5_total + $prod_6_total + $prod_7_total + $prod_8_total;
+$total = (float)$prod_1_total + (float)$prod_2_total + (float)$prod_3_total + (float)$prod_4_total + (float)$prod_5_total + (float)$prod_6_total + (float)$prod_7_total + (float)$prod_8_total;
 
 
 
 $vat_amt = ($total*$vat_value)/100;
 
-$grand_total = $total + $vat_amt;
+$grand_total = (float)$total + (float)$vat_amt;
 
 
 

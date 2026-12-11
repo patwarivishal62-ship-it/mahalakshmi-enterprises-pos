@@ -8,6 +8,14 @@
  * touched.
  */
 
+// --- mysqli error mode (PHP 8.1+ defaults to throwing exceptions) ----------
+// The PHP 5-era app ignores mysqli_query() return values (e.g. the empty
+// prod_2..8 stock UPDATEs in echo.php are allowed to fail silently).
+// MYSQLI_REPORT_OFF restores the original return-false behaviour.
+if (function_exists('mysqli_report')) {
+    mysqli_report(MYSQLI_REPORT_OFF);
+}
+
 // --- ext/mysql constants (removed in PHP 7) --------------------------------
 if (!defined('MYSQL_ASSOC')) {
 	define('MYSQL_ASSOC', defined('MYSQLI_ASSOC') ? MYSQLI_ASSOC : 1);

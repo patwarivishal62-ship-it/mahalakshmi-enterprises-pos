@@ -43,7 +43,7 @@ $prod_1_igst = $_POST['prod_1_igst'];
 $prod_1_cgst_amt = $_POST['prod_1_cgst_amt'];
 $prod_1_sgst_amt = $_POST['prod_1_sgst_amt'];
 $prod_1_igst_amt = $_POST['prod_1_igst_amt'];
-$prod_1_gtotal = $_POST['prod_1_gtotal'];
+$prod_1_gtotal = (float)$_POST['prod_1_gtotal'];
 
 
 
@@ -59,7 +59,7 @@ $prod_2_igst = $_POST['prod_2_igst'];
 $prod_2_cgst_amt = $_POST['prod_2_cgst_amt'];
 $prod_2_sgst_amt = $_POST['prod_2_sgst_amt'];
 $prod_2_igst_amt = $_POST['prod_2_igst_amt'];
-$prod_2_gtotal = $_POST['prod_2_gtotal'];
+$prod_2_gtotal = (float)$_POST['prod_2_gtotal'];
 
 
 
@@ -75,7 +75,7 @@ $prod_3_igst = $_POST['prod_3_igst'];
 $prod_3_cgst_amt = $_POST['prod_3_cgst_amt'];
 $prod_3_sgst_amt = $_POST['prod_3_sgst_amt'];
 $prod_3_igst_amt = $_POST['prod_3_igst_amt'];
-$prod_3_gtotal = $_POST['prod_3_gtotal'];
+$prod_3_gtotal = (float)$_POST['prod_3_gtotal'];
 
 
 
@@ -91,7 +91,7 @@ $prod_4_igst = $_POST['prod_4_igst'];
 $prod_4_cgst_amt = $_POST['prod_4_cgst_amt'];
 $prod_4_sgst_amt = $_POST['prod_4_sgst_amt'];
 $prod_4_igst_amt = $_POST['prod_4_igst_amt'];
-$prod_4_gtotal = $_POST['prod_4_gtotal'];
+$prod_4_gtotal = (float)$_POST['prod_4_gtotal'];
 
 
 
@@ -107,7 +107,7 @@ $prod_5_igst = $_POST['prod_5_igst'];
 $prod_5_cgst_amt = $_POST['prod_5_cgst_amt'];
 $prod_5_sgst_amt = $_POST['prod_5_sgst_amt'];
 $prod_5_igst_amt = $_POST['prod_5_igst_amt'];
-$prod_5_gtotal = $_POST['prod_5_gtotal'];
+$prod_5_gtotal = (float)$_POST['prod_5_gtotal'];
 
 
 
@@ -123,7 +123,7 @@ $prod_6_igst = $_POST['prod_6_igst'];
 $prod_6_cgst_amt = $_POST['prod_6_cgst_amt'];
 $prod_6_sgst_amt = $_POST['prod_6_sgst_amt'];
 $prod_6_igst_amt = $_POST['prod_6_igst_amt'];
-$prod_6_gtotal = $_POST['prod_6_gtotal'];
+$prod_6_gtotal = (float)$_POST['prod_6_gtotal'];
 
 
 
@@ -139,7 +139,7 @@ $prod_7_igst = $_POST['prod_7_igst'];
 $prod_7_cgst_amt = $_POST['prod_7_cgst_amt'];
 $prod_7_sgst_amt = $_POST['prod_7_sgst_amt'];
 $prod_7_igst_amt = $_POST['prod_7_igst_amt'];
-$prod_7_gtotal = $_POST['prod_7_gtotal'];
+$prod_7_gtotal = (float)$_POST['prod_7_gtotal'];
 
 
 
@@ -155,12 +155,12 @@ $prod_8_igst = $_POST['prod_8_igst'];
 $prod_8_cgst_amt = $_POST['prod_8_cgst_amt'];
 $prod_8_sgst_amt = $_POST['prod_8_sgst_amt'];
 $prod_8_igst_amt = $_POST['prod_8_igst_amt'];
-$prod_8_gtotal = $_POST['prod_8_gtotal'];
+$prod_8_gtotal = (float)$_POST['prod_8_gtotal'];
 
 
 
 $vat = $_POST['vat'];
-$grand_total = $_POST['grand_total'];
+$grand_total = (float)$_POST['grand_total'];
 $vat_amt = $_POST['vat_amt'];
 $invoice_type = $_POST['invoice_type'];
 
@@ -175,33 +175,33 @@ if ($conn->connect_error) {
 }
 
 if ($prod_1_qty == "") { $prod_1_total = "";} else {
-$prod_1_total = $prod_1_qty * $prod_1_rate;
+$prod_1_total = (float)$prod_1_qty * (float)$prod_1_rate;
 }
 if ($prod_2_qty == "") { $prod_2_total = "";} else {
-$prod_2_total = $prod_2_qty * $prod_2_rate;
+$prod_2_total = (float)$prod_2_qty * (float)$prod_2_rate;
 }
 if ($prod_3_qty == '') { $prod_3_total = '';} else {
-$prod_3_total = $prod_3_qty * $prod_3_rate;
+$prod_3_total = (float)$prod_3_qty * (float)$prod_3_rate;
 }
 if ($prod_4_qty == "") { $prod_4_total = "";} else {
-$prod_4_total = $prod_4_qty * $prod_4_rate;
+$prod_4_total = (float)$prod_4_qty * (float)$prod_4_rate;
 }
 if ($prod_5_qty == "") { $prod_5_total = "";} else {
-$prod_5_total = $prod_5_qty * $prod_5_rate;
+$prod_5_total = (float)$prod_5_qty * (float)$prod_5_rate;
 }
 if ($prod_6_qty == "") { $prod_6_total = "";} else {
-$prod_6_total = $prod_6_qty * $prod_6_rate;
+$prod_6_total = (float)$prod_6_qty * (float)$prod_6_rate;
 }
 if ($prod_7_qty == "") { $prod_7_total = "";} else {
-$prod_7_total = $prod_7_qty * $prod_7_rate;
+$prod_7_total = (float)$prod_7_qty * (float)$prod_7_rate;
 }
 if ($prod_8_qty == "") { $prod_8_total = "";} else {
-$prod_8_total = $prod_8_qty * $prod_8_rate;
+$prod_8_total = (float)$prod_8_qty * (float)$prod_8_rate;
 }
 
 
 
-$total = $prod_1_total + $prod_2_total + $prod_3_total + $prod_4_total + $prod_5_total + $prod_6_total + $prod_7_total + $prod_8_total;
+$total = (float)$prod_1_total + (float)$prod_2_total + (float)$prod_3_total + (float)$prod_4_total + (float)$prod_5_total + (float)$prod_6_total + (float)$prod_7_total + (float)$prod_8_total;
 
 if ($prod_1_qty == "") { $prod_1_cgst_amt = "";} else {
 $prod_1_cgst_amt = ($prod_1_total*$prod_1_cgst)/100;}
@@ -262,34 +262,34 @@ $prod_8_igst_amt = ($prod_8_total*$prod_8_igst)/100;}
 
 
 if ($prod_1_qty == "") { $prod_1_gtotal = ""; } else { 
-$prod_1_gtotal = $prod_1_total + $prod_1_cgst_amt +$prod_1_sgst_amt + $prod_1_igst_amt;}
+$prod_1_gtotal = (float)$prod_1_total + (float)$prod_1_cgst_amt +(float)$prod_1_sgst_amt + (float)$prod_1_igst_amt;}
 if ($prod_2_qty == "") { $prod_2_gtotal = ""; } else { 
-$prod_2_gtotal = $prod_2_total + $prod_2_cgst_amt +$prod_2_sgst_amt + $prod_2_igst_amt;}
+$prod_2_gtotal = (float)$prod_2_total + (float)$prod_2_cgst_amt +(float)$prod_2_sgst_amt + (float)$prod_2_igst_amt;}
 if ($prod_3_qty == "") { $prod_3_gtotal = ""; } else { 
-$prod_3_gtotal = $prod_3_total + $prod_3_cgst_amt +$prod_3_sgst_amt + $prod_3_igst_amt;}
+$prod_3_gtotal = (float)$prod_3_total + (float)$prod_3_cgst_amt +(float)$prod_3_sgst_amt + (float)$prod_3_igst_amt;}
 if ($prod_4_qty == "") { $prod_4_gtotal = ""; } else { 
-$prod_4_gtotal = $prod_4_total + $prod_4_cgst_amt +$prod_4_sgst_amt + $prod_4_igst_amt;}
+$prod_4_gtotal = (float)$prod_4_total + (float)$prod_4_cgst_amt +(float)$prod_4_sgst_amt + (float)$prod_4_igst_amt;}
 if ($prod_5_qty == "") { $prod_5_gtotal = ""; } else { 
-$prod_5_gtotal = $prod_5_total + $prod_5_cgst_amt +$prod_5_sgst_amt + $prod_5_igst_amt;}
+$prod_5_gtotal = (float)$prod_5_total + (float)$prod_5_cgst_amt +(float)$prod_5_sgst_amt + (float)$prod_5_igst_amt;}
 if ($prod_6_qty == "") { $prod_6_gtotal = ""; } else { 
-$prod_6_gtotal = $prod_6_total + $prod_6_cgst_amt +$prod_6_sgst_amt + $prod_6_igst_amt;}
+$prod_6_gtotal = (float)$prod_6_total + (float)$prod_6_cgst_amt +(float)$prod_6_sgst_amt + (float)$prod_6_igst_amt;}
 if ($prod_7_qty == "") { $prod_7_gtotal = ""; } else { 
-$prod_7_gtotal = $prod_7_total + $prod_7_cgst_amt +$prod_7_sgst_amt + $prod_7_igst_amt;}
+$prod_7_gtotal = (float)$prod_7_total + (float)$prod_7_cgst_amt +(float)$prod_7_sgst_amt + (float)$prod_7_igst_amt;}
 if ($prod_8_qty == "") { $prod_8_gtotal = ""; } else { 
-$prod_8_gtotal = $prod_8_total + $prod_8_cgst_amt +$prod_8_sgst_amt + $prod_8_igst_amt;}
+$prod_8_gtotal = (float)$prod_8_total + (float)$prod_8_cgst_amt +(float)$prod_8_sgst_amt + (float)$prod_8_igst_amt;}
 
 
 
-$cgst_total = $prod_1_cgst_amt + $prod_2_cgst_amt + $prod_3_cgst_amt + $prod_4_cgst_amt + $prod_5_cgst_amt + $prod_6_cgst_amt + $prod_7_cgst_amt + $prod_8_cgst_amt;
+$cgst_total = (float)$prod_1_cgst_amt + (float)$prod_2_cgst_amt + (float)$prod_3_cgst_amt + (float)$prod_4_cgst_amt + (float)$prod_5_cgst_amt + (float)$prod_6_cgst_amt + (float)$prod_7_cgst_amt + (float)$prod_8_cgst_amt;
 
-$sgst_total = $prod_1_sgst_amt + $prod_2_sgst_amt + $prod_3_sgst_amt + $prod_4_sgst_amt + $prod_5_sgst_amt + $prod_6_sgst_amt + $prod_7_sgst_amt + $prod_8_sgst_amt;
+$sgst_total = (float)$prod_1_sgst_amt + (float)$prod_2_sgst_amt + (float)$prod_3_sgst_amt + (float)$prod_4_sgst_amt + (float)$prod_5_sgst_amt + (float)$prod_6_sgst_amt + (float)$prod_7_sgst_amt + (float)$prod_8_sgst_amt;
 
-$igst_total = $prod_1_igst_amt + $prod_2_igst_amt + $prod_3_igst_amt + $prod_4_igst_amt + $prod_5_igst_amt + $prod_6_igst_amt + $prod_7_igst_amt + $prod_8_igst_amt;
+$igst_total = (float)$prod_1_igst_amt + (float)$prod_2_igst_amt + (float)$prod_3_igst_amt + (float)$prod_4_igst_amt + (float)$prod_5_igst_amt + (float)$prod_6_igst_amt + (float)$prod_7_igst_amt + (float)$prod_8_igst_amt;
 
 
-$total_gst = $cgst_total + $sgst_total + $igst_total;
+$total_gst = (float)$cgst_total + (float)$sgst_total + (float)$igst_total;
 
-$rnd = $prod_1_gtotal + $prod_2_gtotal + $prod_3_gtotal + $prod_4_gtotal + $prod_5_gtotal + $prod_6_gtotal + $prod_7_gtotal + $prod_8_gtotal;
+$rnd = (float)$prod_1_gtotal + (float)$prod_2_gtotal + (float)$prod_3_gtotal + (float)$prod_4_gtotal + (float)$prod_5_gtotal + (float)$prod_6_gtotal + (float)$prod_7_gtotal + (float)$prod_8_gtotal;
 
 $grand_grand_total = round($rnd);
 
