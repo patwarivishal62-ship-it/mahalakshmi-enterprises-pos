@@ -39,11 +39,13 @@ Source: "..\build\stage\MahalakshmiPOS\*"; DestDir: "{app}"; Flags: recursesubdi
 
 [Icons]
 Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\bin\start-hidden.vbs"
+Name: "{autoprograms}\{#MyAppName} - program folder"; Filename: "{app}"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\bin\start-hidden.vbs"; Tasks: desktopicon
 Name: "{userstartup}\{#MyAppName}"; Filename: "{app}\bin\start-hidden.vbs"; Tasks: autostart
 
 [Run]
 Filename: "{app}\bin\start-hidden.vbs"; Description: "Launch {#MyAppName} now"; Flags: postinstall shellexec nowait
+Filename: "explorer.exe"; Parameters: "{app}"; Description: "Open the program folder (files, data, logs)"; Flags: postinstall nowait unchecked
 
 [UninstallRun]
 Filename: "{app}\bin\stop.bat"; RunOnceId: "StopPOS"; Flags: runhidden waituntilterminated

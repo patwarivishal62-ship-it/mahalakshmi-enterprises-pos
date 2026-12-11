@@ -20,8 +20,10 @@ For the person installing / operating the software on a shop PC.
 1. Double-click `MahalakshmiPOS-Setup-...exe`.
 2. Click **Yes** if Windows asks for permission, then **Next → Install → Finish**.
    (Tick *Desktop icon*; tick *Start automatically* on the main billing PC.)
-3. Done — a **Mahalakshmi POS** icon appears, and the program folder is created
-   (under `C:\Users\<name>\AppData\Local\Mahalakshmi POS`).
+3. Done — a **Mahalakshmi POS** icon appears, the program folder is created
+   (under `C:\Users\<name>\AppData\Local\Mahalakshmi POS` — tick *Open the
+   program folder* at the end of setup, or use the **Mahalakshmi POS - program
+   folder** shortcut in the Start Menu, to see the files).
 
 ## 3. First run
 
