@@ -58,3 +58,7 @@ exec node_modules/.bin/php-wasm-cli \
 App-source PHP 8 compatibility edits (PHP 5 semantics preserved) are listed in
 the commit messages on this branch; known original defects remain **unfixed**
 per spec §9.
+
+> **Distributing to end-user PCs:** see `packaging/README.md` — `build.ps1`
+> produces a Windows Setup.exe + portable zip (bundled PHP + MySQL + launcher).
+> This file documents the *sandbox development* runtime only.

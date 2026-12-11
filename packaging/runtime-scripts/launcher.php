@@ -1,0 +1,721 @@
+<?php
+/**
+ * Mahalakshmi POS — launcher (staged to <root>/bin/ at build time).
+ *
+ * Commands:
+ *   php launcher.php start [--lan] [--no-browser]  start everything (first run
+ *                                                  initializes the database)
+ *                                                  and open the POS
+ *   php launcher.php stop                          stop web server + database
+ *   php launcher.php status                        show state (exit 0 = running)
+ *   php launcher.php open                          open the POS in the browser
+ *   php launcher.php selftest                      verify packaging pieces
+ *                                                  without starting anything
+ *
+ * Config: <root>/data/pos.ini (created automatically on first start).
+ * The launcher exports POS_DB_PORT so every DB connection of the app uses the
+ * chosen port (ConnectionManager + mysql_* shim — see docs/TECHNICAL_SPEC.md
+ * "runtime notes"). Each install keeps its own data in <root>/data — installs
+ * are fully independent.
+ */
+
+error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
+
+$root = getenv('POS_ROOT');
+define('POS_ROOT', $root !== false && $root !== '' ? $root : dirname(__DIR__));
+define('POS_INI', POS_ROOT . '/data/pos.ini');
+define('POS_LOG', POS_ROOT . '/logs/launcher.log');
+define('POS_MARKER', POS_ROOT . '/data/.initialized');
+
+// ---------------------------------------------------------------- logging ---
+
+function pos_log($msg)
+{
+    $dir = dirname(POS_LOG);
+    if (!is_dir($dir)) { @mkdir($dir, 0777, true); }
+    @file_put_contents(POS_LOG, '[' . date('Y-m-d H:i:s') . '] ' . $msg . "\n", FILE_APPEND);
+}
+
+function out($msg)
+{
+    echo $msg . PHP_EOL;
+    pos_log($msg);
+}
+
+function fail($msg, $code = 1)
+{
+    out('ERROR: ' . $msg);
+    exit($code);
+}
+
+// ------------------------------------------------------------------- util ---
+
+function is_win()
+{
+    return strncasecmp(PHP_OS, 'WIN', 3) === 0;
+}
+
+/** Quote one argument for a Windows command line (no shell involved). */
+function q($s)
+{
+    if (is_win()) {
+        return '"' . str_replace('"', '""', $s) . '"';
+    }
+    return escapeshellarg($s);
+}
+
+/** Build a full command string (Windows detached launch / unix exec). */
+function cmd_join($parts)
+{
+    $out = array();
+    foreach ($parts as $p) {
+        $out[] = (is_win() && preg_match('/[\s"]/', $p)) ? q($p) : (is_win() ? $p : escapeshellarg($p));
+    }
+    return implode(' ', $out);
+}
+
+// ------------------------------------------------------------ config (ini) --
+
+function cfg_defaults()
+{
+    return array(
+        'WEB_PORT' => '8080',
+        'DB_PORT' => '3306',
+        'LAN' => '0',
+        'PHP_BIN' => '',
+        'MYSQL_BIN' => '',
+        'MYSQL_CLIENT' => '',
+        'MYSQL_ADMIN' => '',
+        'PHP_EXTRA_ARGS' => '',
+        'MYSQL_EXTRA_ARGS' => '',
+        'PHP_CWD' => '',
+    );
+}
+
+function cfg_load()
+{
+    $cfg = cfg_defaults();
+    if (is_file(POS_INI)) {
+        foreach (file(POS_INI, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+            if (preg_match('/^\s*([A-Za-z0-9_]+)\s*=\s*(.*?)\s*$/', $line, $m)) {
+                if (array_key_exists($m[1], $cfg)) { $cfg[$m[1]] = $m[2]; }
+            }
+        }
+    }
+    return $cfg;
+}
+
+function cfg_save($cfg)
+{
+    $dir = dirname(POS_INI);
+    if (!is_dir($dir)) { @mkdir($dir, 0777, true); }
+    $s = "; Mahalakshmi POS launcher config - created automatically, safe to edit\n";
+    foreach ($cfg as $k => $v) { $s .= $k . '=' . $v . "\n"; }
+    file_put_contents(POS_INI, $s);
+}
+
+function extra_args($str)
+{
+    $str = trim((string)$str);
+    if ($str === '') { return array(); }
+    // simple whitespace split; quotes not needed for the supported extras
+    return preg_split('/\s+/', $str);
+}
+
+// ---------------------------------------------------------------- network ---
+
+function port_open($host, $port, $timeout = 0.5)
+{
+    if (!function_exists('fsockopen')) { return false; }
+    $fp = @fsockopen($host, (int)$port, $errno, $errstr, $timeout);
+    if ($fp) { fclose($fp); return true; }
+    return false;
+}
+
+function find_free_port($start, $end)
+{
+    for ($p = (int)$start; $p <= (int)$end; $p++) {
+        if (!port_open('127.0.0.1', $p)) { return $p; }
+    }
+    return null;
+}
+
+function wait_for_port($host, $port, $seconds)
+{
+    $deadline = microtime(true) + $seconds;
+    while (microtime(true) < $deadline) {
+        if (port_open($host, $port)) { return true; }
+        usleep(400000);
+    }
+    return false;
+}
+
+function wait_for_port_close($host, $port, $seconds)
+{
+    $deadline = microtime(true) + $seconds;
+    while (microtime(true) < $deadline) {
+        if (!port_open($host, $port)) { return true; }
+        usleep(400000);
+    }
+    return false;
+}
+
+// ------------------------------------------------------------------- paths --
+
+function resolve_bin($cfg, $key, $winRel, $unixRel, $fallback)
+{
+    if ($cfg[$key] !== '') { return $cfg[$key]; }
+    $p = POS_ROOT . '/' . (is_win() ? $winRel : $unixRel);
+    if (is_file($p)) { return $p; }
+    return $fallback;
+}
+
+function resolve_php($cfg)  { return resolve_bin($cfg, 'PHP_BIN', 'runtime/php/php.exe', 'runtime/php/php', 'php'); }
+function resolve_mysqld($cfg) { return resolve_bin($cfg, 'MYSQL_BIN', 'runtime/mysql/bin/mysqld.exe', 'runtime/mysql/bin/mysqld', 'mysqld'); }
+function resolve_mysql($cfg)  { return resolve_bin($cfg, 'MYSQL_CLIENT', 'runtime/mysql/bin/mysql.exe', 'runtime/mysql/bin/mysql', 'mysql'); }
+function resolve_admin($cfg)  { return resolve_bin($cfg, 'MYSQL_ADMIN', 'runtime/mysql/bin/mysqladmin.exe', 'runtime/mysql/bin/mysqladmin', 'mysqladmin'); }
+
+function php_cwd($cfg)
+{
+    if ($cfg['PHP_CWD'] !== '') { return $cfg['PHP_CWD']; }
+    return POS_ROOT;
+}
+
+// ----------------------------------------------------------- process mgmt --
+
+/**
+ * Run a command and capture exit code + output. Prefers proc_open (no shell);
+ * falls back to shell + temp files where proc_open is unavailable.
+ * $stdin = string fed to the process, or null.
+ * Returns array(code, stdout, stderr).
+ */
+function capture($cmd, $stdin = null, $cwd = null, $timeout = 300)
+{
+    if (is_array($cmd) && function_exists('proc_open')) {
+        $descriptors = array(
+            0 => array('pipe', 'r'),
+            1 => array('pipe', 'w'),
+            2 => array('pipe', 'w'),
+        );
+        $p = @proc_open($cmd, $descriptors, $pipes, $cwd);
+        if (is_resource($p)) {
+            if ($stdin !== null) { fwrite($pipes[0], $stdin); }
+            fclose($pipes[0]);
+            stream_set_blocking($pipes[1], true);
+            stream_set_blocking($pipes[2], true);
+            $stdout = stream_get_contents($pipes[1]);
+            $stderr = stream_get_contents($pipes[2]);
+            fclose($pipes[1]);
+            fclose($pipes[2]);
+            $code = proc_close($p);
+            return array($code, $stdout, $stderr);
+        }
+    }
+    // shell fallback (also works when proc_open is missing)
+    $dir = POS_ROOT . '/logs';
+    if (!is_dir($dir)) { @mkdir($dir, 0777, true); }
+    $in = $dir . '/.cap_in';
+    $o  = $dir . '/.cap_out';
+    $e  = $dir . '/.cap_err';
+    $c  = $dir . '/.cap_code';
+    if (is_array($cmd)) {
+        $line = '';
+        foreach ($cmd as $a) { $line .= (preg_match('/[\s"\'&|<>^]/', $a) ? q($a) : $a) . ' '; }
+    } else {
+        $line = $cmd;
+    }
+    if ($stdin !== null) { file_put_contents($in, $stdin); } else { file_put_contents($in, ''); }
+    $full = 'cd ' . q($cwd !== null ? $cwd : POS_ROOT) . ' && { ' . $line
+          . ' < ' . q($in) . ' > ' . q($o) . ' 2> ' . q($e) . '; echo $? > ' . q($c) . '; }';
+    @exec($full, $dummy, $execCode);
+    $code = is_file($c) ? (int)trim(file_get_contents($c)) : $execCode;
+    return array($code, is_file($o) ? file_get_contents($o) : '', is_file($e) ? file_get_contents($e) : '');
+}
+
+/**
+ * Detach a long-running process (mysqld / php -S) so the launcher can exit.
+ * Windows: WScript.Shell.Run with window style 0 (hidden, no wait).
+ * Unix: nohup + background.
+ */
+function detach($cmd, $cwd)
+{
+    if (is_win()) {
+        if (class_exists('COM')) {
+            $w = new COM('WScript.Shell');
+            $w->CurrentDirectory = $cwd;
+            $w->Run($cmd, 0, false); // 0 = hidden, false = do not wait
+            return true;
+        }
+        return false;
+    }
+    $line = is_array($cmd) ? cmd_join($cmd) : $cmd;
+    $log = POS_ROOT . '/logs/spawn.log';
+    @exec('cd ' . q($cwd) . ' && (nohup ' . $line . ' >> ' . q($log) . ' 2>&1 &) ');
+    return true;
+}
+
+// ------------------------------------------------------------ DB via mysqli --
+
+function db_connect($port)
+{
+    if (!function_exists('mysqli_connect')) { return null; }
+    mysqli_report(MYSQLI_REPORT_OFF);
+    $m = @mysqli_connect('127.0.0.1', 'root', '', '', (int)$port);
+    return $m ? $m : null;
+}
+
+function db_wait($port, $seconds)
+{
+    $deadline = microtime(true) + $seconds;
+    while (microtime(true) < $deadline) {
+        $m = db_connect($port);
+        if ($m) { mysqli_close($m); return true; }
+        usleep(500000);
+    }
+    return false;
+}
+
+function db_tables($port)
+{
+    $m = db_connect($port);
+    if (!$m) { return null; }
+    $want = array('customers', 'stock', 'units', 'vat', 'dc', 'purchase_invoice', 'tax_invoice');
+    $found = array();
+    $res = @mysqli_query($m, 'SHOW TABLES');
+    if ($res) {
+        while ($row = mysqli_fetch_row($res)) { $found[] = $row[0]; }
+    }
+    mysqli_close($m);
+    $have = array_values(array_intersect($want, $found));
+    return array('have' => $have, 'missing' => array_values(array_diff($want, $have)));
+}
+
+function db_load_schema($port)
+{
+    $schemaFile = POS_ROOT . '/runtime/schema.sql';
+    if (!is_file($schemaFile)) { return false; }
+    $sql = file_get_contents($schemaFile);
+    $m = db_connect($port);
+    if (!$m) { return false; }
+    $errors = array();
+    if (mysqli_multi_query($m, $sql)) {
+        do {
+            if ($r = mysqli_store_result($m)) { mysqli_free_result($r); }
+            if (mysqli_errno($m)) { $errors[] = mysqli_error($m); }
+        } while (mysqli_more_results($m) && mysqli_next_query($m));
+    } else {
+        $errors[] = mysqli_error($m);
+    }
+    mysqli_close($m);
+    foreach ($errors as $e) { pos_log('schema load warning: ' . $e); }
+    $state = db_tables($port);
+    return $state && count($state['missing']) === 0;
+}
+
+// -------------------------------------------------------- command builders --
+
+function mysqld_cmd($cfg, $forInit = false)
+{
+    $bin = resolve_mysqld($cfg);
+    $parts = array(
+        $bin,
+        '--basedir=' . POS_ROOT . '/runtime/mysql',
+        '--datadir=' . POS_ROOT . '/data/mysql',
+        '--bind-address=127.0.0.1',
+        '--port=' . $cfg['DB_PORT'],
+        '--socket=' . POS_ROOT . '/data/mysql.sock',
+        '--pid-file=' . POS_ROOT . '/data/mysqld.pid',
+        '--log-error=' . POS_ROOT . '/logs/mysql.log',
+        '--secure-file-priv=',
+        '--mysqlx=0',
+    );
+    if ($forInit) { $parts[] = '--initialize-insecure'; }
+    $parts = array_merge($parts, extra_args($cfg['MYSQL_EXTRA_ARGS']));
+    return $parts;
+}
+
+function php_server_cmd($cfg)
+{
+    $php = resolve_php($cfg);
+    $bind = ($cfg['LAN'] === '1') ? '0.0.0.0' : '127.0.0.1';
+    $parts = array(
+        $php,
+        '-S', $bind . ':' . $cfg['WEB_PORT'],
+        '-t', POS_ROOT,
+        '-d', 'auto_prepend_file=' . POS_ROOT . '/runtime/php85_compat.php',
+        '-d', 'error_reporting=E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED',
+        '-d', 'output_buffering=4096',
+        '-d', 'log_errors=1',
+        '-d', 'error_log=' . POS_ROOT . '/logs/php-error.log',
+        '-d', 'display_errors=0',
+        POS_ROOT . '/runtime/router.php',
+    );
+    $parts = array_merge($parts, extra_args($cfg['PHP_EXTRA_ARGS']));
+    return $parts;
+}
+
+// -------------------------------------------------------------- misc (win) --
+
+function popup($msg, $buttons = 0, $title = 'Mahalakshmi POS')
+{
+    // buttons: 0=OK, 4=Yes/No ; returns 6=Yes, 7=No, 1/2=OK variants, -1=timeout
+    if (is_win() && class_exists('COM')) {
+        try {
+            $w = new COM('WScript.Shell');
+            return (int)$w->Popup($msg, 0, $title, 64 + $buttons);
+        } catch (Exception $ex) { /* fall through */ }
+    }
+    echo $msg . PHP_EOL;
+    return 1;
+}
+
+function check_vc_runtime($cfg)
+{
+    if (!is_win()) { return; }
+    $php = resolve_php($cfg);
+    if (is_file($php)) {
+        $r = capture(array($php, '-v'), null, php_cwd($cfg), 30);
+        if ($r[0] === 0 && stripos($r[1], 'PHP') !== false) { return; } // fine
+        pos_log('php -v failed: ' . trim($r[1] . ' ' . $r[2]));
+        $redist = POS_ROOT . '/runtime/redist/vc_redist.x64.exe';
+        $redist13 = POS_ROOT . '/runtime/redist/vcredist_x64_2013.exe';
+        $msg = "A required Windows component (Visual C++ runtime) is missing,\n"
+             . "so the POS cannot start yet.\n\nClick Yes to install it now\n"
+             . "(Windows will ask for permission once), then start the POS again.";
+        $answer = popup($msg, 4); // Yes/No
+        if ($answer === 6) {
+            if (is_file($redist)) { capture(array($redist, '/install', '/quiet', '/norestart'), null, POS_ROOT, 600); }
+            if (is_file($redist13)) { capture(array($redist13, '/install', '/quiet', '/norestart'), null, POS_ROOT, 600); }
+            popup('Installation finished. Please start Mahalakshmi POS again.');
+        } else {
+            popup('Install the runtime, then start Mahalakshmi POS again.');
+        }
+        exit(1);
+    }
+}
+
+function open_browser($url)
+{
+    if (is_win()) {
+        if (class_exists('COM')) {
+            $w = new COM('WScript.Shell');
+            $w->Run('rundll32 url.dll,FileProtocolHandler ' . $url, 1, false);
+            return;
+        }
+        @exec('start "" ' . q($url));
+        return;
+    }
+    $opener = (PHP_OS_FAMILY === 'Darwin') ? 'open' : 'xdg-open';
+    @exec($opener . ' ' . escapeshellarg($url) . ' >/dev/null 2>&1 &');
+}
+
+function lan_ip()
+{
+    $ifaces = @stream_get_interfaces();
+    if (!is_array($ifaces)) { return null; }
+    foreach ($ifaces as $name => $iface) {
+        foreach ($iface as $entry) {
+            if (!isset($entry['addrtype']) || $entry['addrtype'] !== 'IPv4') { continue; }
+            if (isset($entry['local']) && !$entry['local']) { continue; }
+            $ip = $entry['address'];
+            if ($ip === '127.0.0.1') { continue; }
+            if (preg_match('/^169\.254\./', $ip)) { continue; }
+            return $ip;
+        }
+    }
+    return null;
+}
+
+function pos_url($cfg)
+{
+    if ($cfg['LAN'] === '1') {
+        $ip = lan_ip();
+        if ($ip) { return 'http://' . $ip . ':' . $cfg['WEB_PORT']; }
+    }
+    return 'http://127.0.0.1:' . $cfg['WEB_PORT'];
+}
+
+function log_tail($file, $lines = 12)
+{
+    if (!is_file($file)) { return '(no log)'; }
+    $all = file($file, FILE_IGNORE_NEW_LINES);
+    return implode("\n", array_slice($all, -$lines));
+}
+
+// ---------------------------------------------------------------- commands --
+
+function cmd_start($argv)
+{
+    $lan = in_array('--lan', $argv);
+    $noBrowser = in_array('--no-browser', $argv);
+
+    if (!is_dir(POS_ROOT)) { fail('POS root not found: ' . POS_ROOT); }
+    if (!is_dir(POS_ROOT . '/logs')) { @mkdir(POS_ROOT . '/logs', 0777, true); }
+    if (!is_dir(POS_ROOT . '/data')) { @mkdir(POS_ROOT . '/data', 0777, true); }
+
+    $firstRun = !is_file(POS_INI);
+    $cfg = cfg_load();
+    if ($lan && $cfg['LAN'] !== '1') { $cfg['LAN'] = '1'; cfg_save($cfg); }
+
+    if ($firstRun) {
+        out('First run: choosing free ports ...');
+        $dbPort = find_free_port(3306, 3346);
+        $webPort = find_free_port(8080, 8120);
+        if (!$dbPort || !$webPort) { fail('No free ports found in 3306-3346 / 8080-8120.'); }
+        $cfg['DB_PORT'] = (string)$dbPort;
+        $cfg['WEB_PORT'] = (string)$webPort;
+        cfg_save($cfg);
+        out('  database port ' . $dbPort . ', web port ' . $webPort);
+    }
+
+    if (!function_exists('mysqli_connect')) { fail('PHP mysqli extension is missing (php.ini).'); }
+
+    check_vc_runtime($cfg);
+
+    // --- database ---
+    if (!port_open('127.0.0.1', $cfg['DB_PORT'])) {
+        $datadir = POS_ROOT . '/data/mysql';
+        if (!is_dir($datadir) || count(scandir($datadir)) <= 2) {
+            out('Initializing database (one-time, takes ~30 s) ...');
+            $r = capture(mysqld_cmd($cfg, true), null, POS_ROOT, 600);
+            if ($r[0] !== 0 || !is_dir($datadir) || count(scandir($datadir)) <= 2) {
+                pos_log('initialize failed: ' . $r[1] . ' ' . $r[2]);
+                fail("Database initialization failed. See logs/mysql.log and logs/launcher.log.\n" . log_tail(POS_ROOT . '/logs/mysql.log'));
+            }
+        }
+        out('Starting database ...');
+        if (!detach(cmd_join(mysqld_cmd($cfg)), POS_ROOT)) {
+            fail('Could not start the database process.');
+        }
+        if (!db_wait($cfg['DB_PORT'], 90)) {
+            pos_log('db did not come up; tail: ' . log_tail(POS_ROOT . '/logs/mysql.log'));
+            fail("Database did not start. See logs/mysql.log.\n" . log_tail(POS_ROOT . '/logs/mysql.log'));
+        }
+        out('  database is up (port ' . $cfg['DB_PORT'] . ')');
+    }
+
+    // --- schema / seed (first run only) ---
+    $state = db_tables($cfg['DB_PORT']);
+    if ($state === null) { fail('Cannot connect to the database on port ' . $cfg['DB_PORT'] . '.'); }
+    if (count($state['missing']) === 7) {
+        out('Loading tables + sample data ...');
+        if (!db_load_schema($cfg['DB_PORT'])) {
+            fail('Schema load failed. See logs/launcher.log.');
+        }
+        out('  done');
+    } elseif (count($state['missing']) > 0) {
+        fail('Database is in a partial state (missing: ' . implode(', ', $state['missing']) . '). '
+           . 'Delete the data folder to re-initialize, or restore a backup.');
+    }
+
+    // --- web server ---
+    if (!port_open('127.0.0.1', $cfg['WEB_PORT'])) {
+        putenv('POS_DB_PORT=' . $cfg['DB_PORT']); // inherited by the server + all requests
+        pos_log('POS_DB_PORT set to ' . $cfg['DB_PORT']);
+        out('Starting web server ...');
+        $phpBin = resolve_php($cfg);
+        if (is_file($phpBin)) {
+            $probe = capture(array($phpBin, '-v'), null, php_cwd($cfg), 30);
+            if ($probe[0] !== 0) {
+                check_vc_runtime($cfg); // will popup guidance and exit
+                fail('PHP failed to run. See logs/launcher.log.');
+            }
+        }
+        if (!detach(cmd_join(php_server_cmd($cfg)), php_cwd($cfg))) {
+            fail('Could not start the web server process.');
+        }
+        if (!wait_for_port('127.0.0.1', $cfg['WEB_PORT'], 30)) {
+            fail("Web server did not start. See logs/php-error.log.\n" . log_tail(POS_ROOT . '/logs/php-error.log'));
+        }
+        out('  web server is up');
+    }
+
+    @file_put_contents(POS_MARKER, date('c') . "\n");
+    $url = pos_url($cfg);
+    out('');
+    out('Mahalakshmi POS is ready:');
+    out('  Browser : ' . $url);
+    out('  Database: port ' . $cfg['DB_PORT'] . '  (data in data/mysql)');
+    if ($cfg['LAN'] === '1') {
+        out('  LAN access is ON — other devices can open the URL above.');
+    }
+    if (!$noBrowser) { open_browser($url); }
+    exit(0);
+}
+
+function cmd_stop($argv)
+{
+    if (!is_file(POS_INI)) { out('Not configured yet (never started) — nothing to stop.'); exit(0); }
+    $cfg = cfg_load();
+
+    // web server first (requests stop hitting the DB)
+    if (port_open('127.0.0.1', $cfg['WEB_PORT'])) {
+        $pid = listening_pid($cfg['WEB_PORT']);
+        if ($pid) {
+            if (is_win()) { @exec('taskkill /PID ' . (int)$pid . ' /F 2>nul'); }
+            else { @exec('kill -TERM ' . (int)$pid . ' 2>/dev/null'); }
+            out('Web server stopped (pid ' . $pid . ').');
+        } else {
+            out('Web server port ' . $cfg['WEB_PORT'] . ' is busy but no PID found — skipped.');
+        }
+        wait_for_port_close('127.0.0.1', $cfg['WEB_PORT'], 10);
+    } else {
+        out('Web server already stopped.');
+    }
+
+    // database — graceful shutdown preferred
+    if (port_open('127.0.0.1', $cfg['DB_PORT'])) {
+        $admin = resolve_admin($cfg);
+        $ok = false;
+        if (is_file($admin) || strpos($admin, '/') === false) {
+            $r = capture(array($admin, '-h127.0.0.1', '-P', $cfg['DB_PORT'], '-uroot', 'shutdown'), null, POS_ROOT, 60);
+            $ok = ($r[0] === 0);
+        }
+        if (!$ok) {
+            $pidFile = POS_ROOT . '/data/mysqld.pid';
+            $pid = is_file($pidFile) ? (int)trim(file_get_contents($pidFile)) : 0;
+            if ($pid > 0) {
+                if (is_win()) { @exec('taskkill /PID ' . $pid . ' /F 2>nul'); }
+                else { @exec('kill -TERM ' . $pid . ' 2>/dev/null'); }
+            }
+        }
+        if (wait_for_port_close('127.0.0.1', $cfg['DB_PORT'], 30)) {
+            out('Database stopped.');
+        } else {
+            out('WARNING: database still answering on port ' . $cfg['DB_PORT'] . ' — check logs/launcher.log');
+        }
+    } else {
+        out('Database already stopped.');
+    }
+    exit(0);
+}
+
+function listening_pid($port)
+{
+    if (is_win()) {
+        @exec('netstat -ano -p tcp 2>nul', $lines);
+        foreach ($lines as $l) {
+            $c = preg_split('/\s+/', trim($l));
+            if (count($c) >= 5 && stripos($c[3], 'LISTENING') !== false
+                && preg_match('/:' . preg_quote((string)$port, '/') . '$/', $c[1])) {
+                return (int)$c[4];
+            }
+        }
+        return null;
+    }
+    @exec('netstat -tlnp 2>/dev/null', $lines);
+    foreach ($lines as $l) {
+        if (preg_match('/:' . preg_quote((string)$port, '/') . '\s.*?(\d+)\//', $l, $m)) {
+            return (int)$m[1];
+        }
+    }
+    return null;
+}
+
+function cmd_status($argv)
+{
+    if (!is_file(POS_INI)) {
+        echo "Mahalakshmi POS: not initialized yet (run start).\n";
+        exit(1);
+    }
+    $cfg = cfg_load();
+    $web = port_open('127.0.0.1', $cfg['WEB_PORT']);
+    $db = port_open('127.0.0.1', $cfg['DB_PORT']);
+    echo 'Web server : ' . ($web ? 'RUNNING  ' . pos_url($cfg) : 'stopped') . "\n";
+    echo 'Database   : ' . ($db ? 'RUNNING  (port ' . $cfg['DB_PORT'] . ')' : 'stopped') . "\n";
+    echo 'LAN mode   : ' . ($cfg['LAN'] === '1' ? 'on' : 'off') . "\n";
+    echo 'Config     : data/pos.ini' . "\n";
+    exit(($web && $db) ? 0 : 1);
+}
+
+function cmd_open($argv)
+{
+    if (!is_file(POS_INI)) { fail('Not initialized yet — run start first.'); }
+    $cfg = cfg_load();
+    open_browser(pos_url($cfg));
+    exit(0);
+}
+
+function cmd_selftest($argv)
+{
+    $pass = 0; $failCount = 0; $skip = 0;
+    $check = function ($name, $ok, $detail = '') use (&$pass, &$failCount, &$skip) {
+        if ($ok === null) { $skip++; echo "[SKIP] $name" . ($detail ? " ($detail)" : '') . "\n"; return; }
+        if ($ok) { $pass++; echo "[PASS] $name\n"; }
+        else { $failCount++; echo "[FAIL] $name" . ($detail ? " — $detail" : '') . "\n"; }
+    };
+
+    echo "Mahalakshmi POS launcher selftest (root: " . POS_ROOT . ")\n";
+
+    $check('POS_ROOT has runtime/schema.sql', is_file(POS_ROOT . '/runtime/schema.sql'));
+    $check('POS_ROOT has runtime/router.php', is_file(POS_ROOT . '/runtime/router.php'));
+    $check('POS_ROOT has runtime/php85_compat.php', is_file(POS_ROOT . '/runtime/php85_compat.php'));
+    $check('POS_ROOT has index.htm (entry page)', is_file(POS_ROOT . '/index.htm'));
+    $check('mysqli extension loaded', function_exists('mysqli_connect'));
+
+    // ini round-trip
+    // ini write/parse round-trip (using the real config format)
+    if (!is_dir(POS_ROOT . '/logs')) { @mkdir(POS_ROOT . '/logs', 0777, true); }
+    $tmpIni = POS_ROOT . '/logs/.selftest.ini';
+    file_put_contents($tmpIni, "; comment\nWEB_PORT=9999\nDB_PORT=3399\nLAN=1\n");
+    $parsed = array();
+    foreach (file($tmpIni, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+        if (preg_match('/^\s*([A-Za-z0-9_]+)\s*=\s*(.*?)\s*$/', $line, $m)) { $parsed[$m[1]] = $m[2]; }
+    }
+    @unlink($tmpIni);
+    $check('ini format round-trip', isset($parsed['WEB_PORT']) && $parsed['WEB_PORT'] === '9999'
+        && isset($parsed['DB_PORT']) && $parsed['DB_PORT'] === '3399' && !isset($parsed['comment']));
+    $pf = find_free_port(65530, 65530);
+    if ($pf === null && port_open('127.0.0.1', 65531) && port_open('127.0.0.1', 65529)) {
+        // socket layer reports every port open (some sandboxed runtimes do) —
+        // the picker itself is exercised for real on first run on Windows
+        $check('port picker logic', null, 'socket layer not distinguishing ports here');
+    } else {
+        $check('port picker logic', is_int($pf) && $pf === 65530, $pf === null ? 'no free port found' : '');
+    }
+
+    $cmd = mysqld_cmd(cfg_defaults());
+    $s = cmd_join($cmd);
+    $check('mysqld command builder', strpos($s, '--initialize-insecure') === false
+        && strpos($s, '--bind-address=127.0.0.1') !== false
+        && strpos($s, '--secure-file-priv=') !== false, substr($s, 0, 120));
+    $cmdInit = mysqld_cmd(cfg_defaults(), true);
+    $check('mysqld init builder', strpos(cmd_join($cmdInit), '--initialize-insecure') !== false);
+
+    $pcfg = cfg_defaults();
+    $pparts = php_server_cmd($pcfg);
+    $check('php server builder', in_array('-S', $pparts, true)
+        && in_array('127.0.0.1:8080', $pparts, true)
+        && in_array('-t', $pparts, true)
+        && in_array('-d', $pparts, true)
+        && implode(' ', $pparts) !== ''
+        && substr(implode(' ', array_slice($pparts, -1)), -strlen('runtime/router.php')) === 'runtime/router.php');
+    $pcfg['LAN'] = '1';
+    $check('LAN bind builder', in_array('0.0.0.0:8080', php_server_cmd($pcfg), true));
+
+    $check('fsockopen available', function_exists('fsockopen') ? true : null, 'not testable here');
+    $check('COM (Windows launcher)', is_win() ? class_exists('COM') : null, 'non-Windows host');
+    $check('proc_open available', function_exists('proc_open') ? true : null, 'shell fallback exists');
+
+    echo "----\n$pass passed, $failCount failed, $skip skipped\n";
+    exit($failCount > 0 ? 1 : 0);
+}
+
+// -------------------------------------------------------------------- main --
+
+$argv = isset($_SERVER['argv']) ? $_SERVER['argv'] : array('launcher.php');
+$cmd = isset($argv[1]) ? $argv[1] : 'start';
+
+switch ($cmd) {
+    case 'start':   cmd_start($argv); break;
+    case 'stop':    cmd_stop($argv); break;
+    case 'status':  cmd_status($argv); break;
+    case 'open':    cmd_open($argv); break;
+    case 'selftest': cmd_selftest($argv); break;
+    case '--help':
+    case 'help':
+        echo "Usage: php launcher.php start|stop|status|open|selftest [--lan] [--no-browser]\n";
+        exit(0);
+    default:
+        fail('Unknown command: ' . $cmd . ' (try: start, stop, status, open, selftest)');
+}

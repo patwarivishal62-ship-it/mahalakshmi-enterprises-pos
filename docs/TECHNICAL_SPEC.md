@@ -340,6 +340,40 @@ A faithful, working recreation must:
 12. **Known defects** — reproduced or consciously documented (§9), never silently "fixed"
     without a note — the goal is the *same* system.
 
+## 11. Packaging & Distribution (runtime notes)
+
+Decision (user): the POS must become **double-click-installable software**,
+**one independent installation per PC/laptop** (own database, no sync), with a
+browser-based UI so **any device with a browser (incl. phones via LAN)** can
+open it later. Implemented in `packaging/`:
+
+| File | Role |
+|---|---|
+| `packaging/build.ps1` | Windows build: downloads portable PHP 8.3 NTS + MySQL 5.7 winx64 + VC++ runtimes, stages the app, compiles `MahalakshmiPOS-Setup-<ver>.exe` (Inno Setup) and a portable zip |
+| `packaging/installer/MahalakshmiPOS.iss` | per-user installer (no admin), Start Menu/Desktop/Startup shortcuts, stops services on uninstall, keeps `data\` |
+| `packaging/runtime-scripts/launcher.php` | `start/stop/status/open/selftest`: free-port selection (web 8080+, db 3306+), first-run `mysqld --initialize-insecure` + `runtime/schema.sql` load, hidden service launch, browser open; `--lan` binds `0.0.0.0` |
+| `packaging/runtime-scripts/start.bat`, `stop.bat`, `start-hidden.vbs` | thin wrappers |
+
+**Documented runtime adaptations** (allowed by §9/§10 — visible, not silent):
+
+1. **`POS_DB_PORT` environment variable** — the launcher exports it before
+   starting the web server; `connections/ConnectionManager.php`
+   (`connInfo[3]`, the port PHPRunner already supports) and the `mysql_connect`
+   shim in `runtime/php85_compat.php` honor it so a non-default DB port works
+   without editing generated connection code. **When unset, behavior is
+   identical to the original (port 3306).** Verified live: pages load with the
+   env var set and unset.
+2. **Bundled `php.ini`** written by the build: `mysqli`/`pdo_mysql` enabled,
+   `E_DEPRECATED` masked, `output_buffering=4096` — the same tuning the
+   original XAMPP install provided (see §9 runtime notes).
+3. **Layout** keeps app files at the install root (as in the repo), with
+   `runtime\php\`, `runtime\mysql\`, `bin\`, `data\`, `logs\` added; the
+   existing `runtime/router.php` serves `/` → `index.htm` → `menu.php`.
+
+**Data model:** everything mutable lives in `data\mysql` (plus `data\pos.ini`);
+backup = copy that folder while stopped; uninstall deliberately leaves it.
+Installs never share data — matches the chosen "independent per PC" model.
+
 ---
 
 *Generated from source analysis of branch `arena/67ae2402-mahalakshmi-enterprises-pos`

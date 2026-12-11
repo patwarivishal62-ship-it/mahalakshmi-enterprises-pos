@@ -284,7 +284,7 @@ class ConnectionManager
 		$data["connInfo"][0] = "localhost";
 		$data["connInfo"][1] = "root";
 		$data["connInfo"][2] = "";
-		$data["connInfo"][3] = "";
+		$data["connInfo"][3] = getenv("POS_DB_PORT") ? getenv("POS_DB_PORT") : ""; // runtime: port chosen by packaging launcher (packaging/README.md)
 		$data["connInfo"][4] = "cardio";
 		$data["connInfo"][5] = ""; //currently unused
 		$data["connInfo"][6] = "1"; //currently unused

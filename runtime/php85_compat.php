@@ -36,11 +36,37 @@ if (!function_exists('mysql_connect')) {
 
 	function mysql_connect($server = null, $username = null, $password = null, $new_link = false, $client_flags = 0)
 	{
-		$GLOBALS['__mysql_shim_link'] = @mysqli_connect(
-			$server !== null ? $server : 'localhost',
-			$username !== null ? $username : '',
-			$password !== null ? $password : ''
-		);
+		$server = $server !== null ? $server : 'localhost';
+		$port = 0;
+		$envPort = getenv('POS_DB_PORT'); // set by packaging launcher (packaging/README.md)
+		if ($envPort !== false && $envPort !== '') {
+			$port = (int) $envPort;
+		}
+		if (strpos($server, ':') !== false) {
+			$parts = explode(':', $server, 2);
+			$server = $parts[0];
+			if (isset($parts[1]) && $parts[1] !== '') {
+				$port = (int) $parts[1];
+			}
+		}
+		if ($port > 0) {
+			if (strcasecmp($server, 'localhost') === 0) {
+				$server = '127.0.0.1'; // explicit TCP so a non-default port is honored
+			}
+			$GLOBALS['__mysql_shim_link'] = @mysqli_connect(
+				$server,
+				$username !== null ? $username : '',
+				$password !== null ? $password : '',
+				'',
+				$port
+			);
+		} else {
+			$GLOBALS['__mysql_shim_link'] = @mysqli_connect(
+				$server,
+				$username !== null ? $username : '',
+				$password !== null ? $password : ''
+			);
+		}
 		return $GLOBALS['__mysql_shim_link'];
 	}
 
