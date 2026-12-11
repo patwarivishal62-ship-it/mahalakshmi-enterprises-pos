@@ -300,6 +300,21 @@ shipping note (`dcshiping`), site, GSTIN, transporter. No stock movement.
 | 9 | `buttonhandler.php` | Empty dispatcher (vestigial) |
 | 10 | PHPRunner `BeforeAdd` vs `echo.php` | Duplicate calculation paths for the same invoice math (event path used only when saving via generated add page) |
 
+**Runtime notes on defect #2 (decision: keep original behaviour):** the redirects
+are intentionally left pointing at `http://localhost/cardio12/…` — they reproduce
+the original app exactly and were *not* patched for the preview environment.
+Navigation consequences:
+
+- **Purchase Invoice → "Add new"** lands on the broken `localhost` URL in any
+  environment other than the original developer's XAMPP. Use the working entry
+  point directly: **`/purchase_invoice/index.php`** (the custom purchase form;
+  saves via `echo.php` and increments stock — verified).
+- **Tax Invoice → "Add new"** is unaffected: that button's HTML carries two
+  `href` attributes (first = `tax_invoice/index.php`, second =
+  `tax_invoice_add.php`); browsers honour the first, so it opens the custom POS
+  form directly. (`tax_invoice_add.php` itself still performs the hardcoded
+  redirect if reached by URL.)
+
 ---
 
 ## 10. Recreation Acceptance Checklist
