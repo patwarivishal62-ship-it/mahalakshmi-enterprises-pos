@@ -16,11 +16,9 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-
-      - name: Build installer + portable zip
+      - name: Build installer and portable zip
         shell: pwsh
         run: powershell -ExecutionPolicy Bypass -File packaging\build.ps1 -Version 1.0.0
-
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -30,25 +28,6 @@ jobs:
             packaging/build/dist/*.zip
           if-no-files-found: error
           retention-days: 30
-
-      - name: Publish / update GitHub release (direct download link)
+      - name: Publish release
         shell: bash
-        env:
-        GH_TOKEN: ${{ github.token }}
-        run: |
-        TAG="windows-installer"
-        FILES=(packaging/build/dist/*.exe packaging/build/dist/*.zip)
-        if gh release view "$TAG" >/dev/null 2>&1; then
-          gh release upload "$TAG" "${FILES[@]}" --clobber
-        else
-          gh release create "$TAG" "${FILES[@]}" \
-             --title "Mahalakshmi POS — Windows installer" \
-             --prerelease \
-             --notes "Built automatically from commit ${GITHUB_SHA::7}. Install: double-click the Setup.exe, then the Mahalakshmi POS icon opens the software. See packaging/INSTALL_GUIDE.md."
-        fi
-        echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
-
-      - name: Release summary
-        shell: bash
-        run: |
-          echo "Download the exe from the Releases page of this repository (tag: windows-installer)."
+        run: GH_TOKEN=${{ github.token }} bash packaging/publish-release.sh
