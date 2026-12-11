@@ -4,3 +4,7 @@
 # Generated / backup files (not part of the source import)
 *.bak
 templates_c/
+
+# launcher / web-server logs (runtime artifacts)
+logs/
+data/
