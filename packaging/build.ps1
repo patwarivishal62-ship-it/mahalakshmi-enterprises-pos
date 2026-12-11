@@ -75,9 +75,10 @@ if (-not $SkipDownloads -or -not (Test-Path $phpZip)) {
         )) {
             try {
                 $body = (Invoke-WebRequest $srcUrl -UseBasicParsing -MaximumRedirection 8).Content
-                foreach ($m in [regex]::Matches([string]$body, 'php-8\.[23]\.\d+-Win32-vs16-x64-NTS\.zip')) {
+                foreach ($m in [regex]::Matches([string]$body, 'php-8\.\d+\.\d+-Win32-vs\d+-x64-NTS\.zip')) {
                     $names += $m.Value
                 }
+                Write-Host "::notice::PHP index $srcUrl matched $($names.Count) file(s)"
                 if ($names.Count -gt 0) { break }
             } catch { Warn "PHP index $srcUrl : $($_.Exception.Message)" }
         }
