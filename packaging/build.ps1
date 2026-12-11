@@ -189,7 +189,12 @@ if (-not $iscc) {
 }
 if (-not $iscc) {
     Warn "Inno Setup not found."
-    $answer = Read-Host "Download + install Inno Setup 6 automatically? [y/N]"
+    if ($env:CI -or $env:GITHUB_ACTIONS) {
+        Write-Host "    CI environment: installing Inno Setup 6 silently ..." -ForegroundColor Cyan
+        $answer = "y"
+    } else {
+        $answer = Read-Host "Download + install Inno Setup 6 automatically? [y/N]"
+    }
     if ($answer -eq "y" -or $answer -eq "Y") {
         $isSetup = Join-Path $cache "innosetup.exe"
         Fetch "https://jrsoftware.org/download.php/is.exe" $isSetup
