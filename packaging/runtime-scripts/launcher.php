@@ -275,44 +275,94 @@ function db_wait($port, $seconds)
     return false;
 }
 
-function db_tables($port)
+/** Which tables exist in each database (cardio = main app, maha = dc sub-app). */
+function db_state($port)
 {
     $m = db_connect($port);
     if (!$m) { return null; }
-    $want = array('customers', 'stock', 'units', 'vat', 'dc', 'purchase_invoice', 'tax_invoice');
-    $found = array();
-    $res = @mysqli_query($m, 'SHOW TABLES');
-    if ($res) {
-        while ($row = mysqli_fetch_row($res)) { $found[] = $row[0]; }
+    $dbs = array(
+        'cardio' => array('customers', 'stock', 'units', 'vat', 'dc', 'purchase_invoice', 'tax_invoice'),
+        'maha'   => array('customers', 'stock', 'units', 'vat', 'dc', 'tax_invoice'),
+    );
+    $present = array();
+    $res = @mysqli_query($m, 'SHOW DATABASES');
+    if ($res) { while ($row = mysqli_fetch_row($res)) { $present[] = $row[0]; } }
+    $state = array();
+    foreach ($dbs as $db => $want) {
+        $found = array();
+        if (in_array($db, $present, true)) {
+            $r2 = @mysqli_query($m, 'SHOW TABLES FROM `' . $db . '`');
+            if ($r2) { while ($row = mysqli_fetch_row($r2)) { $found[] = $row[0]; } }
+        }
+        $state[$db] = array(
+            'have' => array_values(array_intersect($want, $found)),
+            'missing' => array_values(array_diff($want, $found)),
+        );
     }
     mysqli_close($m);
-    $have = array_values(array_intersect($want, $found));
-    return array('have' => $have, 'missing' => array_values(array_diff($want, $have)));
+    return $state;
 }
 
-function db_load_schema($port)
+/**
+ * Load structure-only schemas (runtime/schema.sql + schema_maha.sql).
+ * Sample data is intentionally NOT loaded - first run starts empty; data only
+ * exists once the user enters it (runtime/seed*.sql are optional, manual).
+ */
+function db_load_schema($port, $dbs)
 {
-    $schemaFile = POS_ROOT . '/runtime/schema.sql';
-    if (!is_file($schemaFile)) { return false; }
-    $sql = file_get_contents($schemaFile);
+    $files = array(
+        'cardio' => 'runtime/schema.sql',
+        'maha' => 'runtime/schema_maha.sql',
+    );
     $m = db_connect($port);
     if (!$m) { return false; }
-    $errors = array();
-    if (mysqli_multi_query($m, $sql)) {
-        do {
-            if ($r = mysqli_store_result($m)) { mysqli_free_result($r); }
-            if (mysqli_errno($m)) { $errors[] = mysqli_error($m); }
-        } while (mysqli_more_results($m) && mysqli_next_query($m));
-    } else {
-        $errors[] = mysqli_error($m);
+    $rels = array();
+    foreach ($dbs as $db) { if (isset($files[$db])) { $rels[] = $files[$db]; } }
+    foreach ($rels as $rel) {
+        $file = POS_ROOT . '/' . $rel;
+        if (!is_file($file)) { pos_log('schema file missing: ' . $file); continue; }
+        $sql = file_get_contents($file);
+        // one statement at a time: schema files contain only CREATE/USE (no
+        // semicolons inside literals), and per-statement errors are visible
+        // (multi_query hides later failures)
+        foreach (explode(';', $sql) as $stmt) {
+            $stmt = trim($stmt);
+            if ($stmt === '' || substr($stmt, 0, 2) === '--') { continue; }
+            $ok = @mysqli_query($m, $stmt);
+            if (!$ok) { pos_log('schema statement failed (' . $rel . '): ' . mysqli_error($m)); }
+        }
     }
     mysqli_close($m);
-    foreach ($errors as $e) { pos_log('schema load warning: ' . $e); }
-    $state = db_tables($port);
-    return $state && count($state['missing']) === 0;
+    $state = db_state($port);
+    if (!$state) { return false; }
+    $ok = true;
+    foreach ($state as $db => $s) {
+        if (count($s['missing']) > 0) {
+            pos_log('after load, ' . $db . ' missing: ' . implode(', ', $s['missing']));
+            $ok = false;
+        }
+    }
+    return $ok;
 }
 
 // -------------------------------------------------------- command builders --
+
+/**
+ * The X plugin (mysqlx, default port 33060) may or may not exist in a given
+ * MySQL build; passing an unknown option makes mysqld abort. Probe once: if
+ * the build has it, move it off 33060 so two installs (or XAMPP) never clash.
+ */
+function mysqlx_args($cfg)
+{
+    static $hasPlugin = null;
+    if ($hasPlugin === null) {
+        $r = capture(array(resolve_mysqld($cfg), '--verbose', '--help'), null, POS_ROOT, 60);
+        $hasPlugin = (is_string($r[1]) && strpos($r[1], 'mysqlx_port') !== false);
+        pos_log('mysqld X plugin present: ' . ($hasPlugin ? 'yes' : 'no'));
+    }
+    if (!$hasPlugin) { return array(); }
+    return array('--mysqlx-port=' . (30000 + (int)$cfg['DB_PORT']));
+}
 
 function mysqld_cmd($cfg, $forInit = false)
 {
@@ -327,8 +377,8 @@ function mysqld_cmd($cfg, $forInit = false)
         '--pid-file=' . POS_ROOT . '/data/mysqld.pid',
         '--log-error=' . POS_ROOT . '/logs/mysql.log',
         '--secure-file-priv=',
-        '--mysqlx=0',
     );
+    $parts = array_merge($parts, mysqlx_args($cfg));
     if ($forInit) { $parts[] = '--initialize-insecure'; }
     $parts = array_merge($parts, extra_args($cfg['MYSQL_EXTRA_ARGS']));
     return $parts;
@@ -444,6 +494,41 @@ function log_tail($file, $lines = 12)
 
 // ---------------------------------------------------------------- commands --
 
+/**
+ * Create structure-only databases that are empty; refuse to touch partially
+ * created ones. Never loads sample data — first run starts empty (user
+ * requirement: data exists only once entered, until the user deletes it).
+ */
+function ensure_schema($port)
+{
+    $state = db_state($port);
+    if ($state === null) { fail('Cannot connect to the database on port ' . $port . '.'); }
+    $toLoad = array();
+    $partial = array();
+    foreach ($state as $db => $s) {
+        $have = count($s['have']);
+        $miss = count($s['missing']);
+        if ($have === 0 && $miss > 0) {
+            $toLoad[] = $db;                       // database empty/absent -> create structure only
+        } elseif ($miss > 0) {
+            $partial[] = $db . ': ' . implode(', ', $s['missing']);
+        }
+    }
+    if ($partial) {
+        fail('Database is in a partial state (' . implode('; ', $partial) . '). '
+           . 'Delete the data folder to re-initialize, or restore a backup.');
+    }
+    if ($toLoad) {
+        out('Creating tables (empty — data appears only as you enter it) ...');
+        if (!db_load_schema($port, $toLoad)) {
+            fail('Schema load failed. See logs/launcher.log.');
+        }
+        out('  done (' . implode(', ', $toLoad) . ')');
+    } else {
+        out('Databases already have their tables — nothing to create.');
+    }
+}
+
 function cmd_start($argv)
 {
     $lan = in_array('--lan', $argv);
@@ -494,19 +579,8 @@ function cmd_start($argv)
         out('  database is up (port ' . $cfg['DB_PORT'] . ')');
     }
 
-    // --- schema / seed (first run only) ---
-    $state = db_tables($cfg['DB_PORT']);
-    if ($state === null) { fail('Cannot connect to the database on port ' . $cfg['DB_PORT'] . '.'); }
-    if (count($state['missing']) === 7) {
-        out('Loading tables + sample data ...');
-        if (!db_load_schema($cfg['DB_PORT'])) {
-            fail('Schema load failed. See logs/launcher.log.');
-        }
-        out('  done');
-    } elseif (count($state['missing']) > 0) {
-        fail('Database is in a partial state (missing: ' . implode(', ', $state['missing']) . '). '
-           . 'Delete the data folder to re-initialize, or restore a backup.');
-    }
+    // --- schema (first run only; EMPTY — no sample data) ---
+    ensure_schema($cfg['DB_PORT']);
 
     // --- web server ---
     if (!port_open('127.0.0.1', $cfg['WEB_PORT'])) {
@@ -651,6 +725,13 @@ function cmd_selftest($argv)
     $check('POS_ROOT has runtime/router.php', is_file(POS_ROOT . '/runtime/router.php'));
     $check('POS_ROOT has runtime/php85_compat.php', is_file(POS_ROOT . '/runtime/php85_compat.php'));
     $check('POS_ROOT has index.htm (entry page)', is_file(POS_ROOT . '/index.htm'));
+    $schemaSql = @file_get_contents(POS_ROOT . '/runtime/schema.sql');
+    $check('schema.sql is structure-only (no sample rows)',
+        is_string($schemaSql) && strpos($schemaSql, 'INSERT INTO') === false);
+    $check('schema_maha.sql present (dc sub-app)',
+        is_file(POS_ROOT . '/runtime/schema_maha.sql'));
+    $check('seed files exist but stay manual (runtime/seed.sql)',
+        is_file(POS_ROOT . '/runtime/seed.sql'));
     $check('mysqli extension loaded', function_exists('mysqli_connect'));
 
     // ini round-trip
@@ -701,6 +782,22 @@ function cmd_selftest($argv)
     exit($failCount > 0 ? 1 : 0);
 }
 
+function cmd_initdb($argv)
+{
+    if (!is_file(POS_INI)) { fail('Not initialized yet — run start first (or create data/pos.ini).'); }
+    $cfg = cfg_load();
+    if (!function_exists('mysqli_connect')) { fail('PHP mysqli extension is missing (php.ini).'); }
+    if (!port_open('127.0.0.1', $cfg['DB_PORT'])) {
+        fail('Database is not running on port ' . $cfg['DB_PORT'] . ' — run start first.');
+    }
+    ensure_schema($cfg['DB_PORT']);
+    $state = db_state($cfg['DB_PORT']);
+    foreach ($state as $db => $s) {
+        out('  ' . $db . ': ' . count($s['have']) . ' tables, all empty (structure only)');
+    }
+    exit(0);
+}
+
 // -------------------------------------------------------------------- main --
 
 $argv = isset($_SERVER['argv']) ? $_SERVER['argv'] : array('launcher.php');
@@ -712,9 +809,10 @@ switch ($cmd) {
     case 'status':  cmd_status($argv); break;
     case 'open':    cmd_open($argv); break;
     case 'selftest': cmd_selftest($argv); break;
+    case 'initdb':   cmd_initdb($argv); break;
     case '--help':
     case 'help':
-        echo "Usage: php launcher.php start|stop|status|open|selftest [--lan] [--no-browser]\n";
+        echo "Usage: php launcher.php start|stop|status|open|initdb|selftest [--lan] [--no-browser]\n";
         exit(0);
     default:
         fail('Unknown command: ' . $cmd . ' (try: start, stop, status, open, selftest)');

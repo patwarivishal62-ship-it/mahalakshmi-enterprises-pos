@@ -54,8 +54,12 @@ What the build downloads (official sources):
 - **Stop**: `bin\stop.bat` (clean DB shutdown — do this before shutting the PC
   down if possible; InnoDB also recovers automatically after power loss).
 - **First run** picks free ports (web 8080+, database 3306+) and writes
-  `data\pos.ini`; it initializes the database and loads the sample data
-  (`runtime\schema.sql`).
+  `data\\pos.ini`, then creates the **empty** tables for both databases
+  (`cardio` for the POS, `maha` for the dc sub-app). **No sample data is
+  loaded** — rows exist only once the user enters them (structure files:
+  `runtime\\schema.sql`, `runtime\\schema_maha.sql`; optional manual seeds:
+  `runtime\\seed*.sql`). Re-create missing tables any time with
+  `php bin\\launcher.php initdb`.
 
 ## Ports, LAN, phones
 
@@ -75,10 +79,13 @@ What the build downloads (official sources):
 
 ## Data, backups, independence
 
+- **Everything the user enters persists until the user deletes it** — the
+  database is never re-seeded, never auto-reset, and survives restarts/power
+  loss (InnoDB recovery). Fresh installs show empty lists by design.
 - All data lives in `data\mysql` — **copy that folder = full backup** (stop
   the POS first).
 - Uninstalling leaves `data\` behind on purpose (your books are not deleted);
-  delete the folder manually for a clean removal.
+  delete the folder manually for a clean removal / fresh start.
 - Two installs on the same PC never share data; each has its own folder,
   ports, and database.
 

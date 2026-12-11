@@ -374,6 +374,13 @@ open it later. Implemented in `packaging/`:
 backup = copy that folder while stopped; uninstall deliberately leaves it.
 Installs never share data — matches the chosen "independent per PC" model.
 
+**Empty start, persistent data (user requirement):** first run creates
+structure only — `runtime/schema.sql` (cardio, 7 tables) and
+`runtime/schema_maha.sql` (maha, 6 tables) carry **no rows**; `runtime/seed.sql`
+and `runtime/seed_maha.sql` exist but are never loaded automatically. Entered
+data persists until the user deletes it (reset = delete `data\` while stopped);
+the launcher selftest asserts the schema files stay row-free.
+
 ---
 
 *Generated from source analysis of branch `arena/67ae2402-mahalakshmi-enterprises-pos`

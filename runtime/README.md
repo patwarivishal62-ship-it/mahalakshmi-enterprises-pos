@@ -12,7 +12,9 @@ application behaviour matches the original (see `docs/TECHNICAL_SPEC.md` §9).
 - `libaio.so.1` was compiled to `/home/user/lib` (no distro packages available).
 - Data dir: `/home/user/mysql/data`, socket/pid/log under `/home/user/mysql/`.
 - Databases: `cardio` (main app, 7 tables) and `maha` (dc sub-app, 6 tables) —
-  schema + seed: `runtime/schema.sql`.
+  structure: `runtime/schema.sql` + `runtime/schema_maha.sql`; optional sample
+  rows: `runtime/seed.sql` + `runtime/seed_maha.sql` (the dev sandbox was seeded
+  manually; product first-run stays empty).
 
 ```sh
 export LD_LIBRARY_PATH=/home/user/lib
@@ -53,7 +55,9 @@ exec node_modules/.bin/php-wasm-cli \
 | --- | --- |
 | `runtime/php85_compat.php` | auto_prepend shim: `mysql_*`/`MYSQL_*` (removed ext/mysql), `mysqli_report(OFF)` (PHP 8.1+ exception mode breaks the app's ignorable failed UPDATEs), `each()`/`create_function()`/magic-quotes stubs |
 | `runtime/router.php` | DirectoryIndex for `php -S`: serves `index.htm` at `/` |
-| `runtime/schema.sql` | Full `cardio` DDL + seed (spec §4) |
+| `runtime/schema.sql` | `cardio` DDL, structure only — no rows (spec §4) |
+| `runtime/schema_maha.sql` | `maha` DDL for the dc sub-app (6 tables), structure only |
+| `runtime/seed.sql`, `runtime/seed_maha.sql` | optional sample rows — **manual load only**, never auto-run |
 
 App-source PHP 8 compatibility edits (PHP 5 semantics preserved) are listed in
 the commit messages on this branch; known original defects remain **unfixed**

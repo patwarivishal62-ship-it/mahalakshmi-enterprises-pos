@@ -45,7 +45,3 @@ CREATE TABLE tax_invoice (
  cgst_total VARCHAR(255), sgst_total VARCHAR(255), igst_total VARCHAR(255),
  prod_1_gtotal VARCHAR(255), prod_2_gtotal VARCHAR(255), prod_3_gtotal VARCHAR(255), prod_4_gtotal VARCHAR(255), prod_5_gtotal VARCHAR(255), prod_6_gtotal VARCHAR(255), prod_7_gtotal VARCHAR(255), prod_8_gtotal VARCHAR(255),
  grand_grand_total VARCHAR(255), total_gst VARCHAR(255), transporter VARCHAR(255), vehicle_no VARCHAR(255), state_code VARCHAR(255));
-INSERT INTO units (units) VALUES ('Nos'),('Kg'),('Gram'),('Meter'),('Box'),('Piece');
-INSERT INTO vat (vat) VALUES ('0'),('5'),('12'),('18'),('28');
-INSERT INTO stock (products, qty) VALUES ('Basmati Rice 50kg',200),('Sugar 1kg',500),('Sunflower Oil 1L',350),('Toor Dal 1kg',180),('Wheat Flour 5kg',220);
-INSERT INTO customers (customer_name, customer_address) VALUES ('Ramesh Traders','12-3-45 Main Road, Nellore, AP 524001'),('Sri Lakshmi Stores','45 Gandhi Nagar, Tirupati, AP 517501'),('Venkateswara Agencies','78 Port Road, Nellore, AP 524001');
