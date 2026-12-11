@@ -26,7 +26,7 @@ $ErrorActionPreference = "Stop"
 # Surface failures as GitHub Actions annotations (readable via API) so CI
 # errors do not live only in the raw log stream.
 trap {
-    Write-Host "::error::BUILD FAILED: $($_.Exception.Message)"
+    Write-Host ("::error::BUILD FAILED: " + ($_.Exception.Message -replace "\s+", " "))
     Write-Host "::error::At: $($_.InvocationInfo.PositionMessage -replace "\s+", " ")"
     exit 1
 }
@@ -41,7 +41,10 @@ New-Item -ItemType Directory -Force -Path $cache, $stage, $dist | Out-Null
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 function Say([string]$m) { Write-Host "==> $m" -ForegroundColor Cyan; Write-Host "::notice::STAGE: $m" }
-function Warn([string]$m) { Write-Host "    WARNING: $m" -ForegroundColor Yellow }
+function Warn([string]$m) {
+    Write-Host "    WARNING: $m" -ForegroundColor Yellow
+    Write-Host ("::warning::" + ($m -replace "\s+", " "))
+}
 
 function Fetch([string]$url, [string]$dest) {
     if ((Test-Path $dest) -and $SkipDownloads) { Write-Host "    cached: $(Split-Path $dest -Leaf)"; return }
@@ -65,21 +68,34 @@ if (-not $SkipDownloads -or -not (Test-Path $phpZip)) {
     if ($PhpUrl -ne "") {
         Fetch $PhpUrl $phpZip
     } else {
+        $names = @()
+        foreach ($srcUrl in @(
+            "https://windows.php.net/downloads/releases/releases.json",
+            "https://windows.php.net/download/"
+        )) {
+            try {
+                $body = (Invoke-WebRequest $srcUrl -UseBasicParsing -MaximumRedirection 8).Content
+                foreach ($m in [regex]::Matches([string]$body, 'php-8\.[23]\.\d+-Win32-vs16-x64-NTS\.zip')) {
+                    $names += $m.Value
+                }
+                if ($names.Count -gt 0) { break }
+            } catch { Warn "PHP index $srcUrl : $($_.Exception.Message)" }
+        }
+        $names = @($names | Sort-Object -Unique | Sort-Object -Descending {
+            [version]([regex]::Match($_, 'php-(\d+\.\d+\.\d+)').Groups[1].Value)
+        })
         $candidates = @()
-        try {
-            $rel = Invoke-RestMethod "https://windows.php.net/downloads/releases/releases.json" -UseBasicParsing
-            $names = @($rel.PSObject.Properties.Name)
-            foreach ($series in @("8.3", "8.2")) {
-                $hit = $names | Where-Object { $_ -match "^php-$series\.\d+-Win32-vs16-x64-NTS\.zip$" } |
-                       Sort-Object -Descending { [version]([regex]::Match($_, "php-(\d+\.\d+\.\d+)").Groups[1].Value) } |
-                       Select-Object -First 1
-                if ($hit) { $candidates += "https://windows.php.net/downloads/releases/$hit"; break }
-            }
-        } catch { Warn "releases.json not reachable: $($_.Exception.Message)" }
+        if ($names.Count -gt 0) {
+            $candidates += "https://windows.php.net/downloads/releases/" + $names[0]
+            Write-Host "    latest PHP found: $($names[0])"
+        }
         $candidates += @(
+            "https://windows.php.net/downloads/releases/archives/php-8.3.16-Win32-vs16-x64-NTS.zip",
+            "https://windows.php.net/downloads/releases/archives/php-8.2.28-Win32-vs16-x64-NTS.zip",
             "https://windows.php.net/downloads/releases/php-8.3.16-Win32-vs16-x64-NTS.zip",
             "https://windows.php.net/downloads/releases/php-8.2.28-Win32-vs16-x64-NTS.zip"
         )
+        $candidates = @($candidates | Sort-Object -Unique)
         FetchFirst $candidates $phpZip
     }
 }
