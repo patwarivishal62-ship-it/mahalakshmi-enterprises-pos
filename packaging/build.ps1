@@ -22,6 +22,14 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+
+# Surface failures as GitHub Actions annotations (readable via API) so CI
+# errors do not live only in the raw log stream.
+trap {
+    Write-Host "::error::BUILD FAILED: $($_.Exception.Message)"
+    Write-Host "::error::At: $($_.InvocationInfo.PositionMessage -replace "\s+", " ")"
+    exit 1
+}
 $pkg  = $PSScriptRoot
 $repo = Split-Path -Parent $pkg
 $build = Join-Path $pkg "build"
@@ -32,7 +40,7 @@ $dist  = Join-Path $build "dist"
 New-Item -ItemType Directory -Force -Path $cache, $stage, $dist | Out-Null
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-function Say([string]$m) { Write-Host "==> $m" -ForegroundColor Cyan }
+function Say([string]$m) { Write-Host "==> $m" -ForegroundColor Cyan; Write-Host "::notice::STAGE: $m" }
 function Warn([string]$m) { Write-Host "    WARNING: $m" -ForegroundColor Yellow }
 
 function Fetch([string]$url, [string]$dest) {
