@@ -71,14 +71,18 @@ if (-not $SkipDownloads -or -not (Test-Path $phpZip)) {
         $names = @()
         foreach ($srcUrl in @(
             "https://windows.php.net/downloads/releases/releases.json",
-            "https://windows.php.net/download/"
+            "https://windows.php.net/download/",
+            "https://windows.php.net/downloads/releases/"
         )) {
             try {
-                $body = (Invoke-WebRequest $srcUrl -UseBasicParsing -MaximumRedirection 8).Content
-                foreach ($m in [regex]::Matches([string]$body, 'php-8\.\d+\.\d+-Win32-vs\d+-x64-NTS\.zip')) {
-                    $names += $m.Value
-                }
-                Write-Host "::notice::PHP index $srcUrl matched $($names.Count) file(s)"
+                $r = Invoke-WebRequest $srcUrl -UseBasicParsing -MaximumRedirection 8
+                $body = [string]$r.Content
+                $found = @()
+                foreach ($m in [regex]::Matches($body, 'php-[\d.]+-Win32[^"<>\s]*\.zip')) { $found += $m.Value }
+                $names += $found
+                $preview = ($body -replace '\s+', ' ')
+                if ($preview.Length -gt 260) { $preview = $preview.Substring(0, 260) }
+                Write-Host "::notice::INDEX $srcUrl status=$($r.StatusCode) zips=$($found.Count) head=$preview"
                 if ($names.Count -gt 0) { break }
             } catch { Warn "PHP index $srcUrl : $($_.Exception.Message)" }
         }
