@@ -1,0 +1,2535 @@
+<!doctype html>
+<html  {$html_attrs}>
+	<head>
+		<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+		<title>{$pagetitle}</title>
+
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link REL="stylesheet" href="styles/default.css" type="text/css">
+		{BEGIN rtlCSS}
+		<link REL="stylesheet" href="styles/defaultRTL.css" type="text/css">
+		{END rtlCSS}
+		{BEGIN styleCSSFiles}
+		<link REL="stylesheet" href="{$stylepath}" type="text/css">
+		{END styleCSSFiles}
+		{BEGIN pageCSSFiles}
+		<link REL="stylesheet" href="{$pagestylepath}" type="text/css">
+		{END pageCSSFiles}
+	</head>
+	
+	<body class="{$stylename} function-search" {$bodyattrs}>
+	{BEGIN body}
+		{$header}
+	<div class="rnr-page">
+		<div class="rnr-top {$blockclass_top}">
+			
+
+{BEGIN container_search}
+<div class="rnr-c rnr-cv rnr-c-search">
+
+{BEGIN searchheader}
+<div  class="rnr-brickcontents style2 rnr-b-srchheader {$brickclass_srchheader}"><span>	<h1>{$pagetitlelabel tax_invoice search}</h1>
+</span></div>{END searchheader}
+
+
+{BEGIN conditions_block}
+<div  class="rnr-brickcontents style1 rnr-b-srchconditions {$brickclass_srchconditions}">	<center>
+	<span class=fieldname>Criteria:&nbsp;</span>	
+	<input type="radio" class="rnr-radio-button" name="srchType{$id}" {$all_checkbox}><label for="all_checkbox"> All conditions</label>
+	&nbsp;&nbsp;&nbsp;
+	<input type="radio" class="rnr-radio-button" name="srchType{$id}" {$any_checkbox}><label for="any_checkbox"> Any condition</label>
+	</center></div>{END conditions_block}
+
+
+
+<div  class="rnr-brickcontents style1 rnr-b-wrapper {$wrapperclass_fields} rnr-wrapper rnr-cbw-fields">
+
+{BEGIN container_fields}
+<div class="rnr-c rnr-cv rnr-c-fields">
+
+
+<div  class="rnr-brickcontents style1 rnr-b-srchfields {$brickclass_srchfields}"><table class="fieldGrid">
+	<tr>
+		<td>&nbsp;</td>
+		<td>NOT</td>
+		<td colspan=3>&nbsp; </td>
+	</tr>
+	<tr class="{$fielddispclass_id}">
+	{BEGIN id_fieldblock}		
+	<td>
+		{$label tax_invoice id}
+	</td>
+	<td>
+		<input type="checkbox" {$id_notbox}>
+	</td>
+	<td>
+		{$searchtype_id}
+	</td>
+	<td>
+		{$id_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$id_editcontrol1}&nbsp;
+	</td>
+{END id_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_party_name}">
+	{BEGIN party_name_fieldblock}		
+	<td>
+		{$label tax_invoice party_name}
+	</td>
+	<td>
+		<input type="checkbox" {$party_name_notbox}>
+	</td>
+	<td>
+		{$searchtype_party_name}
+	</td>
+	<td>
+		{$party_name_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$party_name_editcontrol1}&nbsp;
+	</td>
+{END party_name_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_party_address}">
+	{BEGIN party_address_fieldblock}		
+	<td>
+		{$label tax_invoice party_address}
+	</td>
+	<td>
+		<input type="checkbox" {$party_address_notbox}>
+	</td>
+	<td>
+		{$searchtype_party_address}
+	</td>
+	<td>
+		{$party_address_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$party_address_editcontrol1}&nbsp;
+	</td>
+{END party_address_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_invoice_no}">
+	{BEGIN invoice_no_fieldblock}		
+	<td>
+		{$label tax_invoice invoice_no}
+	</td>
+	<td>
+		<input type="checkbox" {$invoice_no_notbox}>
+	</td>
+	<td>
+		{$searchtype_invoice_no}
+	</td>
+	<td>
+		{$invoice_no_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$invoice_no_editcontrol1}&nbsp;
+	</td>
+{END invoice_no_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_invoice_date}">
+	{BEGIN invoice_date_fieldblock}		
+	<td>
+		{$label tax_invoice invoice_date}
+	</td>
+	<td>
+		<input type="checkbox" {$invoice_date_notbox}>
+	</td>
+	<td>
+		{$searchtype_invoice_date}
+	</td>
+	<td>
+		{$invoice_date_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$invoice_date_editcontrol1}&nbsp;
+	</td>
+{END invoice_date_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_dc_no}">
+	{BEGIN dc_no_fieldblock}		
+	<td>
+		{$label tax_invoice dc_no}
+	</td>
+	<td>
+		<input type="checkbox" {$dc_no_notbox}>
+	</td>
+	<td>
+		{$searchtype_dc_no}
+	</td>
+	<td>
+		{$dc_no_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$dc_no_editcontrol1}&nbsp;
+	</td>
+{END dc_no_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_dc_date}">
+	{BEGIN dc_date_fieldblock}		
+	<td>
+		{$label tax_invoice dc_date}
+	</td>
+	<td>
+		<input type="checkbox" {$dc_date_notbox}>
+	</td>
+	<td>
+		{$searchtype_dc_date}
+	</td>
+	<td>
+		{$dc_date_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$dc_date_editcontrol1}&nbsp;
+	</td>
+{END dc_date_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_order_no}">
+	{BEGIN order_no_fieldblock}		
+	<td>
+		{$label tax_invoice order_no}
+	</td>
+	<td>
+		<input type="checkbox" {$order_no_notbox}>
+	</td>
+	<td>
+		{$searchtype_order_no}
+	</td>
+	<td>
+		{$order_no_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$order_no_editcontrol1}&nbsp;
+	</td>
+{END order_no_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_order_date}">
+	{BEGIN order_date_fieldblock}		
+	<td>
+		{$label tax_invoice order_date}
+	</td>
+	<td>
+		<input type="checkbox" {$order_date_notbox}>
+	</td>
+	<td>
+		{$searchtype_order_date}
+	</td>
+	<td>
+		{$order_date_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$order_date_editcontrol1}&nbsp;
+	</td>
+{END order_date_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_tin_no}">
+	{BEGIN tin_no_fieldblock}		
+	<td>
+		{$label tax_invoice tin_no}
+	</td>
+	<td>
+		<input type="checkbox" {$tin_no_notbox}>
+	</td>
+	<td>
+		{$searchtype_tin_no}
+	</td>
+	<td>
+		{$tin_no_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$tin_no_editcontrol1}&nbsp;
+	</td>
+{END tin_no_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_1}">
+	{BEGIN prod_1_fieldblock}		
+	<td>
+		{$label tax_invoice prod_1}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_1_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_1}
+	</td>
+	<td>
+		{$prod_1_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_1_editcontrol1}&nbsp;
+	</td>
+{END prod_1_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_2}">
+	{BEGIN prod_2_fieldblock}		
+	<td>
+		{$label tax_invoice prod_2}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_2_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_2}
+	</td>
+	<td>
+		{$prod_2_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_2_editcontrol1}&nbsp;
+	</td>
+{END prod_2_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_3}">
+	{BEGIN prod_3_fieldblock}		
+	<td>
+		{$label tax_invoice prod_3}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_3_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_3}
+	</td>
+	<td>
+		{$prod_3_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_3_editcontrol1}&nbsp;
+	</td>
+{END prod_3_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_4}">
+	{BEGIN prod_4_fieldblock}		
+	<td>
+		{$label tax_invoice prod_4}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_4_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_4}
+	</td>
+	<td>
+		{$prod_4_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_4_editcontrol1}&nbsp;
+	</td>
+{END prod_4_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_5}">
+	{BEGIN prod_5_fieldblock}		
+	<td>
+		{$label tax_invoice prod_5}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_5_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_5}
+	</td>
+	<td>
+		{$prod_5_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_5_editcontrol1}&nbsp;
+	</td>
+{END prod_5_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_6}">
+	{BEGIN prod_6_fieldblock}		
+	<td>
+		{$label tax_invoice prod_6}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_6_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_6}
+	</td>
+	<td>
+		{$prod_6_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_6_editcontrol1}&nbsp;
+	</td>
+{END prod_6_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_7}">
+	{BEGIN prod_7_fieldblock}		
+	<td>
+		{$label tax_invoice prod_7}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_7_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_7}
+	</td>
+	<td>
+		{$prod_7_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_7_editcontrol1}&nbsp;
+	</td>
+{END prod_7_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_8}">
+	{BEGIN prod_8_fieldblock}		
+	<td>
+		{$label tax_invoice prod_8}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_8_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_8}
+	</td>
+	<td>
+		{$prod_8_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_8_editcontrol1}&nbsp;
+	</td>
+{END prod_8_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_1_qty}">
+	{BEGIN prod_1_qty_fieldblock}		
+	<td>
+		{$label tax_invoice prod_1_qty}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_1_qty_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_1_qty}
+	</td>
+	<td>
+		{$prod_1_qty_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_1_qty_editcontrol1}&nbsp;
+	</td>
+{END prod_1_qty_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_2_qty}">
+	{BEGIN prod_2_qty_fieldblock}		
+	<td>
+		{$label tax_invoice prod_2_qty}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_2_qty_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_2_qty}
+	</td>
+	<td>
+		{$prod_2_qty_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_2_qty_editcontrol1}&nbsp;
+	</td>
+{END prod_2_qty_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_3_qty}">
+	{BEGIN prod_3_qty_fieldblock}		
+	<td>
+		{$label tax_invoice prod_3_qty}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_3_qty_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_3_qty}
+	</td>
+	<td>
+		{$prod_3_qty_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_3_qty_editcontrol1}&nbsp;
+	</td>
+{END prod_3_qty_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_4_qty}">
+	{BEGIN prod_4_qty_fieldblock}		
+	<td>
+		{$label tax_invoice prod_4_qty}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_4_qty_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_4_qty}
+	</td>
+	<td>
+		{$prod_4_qty_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_4_qty_editcontrol1}&nbsp;
+	</td>
+{END prod_4_qty_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_5_qty}">
+	{BEGIN prod_5_qty_fieldblock}		
+	<td>
+		{$label tax_invoice prod_5_qty}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_5_qty_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_5_qty}
+	</td>
+	<td>
+		{$prod_5_qty_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_5_qty_editcontrol1}&nbsp;
+	</td>
+{END prod_5_qty_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_6_qty}">
+	{BEGIN prod_6_qty_fieldblock}		
+	<td>
+		{$label tax_invoice prod_6_qty}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_6_qty_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_6_qty}
+	</td>
+	<td>
+		{$prod_6_qty_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_6_qty_editcontrol1}&nbsp;
+	</td>
+{END prod_6_qty_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_7_qty}">
+	{BEGIN prod_7_qty_fieldblock}		
+	<td>
+		{$label tax_invoice prod_7_qty}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_7_qty_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_7_qty}
+	</td>
+	<td>
+		{$prod_7_qty_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_7_qty_editcontrol1}&nbsp;
+	</td>
+{END prod_7_qty_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_8_qty}">
+	{BEGIN prod_8_qty_fieldblock}		
+	<td>
+		{$label tax_invoice prod_8_qty}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_8_qty_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_8_qty}
+	</td>
+	<td>
+		{$prod_8_qty_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_8_qty_editcontrol1}&nbsp;
+	</td>
+{END prod_8_qty_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_1_unit}">
+	{BEGIN prod_1_unit_fieldblock}		
+	<td>
+		{$label tax_invoice prod_1_unit}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_1_unit_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_1_unit}
+	</td>
+	<td>
+		{$prod_1_unit_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_1_unit_editcontrol1}&nbsp;
+	</td>
+{END prod_1_unit_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_2_unit}">
+	{BEGIN prod_2_unit_fieldblock}		
+	<td>
+		{$label tax_invoice prod_2_unit}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_2_unit_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_2_unit}
+	</td>
+	<td>
+		{$prod_2_unit_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_2_unit_editcontrol1}&nbsp;
+	</td>
+{END prod_2_unit_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_3_unit}">
+	{BEGIN prod_3_unit_fieldblock}		
+	<td>
+		{$label tax_invoice prod_3_unit}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_3_unit_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_3_unit}
+	</td>
+	<td>
+		{$prod_3_unit_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_3_unit_editcontrol1}&nbsp;
+	</td>
+{END prod_3_unit_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_4_unit}">
+	{BEGIN prod_4_unit_fieldblock}		
+	<td>
+		{$label tax_invoice prod_4_unit}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_4_unit_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_4_unit}
+	</td>
+	<td>
+		{$prod_4_unit_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_4_unit_editcontrol1}&nbsp;
+	</td>
+{END prod_4_unit_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_5_unit}">
+	{BEGIN prod_5_unit_fieldblock}		
+	<td>
+		{$label tax_invoice prod_5_unit}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_5_unit_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_5_unit}
+	</td>
+	<td>
+		{$prod_5_unit_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_5_unit_editcontrol1}&nbsp;
+	</td>
+{END prod_5_unit_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_6_unit}">
+	{BEGIN prod_6_unit_fieldblock}		
+	<td>
+		{$label tax_invoice prod_6_unit}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_6_unit_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_6_unit}
+	</td>
+	<td>
+		{$prod_6_unit_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_6_unit_editcontrol1}&nbsp;
+	</td>
+{END prod_6_unit_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_7_unit}">
+	{BEGIN prod_7_unit_fieldblock}		
+	<td>
+		{$label tax_invoice prod_7_unit}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_7_unit_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_7_unit}
+	</td>
+	<td>
+		{$prod_7_unit_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_7_unit_editcontrol1}&nbsp;
+	</td>
+{END prod_7_unit_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_8_unit}">
+	{BEGIN prod_8_unit_fieldblock}		
+	<td>
+		{$label tax_invoice prod_8_unit}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_8_unit_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_8_unit}
+	</td>
+	<td>
+		{$prod_8_unit_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_8_unit_editcontrol1}&nbsp;
+	</td>
+{END prod_8_unit_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_1_rate}">
+	{BEGIN prod_1_rate_fieldblock}		
+	<td>
+		{$label tax_invoice prod_1_rate}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_1_rate_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_1_rate}
+	</td>
+	<td>
+		{$prod_1_rate_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_1_rate_editcontrol1}&nbsp;
+	</td>
+{END prod_1_rate_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_2_rate}">
+	{BEGIN prod_2_rate_fieldblock}		
+	<td>
+		{$label tax_invoice prod_2_rate}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_2_rate_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_2_rate}
+	</td>
+	<td>
+		{$prod_2_rate_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_2_rate_editcontrol1}&nbsp;
+	</td>
+{END prod_2_rate_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_3_rate}">
+	{BEGIN prod_3_rate_fieldblock}		
+	<td>
+		{$label tax_invoice prod_3_rate}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_3_rate_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_3_rate}
+	</td>
+	<td>
+		{$prod_3_rate_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_3_rate_editcontrol1}&nbsp;
+	</td>
+{END prod_3_rate_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_4_rate}">
+	{BEGIN prod_4_rate_fieldblock}		
+	<td>
+		{$label tax_invoice prod_4_rate}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_4_rate_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_4_rate}
+	</td>
+	<td>
+		{$prod_4_rate_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_4_rate_editcontrol1}&nbsp;
+	</td>
+{END prod_4_rate_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_5_rate}">
+	{BEGIN prod_5_rate_fieldblock}		
+	<td>
+		{$label tax_invoice prod_5_rate}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_5_rate_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_5_rate}
+	</td>
+	<td>
+		{$prod_5_rate_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_5_rate_editcontrol1}&nbsp;
+	</td>
+{END prod_5_rate_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_6_rate}">
+	{BEGIN prod_6_rate_fieldblock}		
+	<td>
+		{$label tax_invoice prod_6_rate}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_6_rate_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_6_rate}
+	</td>
+	<td>
+		{$prod_6_rate_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_6_rate_editcontrol1}&nbsp;
+	</td>
+{END prod_6_rate_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_7_rate}">
+	{BEGIN prod_7_rate_fieldblock}		
+	<td>
+		{$label tax_invoice prod_7_rate}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_7_rate_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_7_rate}
+	</td>
+	<td>
+		{$prod_7_rate_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_7_rate_editcontrol1}&nbsp;
+	</td>
+{END prod_7_rate_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_8_rate}">
+	{BEGIN prod_8_rate_fieldblock}		
+	<td>
+		{$label tax_invoice prod_8_rate}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_8_rate_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_8_rate}
+	</td>
+	<td>
+		{$prod_8_rate_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_8_rate_editcontrol1}&nbsp;
+	</td>
+{END prod_8_rate_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_1_total}">
+	{BEGIN prod_1_total_fieldblock}		
+	<td>
+		{$label tax_invoice prod_1_total}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_1_total_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_1_total}
+	</td>
+	<td>
+		{$prod_1_total_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_1_total_editcontrol1}&nbsp;
+	</td>
+{END prod_1_total_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_2_total}">
+	{BEGIN prod_2_total_fieldblock}		
+	<td>
+		{$label tax_invoice prod_2_total}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_2_total_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_2_total}
+	</td>
+	<td>
+		{$prod_2_total_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_2_total_editcontrol1}&nbsp;
+	</td>
+{END prod_2_total_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_3_total}">
+	{BEGIN prod_3_total_fieldblock}		
+	<td>
+		{$label tax_invoice prod_3_total}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_3_total_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_3_total}
+	</td>
+	<td>
+		{$prod_3_total_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_3_total_editcontrol1}&nbsp;
+	</td>
+{END prod_3_total_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_4_total}">
+	{BEGIN prod_4_total_fieldblock}		
+	<td>
+		{$label tax_invoice prod_4_total}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_4_total_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_4_total}
+	</td>
+	<td>
+		{$prod_4_total_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_4_total_editcontrol1}&nbsp;
+	</td>
+{END prod_4_total_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_5_total}">
+	{BEGIN prod_5_total_fieldblock}		
+	<td>
+		{$label tax_invoice prod_5_total}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_5_total_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_5_total}
+	</td>
+	<td>
+		{$prod_5_total_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_5_total_editcontrol1}&nbsp;
+	</td>
+{END prod_5_total_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_6_total}">
+	{BEGIN prod_6_total_fieldblock}		
+	<td>
+		{$label tax_invoice prod_6_total}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_6_total_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_6_total}
+	</td>
+	<td>
+		{$prod_6_total_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_6_total_editcontrol1}&nbsp;
+	</td>
+{END prod_6_total_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_7_total}">
+	{BEGIN prod_7_total_fieldblock}		
+	<td>
+		{$label tax_invoice prod_7_total}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_7_total_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_7_total}
+	</td>
+	<td>
+		{$prod_7_total_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_7_total_editcontrol1}&nbsp;
+	</td>
+{END prod_7_total_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_8_total}">
+	{BEGIN prod_8_total_fieldblock}		
+	<td>
+		{$label tax_invoice prod_8_total}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_8_total_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_8_total}
+	</td>
+	<td>
+		{$prod_8_total_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_8_total_editcontrol1}&nbsp;
+	</td>
+{END prod_8_total_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_total}">
+	{BEGIN total_fieldblock}		
+	<td>
+		{$label tax_invoice total}
+	</td>
+	<td>
+		<input type="checkbox" {$total_notbox}>
+	</td>
+	<td>
+		{$searchtype_total}
+	</td>
+	<td>
+		{$total_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$total_editcontrol1}&nbsp;
+	</td>
+{END total_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_vat}">
+	{BEGIN vat_fieldblock}		
+	<td>
+		{$label tax_invoice vat}
+	</td>
+	<td>
+		<input type="checkbox" {$vat_notbox}>
+	</td>
+	<td>
+		{$searchtype_vat}
+	</td>
+	<td>
+		{$vat_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$vat_editcontrol1}&nbsp;
+	</td>
+{END vat_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_vat_amt}">
+	{BEGIN vat_amt_fieldblock}		
+	<td>
+		{$label tax_invoice vat_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$vat_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_vat_amt}
+	</td>
+	<td>
+		{$vat_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$vat_amt_editcontrol1}&nbsp;
+	</td>
+{END vat_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_grand_total}">
+	{BEGIN grand_total_fieldblock}		
+	<td>
+		{$label tax_invoice grand_total}
+	</td>
+	<td>
+		<input type="checkbox" {$grand_total_notbox}>
+	</td>
+	<td>
+		{$searchtype_grand_total}
+	</td>
+	<td>
+		{$grand_total_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$grand_total_editcontrol1}&nbsp;
+	</td>
+{END grand_total_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_rupees_in_words}">
+	{BEGIN rupees_in_words_fieldblock}		
+	<td>
+		{$label tax_invoice rupees_in_words}
+	</td>
+	<td>
+		<input type="checkbox" {$rupees_in_words_notbox}>
+	</td>
+	<td>
+		{$searchtype_rupees_in_words}
+	</td>
+	<td>
+		{$rupees_in_words_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$rupees_in_words_editcontrol1}&nbsp;
+	</td>
+{END rupees_in_words_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_invoice_type}">
+	{BEGIN invoice_type_fieldblock}		
+	<td>
+		{$label tax_invoice invoice_type}
+	</td>
+	<td>
+		<input type="checkbox" {$invoice_type_notbox}>
+	</td>
+	<td>
+		{$searchtype_invoice_type}
+	</td>
+	<td>
+		{$invoice_type_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$invoice_type_editcontrol1}&nbsp;
+	</td>
+{END invoice_type_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_1_cgst}">
+	{BEGIN prod_1_cgst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_1_cgst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_1_cgst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_1_cgst}
+	</td>
+	<td>
+		{$prod_1_cgst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_1_cgst_editcontrol1}&nbsp;
+	</td>
+{END prod_1_cgst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_2_cgst}">
+	{BEGIN prod_2_cgst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_2_cgst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_2_cgst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_2_cgst}
+	</td>
+	<td>
+		{$prod_2_cgst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_2_cgst_editcontrol1}&nbsp;
+	</td>
+{END prod_2_cgst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_3_cgst}">
+	{BEGIN prod_3_cgst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_3_cgst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_3_cgst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_3_cgst}
+	</td>
+	<td>
+		{$prod_3_cgst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_3_cgst_editcontrol1}&nbsp;
+	</td>
+{END prod_3_cgst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_4_cgst}">
+	{BEGIN prod_4_cgst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_4_cgst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_4_cgst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_4_cgst}
+	</td>
+	<td>
+		{$prod_4_cgst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_4_cgst_editcontrol1}&nbsp;
+	</td>
+{END prod_4_cgst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_5_cgst}">
+	{BEGIN prod_5_cgst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_5_cgst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_5_cgst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_5_cgst}
+	</td>
+	<td>
+		{$prod_5_cgst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_5_cgst_editcontrol1}&nbsp;
+	</td>
+{END prod_5_cgst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_6_cgst}">
+	{BEGIN prod_6_cgst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_6_cgst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_6_cgst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_6_cgst}
+	</td>
+	<td>
+		{$prod_6_cgst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_6_cgst_editcontrol1}&nbsp;
+	</td>
+{END prod_6_cgst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_7_cgst}">
+	{BEGIN prod_7_cgst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_7_cgst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_7_cgst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_7_cgst}
+	</td>
+	<td>
+		{$prod_7_cgst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_7_cgst_editcontrol1}&nbsp;
+	</td>
+{END prod_7_cgst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_8_cgst}">
+	{BEGIN prod_8_cgst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_8_cgst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_8_cgst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_8_cgst}
+	</td>
+	<td>
+		{$prod_8_cgst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_8_cgst_editcontrol1}&nbsp;
+	</td>
+{END prod_8_cgst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_1_sgst}">
+	{BEGIN prod_1_sgst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_1_sgst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_1_sgst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_1_sgst}
+	</td>
+	<td>
+		{$prod_1_sgst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_1_sgst_editcontrol1}&nbsp;
+	</td>
+{END prod_1_sgst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_2_sgst}">
+	{BEGIN prod_2_sgst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_2_sgst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_2_sgst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_2_sgst}
+	</td>
+	<td>
+		{$prod_2_sgst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_2_sgst_editcontrol1}&nbsp;
+	</td>
+{END prod_2_sgst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_3_sgst}">
+	{BEGIN prod_3_sgst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_3_sgst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_3_sgst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_3_sgst}
+	</td>
+	<td>
+		{$prod_3_sgst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_3_sgst_editcontrol1}&nbsp;
+	</td>
+{END prod_3_sgst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_4_sgst}">
+	{BEGIN prod_4_sgst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_4_sgst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_4_sgst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_4_sgst}
+	</td>
+	<td>
+		{$prod_4_sgst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_4_sgst_editcontrol1}&nbsp;
+	</td>
+{END prod_4_sgst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_5_sgst}">
+	{BEGIN prod_5_sgst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_5_sgst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_5_sgst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_5_sgst}
+	</td>
+	<td>
+		{$prod_5_sgst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_5_sgst_editcontrol1}&nbsp;
+	</td>
+{END prod_5_sgst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_6_sgst}">
+	{BEGIN prod_6_sgst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_6_sgst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_6_sgst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_6_sgst}
+	</td>
+	<td>
+		{$prod_6_sgst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_6_sgst_editcontrol1}&nbsp;
+	</td>
+{END prod_6_sgst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_7_sgst}">
+	{BEGIN prod_7_sgst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_7_sgst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_7_sgst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_7_sgst}
+	</td>
+	<td>
+		{$prod_7_sgst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_7_sgst_editcontrol1}&nbsp;
+	</td>
+{END prod_7_sgst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_8_sgst}">
+	{BEGIN prod_8_sgst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_8_sgst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_8_sgst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_8_sgst}
+	</td>
+	<td>
+		{$prod_8_sgst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_8_sgst_editcontrol1}&nbsp;
+	</td>
+{END prod_8_sgst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_1_igst}">
+	{BEGIN prod_1_igst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_1_igst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_1_igst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_1_igst}
+	</td>
+	<td>
+		{$prod_1_igst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_1_igst_editcontrol1}&nbsp;
+	</td>
+{END prod_1_igst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_2_igst}">
+	{BEGIN prod_2_igst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_2_igst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_2_igst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_2_igst}
+	</td>
+	<td>
+		{$prod_2_igst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_2_igst_editcontrol1}&nbsp;
+	</td>
+{END prod_2_igst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_3_igst}">
+	{BEGIN prod_3_igst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_3_igst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_3_igst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_3_igst}
+	</td>
+	<td>
+		{$prod_3_igst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_3_igst_editcontrol1}&nbsp;
+	</td>
+{END prod_3_igst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_4_igst}">
+	{BEGIN prod_4_igst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_4_igst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_4_igst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_4_igst}
+	</td>
+	<td>
+		{$prod_4_igst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_4_igst_editcontrol1}&nbsp;
+	</td>
+{END prod_4_igst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_5_igst}">
+	{BEGIN prod_5_igst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_5_igst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_5_igst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_5_igst}
+	</td>
+	<td>
+		{$prod_5_igst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_5_igst_editcontrol1}&nbsp;
+	</td>
+{END prod_5_igst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_6_igst}">
+	{BEGIN prod_6_igst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_6_igst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_6_igst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_6_igst}
+	</td>
+	<td>
+		{$prod_6_igst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_6_igst_editcontrol1}&nbsp;
+	</td>
+{END prod_6_igst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_7_igst}">
+	{BEGIN prod_7_igst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_7_igst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_7_igst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_7_igst}
+	</td>
+	<td>
+		{$prod_7_igst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_7_igst_editcontrol1}&nbsp;
+	</td>
+{END prod_7_igst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_8_igst}">
+	{BEGIN prod_8_igst_fieldblock}		
+	<td>
+		{$label tax_invoice prod_8_igst}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_8_igst_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_8_igst}
+	</td>
+	<td>
+		{$prod_8_igst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_8_igst_editcontrol1}&nbsp;
+	</td>
+{END prod_8_igst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_1_hsn}">
+	{BEGIN prod_1_hsn_fieldblock}		
+	<td>
+		{$label tax_invoice prod_1_hsn}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_1_hsn_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_1_hsn}
+	</td>
+	<td>
+		{$prod_1_hsn_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_1_hsn_editcontrol1}&nbsp;
+	</td>
+{END prod_1_hsn_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_2_hsn}">
+	{BEGIN prod_2_hsn_fieldblock}		
+	<td>
+		{$label tax_invoice prod_2_hsn}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_2_hsn_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_2_hsn}
+	</td>
+	<td>
+		{$prod_2_hsn_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_2_hsn_editcontrol1}&nbsp;
+	</td>
+{END prod_2_hsn_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_3_hsn}">
+	{BEGIN prod_3_hsn_fieldblock}		
+	<td>
+		{$label tax_invoice prod_3_hsn}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_3_hsn_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_3_hsn}
+	</td>
+	<td>
+		{$prod_3_hsn_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_3_hsn_editcontrol1}&nbsp;
+	</td>
+{END prod_3_hsn_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_4_hsn}">
+	{BEGIN prod_4_hsn_fieldblock}		
+	<td>
+		{$label tax_invoice prod_4_hsn}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_4_hsn_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_4_hsn}
+	</td>
+	<td>
+		{$prod_4_hsn_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_4_hsn_editcontrol1}&nbsp;
+	</td>
+{END prod_4_hsn_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_5_hsn}">
+	{BEGIN prod_5_hsn_fieldblock}		
+	<td>
+		{$label tax_invoice prod_5_hsn}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_5_hsn_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_5_hsn}
+	</td>
+	<td>
+		{$prod_5_hsn_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_5_hsn_editcontrol1}&nbsp;
+	</td>
+{END prod_5_hsn_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_6_hsn}">
+	{BEGIN prod_6_hsn_fieldblock}		
+	<td>
+		{$label tax_invoice prod_6_hsn}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_6_hsn_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_6_hsn}
+	</td>
+	<td>
+		{$prod_6_hsn_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_6_hsn_editcontrol1}&nbsp;
+	</td>
+{END prod_6_hsn_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_7_hsn}">
+	{BEGIN prod_7_hsn_fieldblock}		
+	<td>
+		{$label tax_invoice prod_7_hsn}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_7_hsn_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_7_hsn}
+	</td>
+	<td>
+		{$prod_7_hsn_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_7_hsn_editcontrol1}&nbsp;
+	</td>
+{END prod_7_hsn_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_8_hsn}">
+	{BEGIN prod_8_hsn_fieldblock}		
+	<td>
+		{$label tax_invoice prod_8_hsn}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_8_hsn_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_8_hsn}
+	</td>
+	<td>
+		{$prod_8_hsn_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_8_hsn_editcontrol1}&nbsp;
+	</td>
+{END prod_8_hsn_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_1_cgst_amt}">
+	{BEGIN prod_1_cgst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_1_cgst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_1_cgst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_1_cgst_amt}
+	</td>
+	<td>
+		{$prod_1_cgst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_1_cgst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_1_cgst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_2_cgst_amt}">
+	{BEGIN prod_2_cgst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_2_cgst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_2_cgst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_2_cgst_amt}
+	</td>
+	<td>
+		{$prod_2_cgst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_2_cgst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_2_cgst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_3_cgst_amt}">
+	{BEGIN prod_3_cgst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_3_cgst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_3_cgst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_3_cgst_amt}
+	</td>
+	<td>
+		{$prod_3_cgst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_3_cgst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_3_cgst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_4_cgst_amt}">
+	{BEGIN prod_4_cgst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_4_cgst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_4_cgst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_4_cgst_amt}
+	</td>
+	<td>
+		{$prod_4_cgst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_4_cgst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_4_cgst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_5_cgst_amt}">
+	{BEGIN prod_5_cgst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_5_cgst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_5_cgst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_5_cgst_amt}
+	</td>
+	<td>
+		{$prod_5_cgst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_5_cgst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_5_cgst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_6_cgst_amt}">
+	{BEGIN prod_6_cgst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_6_cgst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_6_cgst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_6_cgst_amt}
+	</td>
+	<td>
+		{$prod_6_cgst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_6_cgst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_6_cgst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_7_cgst_amt}">
+	{BEGIN prod_7_cgst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_7_cgst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_7_cgst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_7_cgst_amt}
+	</td>
+	<td>
+		{$prod_7_cgst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_7_cgst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_7_cgst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_8_cgst_amt}">
+	{BEGIN prod_8_cgst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_8_cgst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_8_cgst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_8_cgst_amt}
+	</td>
+	<td>
+		{$prod_8_cgst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_8_cgst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_8_cgst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_1_sgst_amt}">
+	{BEGIN prod_1_sgst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_1_sgst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_1_sgst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_1_sgst_amt}
+	</td>
+	<td>
+		{$prod_1_sgst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_1_sgst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_1_sgst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_2_sgst_amt}">
+	{BEGIN prod_2_sgst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_2_sgst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_2_sgst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_2_sgst_amt}
+	</td>
+	<td>
+		{$prod_2_sgst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_2_sgst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_2_sgst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_3_sgst_amt}">
+	{BEGIN prod_3_sgst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_3_sgst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_3_sgst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_3_sgst_amt}
+	</td>
+	<td>
+		{$prod_3_sgst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_3_sgst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_3_sgst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_4_sgst_amt}">
+	{BEGIN prod_4_sgst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_4_sgst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_4_sgst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_4_sgst_amt}
+	</td>
+	<td>
+		{$prod_4_sgst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_4_sgst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_4_sgst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_5_sgst_amt}">
+	{BEGIN prod_5_sgst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_5_sgst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_5_sgst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_5_sgst_amt}
+	</td>
+	<td>
+		{$prod_5_sgst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_5_sgst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_5_sgst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_6_sgst_amt}">
+	{BEGIN prod_6_sgst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_6_sgst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_6_sgst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_6_sgst_amt}
+	</td>
+	<td>
+		{$prod_6_sgst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_6_sgst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_6_sgst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_7_sgst_amt}">
+	{BEGIN prod_7_sgst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_7_sgst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_7_sgst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_7_sgst_amt}
+	</td>
+	<td>
+		{$prod_7_sgst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_7_sgst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_7_sgst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_8_sgst_amt}">
+	{BEGIN prod_8_sgst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_8_sgst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_8_sgst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_8_sgst_amt}
+	</td>
+	<td>
+		{$prod_8_sgst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_8_sgst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_8_sgst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_1_igst_amt}">
+	{BEGIN prod_1_igst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_1_igst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_1_igst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_1_igst_amt}
+	</td>
+	<td>
+		{$prod_1_igst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_1_igst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_1_igst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_2_igst_amt}">
+	{BEGIN prod_2_igst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_2_igst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_2_igst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_2_igst_amt}
+	</td>
+	<td>
+		{$prod_2_igst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_2_igst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_2_igst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_3_igst_amt}">
+	{BEGIN prod_3_igst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_3_igst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_3_igst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_3_igst_amt}
+	</td>
+	<td>
+		{$prod_3_igst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_3_igst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_3_igst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_4_igst_amt}">
+	{BEGIN prod_4_igst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_4_igst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_4_igst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_4_igst_amt}
+	</td>
+	<td>
+		{$prod_4_igst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_4_igst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_4_igst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_5_igst_amt}">
+	{BEGIN prod_5_igst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_5_igst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_5_igst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_5_igst_amt}
+	</td>
+	<td>
+		{$prod_5_igst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_5_igst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_5_igst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_6_igst_amt}">
+	{BEGIN prod_6_igst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_6_igst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_6_igst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_6_igst_amt}
+	</td>
+	<td>
+		{$prod_6_igst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_6_igst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_6_igst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_7_igst_amt}">
+	{BEGIN prod_7_igst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_7_igst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_7_igst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_7_igst_amt}
+	</td>
+	<td>
+		{$prod_7_igst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_7_igst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_7_igst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_8_igst_amt}">
+	{BEGIN prod_8_igst_amt_fieldblock}		
+	<td>
+		{$label tax_invoice prod_8_igst_amt}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_8_igst_amt_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_8_igst_amt}
+	</td>
+	<td>
+		{$prod_8_igst_amt_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_8_igst_amt_editcontrol1}&nbsp;
+	</td>
+{END prod_8_igst_amt_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_cgst_total}">
+	{BEGIN cgst_total_fieldblock}		
+	<td>
+		{$label tax_invoice cgst_total}
+	</td>
+	<td>
+		<input type="checkbox" {$cgst_total_notbox}>
+	</td>
+	<td>
+		{$searchtype_cgst_total}
+	</td>
+	<td>
+		{$cgst_total_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$cgst_total_editcontrol1}&nbsp;
+	</td>
+{END cgst_total_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_sgst_total}">
+	{BEGIN sgst_total_fieldblock}		
+	<td>
+		{$label tax_invoice sgst_total}
+	</td>
+	<td>
+		<input type="checkbox" {$sgst_total_notbox}>
+	</td>
+	<td>
+		{$searchtype_sgst_total}
+	</td>
+	<td>
+		{$sgst_total_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$sgst_total_editcontrol1}&nbsp;
+	</td>
+{END sgst_total_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_igst_total}">
+	{BEGIN igst_total_fieldblock}		
+	<td>
+		{$label tax_invoice igst_total}
+	</td>
+	<td>
+		<input type="checkbox" {$igst_total_notbox}>
+	</td>
+	<td>
+		{$searchtype_igst_total}
+	</td>
+	<td>
+		{$igst_total_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$igst_total_editcontrol1}&nbsp;
+	</td>
+{END igst_total_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_1_gtotal}">
+	{BEGIN prod_1_gtotal_fieldblock}		
+	<td>
+		{$label tax_invoice prod_1_gtotal}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_1_gtotal_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_1_gtotal}
+	</td>
+	<td>
+		{$prod_1_gtotal_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_1_gtotal_editcontrol1}&nbsp;
+	</td>
+{END prod_1_gtotal_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_2_gtotal}">
+	{BEGIN prod_2_gtotal_fieldblock}		
+	<td>
+		{$label tax_invoice prod_2_gtotal}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_2_gtotal_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_2_gtotal}
+	</td>
+	<td>
+		{$prod_2_gtotal_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_2_gtotal_editcontrol1}&nbsp;
+	</td>
+{END prod_2_gtotal_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_3_gtotal}">
+	{BEGIN prod_3_gtotal_fieldblock}		
+	<td>
+		{$label tax_invoice prod_3_gtotal}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_3_gtotal_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_3_gtotal}
+	</td>
+	<td>
+		{$prod_3_gtotal_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_3_gtotal_editcontrol1}&nbsp;
+	</td>
+{END prod_3_gtotal_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_4_gtotal}">
+	{BEGIN prod_4_gtotal_fieldblock}		
+	<td>
+		{$label tax_invoice prod_4_gtotal}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_4_gtotal_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_4_gtotal}
+	</td>
+	<td>
+		{$prod_4_gtotal_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_4_gtotal_editcontrol1}&nbsp;
+	</td>
+{END prod_4_gtotal_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_5_gtotal}">
+	{BEGIN prod_5_gtotal_fieldblock}		
+	<td>
+		{$label tax_invoice prod_5_gtotal}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_5_gtotal_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_5_gtotal}
+	</td>
+	<td>
+		{$prod_5_gtotal_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_5_gtotal_editcontrol1}&nbsp;
+	</td>
+{END prod_5_gtotal_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_6_gtotal}">
+	{BEGIN prod_6_gtotal_fieldblock}		
+	<td>
+		{$label tax_invoice prod_6_gtotal}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_6_gtotal_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_6_gtotal}
+	</td>
+	<td>
+		{$prod_6_gtotal_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_6_gtotal_editcontrol1}&nbsp;
+	</td>
+{END prod_6_gtotal_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_7_gtotal}">
+	{BEGIN prod_7_gtotal_fieldblock}		
+	<td>
+		{$label tax_invoice prod_7_gtotal}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_7_gtotal_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_7_gtotal}
+	</td>
+	<td>
+		{$prod_7_gtotal_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_7_gtotal_editcontrol1}&nbsp;
+	</td>
+{END prod_7_gtotal_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_8_gtotal}">
+	{BEGIN prod_8_gtotal_fieldblock}		
+	<td>
+		{$label tax_invoice prod_8_gtotal}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_8_gtotal_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_8_gtotal}
+	</td>
+	<td>
+		{$prod_8_gtotal_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_8_gtotal_editcontrol1}&nbsp;
+	</td>
+{END prod_8_gtotal_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_grand_grand_total}">
+	{BEGIN grand_grand_total_fieldblock}		
+	<td>
+		{$label tax_invoice grand_grand_total}
+	</td>
+	<td>
+		<input type="checkbox" {$grand_grand_total_notbox}>
+	</td>
+	<td>
+		{$searchtype_grand_grand_total}
+	</td>
+	<td>
+		{$grand_grand_total_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$grand_grand_total_editcontrol1}&nbsp;
+	</td>
+{END grand_grand_total_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_total_gst}">
+	{BEGIN total_gst_fieldblock}		
+	<td>
+		{$label tax_invoice total_gst}
+	</td>
+	<td>
+		<input type="checkbox" {$total_gst_notbox}>
+	</td>
+	<td>
+		{$searchtype_total_gst}
+	</td>
+	<td>
+		{$total_gst_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$total_gst_editcontrol1}&nbsp;
+	</td>
+{END total_gst_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_transporter}">
+	{BEGIN transporter_fieldblock}		
+	<td>
+		{$label tax_invoice transporter}
+	</td>
+	<td>
+		<input type="checkbox" {$transporter_notbox}>
+	</td>
+	<td>
+		{$searchtype_transporter}
+	</td>
+	<td>
+		{$transporter_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$transporter_editcontrol1}&nbsp;
+	</td>
+{END transporter_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_vehicle_no}">
+	{BEGIN vehicle_no_fieldblock}		
+	<td>
+		{$label tax_invoice vehicle_no}
+	</td>
+	<td>
+		<input type="checkbox" {$vehicle_no_notbox}>
+	</td>
+	<td>
+		{$searchtype_vehicle_no}
+	</td>
+	<td>
+		{$vehicle_no_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$vehicle_no_editcontrol1}&nbsp;
+	</td>
+{END vehicle_no_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_state_code}">
+	{BEGIN state_code_fieldblock}		
+	<td>
+		{$label tax_invoice state_code}
+	</td>
+	<td>
+		<input type="checkbox" {$state_code_notbox}>
+	</td>
+	<td>
+		{$searchtype_state_code}
+	</td>
+	<td>
+		{$state_code_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$state_code_editcontrol1}&nbsp;
+	</td>
+{END state_code_fieldblock}
+	</tr>
+
+</table></div>
+
+
+{BEGIN searchbuttons}
+<div  class="rnr-brickcontents style2 rnr-b-srchbuttons {$brickclass_srchbuttons}">{BEGIN search_button}
+<a href="#" class="rnr-button main" {$searchbutton_attrs}>Search</a>
+{END search_button} 
+{BEGIN reset_button}
+<a href="#" class="rnr-button" {$resetbutton_attrs}>Reset</a>
+{END reset_button}
+{BEGIN back_button}
+<a href="#" class="rnr-button" {$backbutton_attrs}>Back to list</a>
+{END back_button}</div>{END searchbuttons}
+
+
+</div>
+{END container_fields}
+
+</div>
+
+
+</div>
+{END container_search}
+
+
+		</div>
+		<div class="rnr-middle">
+			<div class="rnr-left {$blockclass_left}">
+				
+			</div>
+			<div class="rnr-center {$blockclass_center}">
+				
+			</div>
+			<div class="rnr-right {$blockclass_right}">
+				
+			</div>
+		</div>
+		<div class="rnr-bottom {$blockclass_bottom}">
+			<!--%%bottom%%-->
+		</div>
+	</div>
+		
+		{$footer}
+	{END body}
+	</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html><p align=center><font size=+1 color=red>This website was created by evaluation version of PHPRunner Trial.</font></p>
+<p align=center><font size=+1 color=red>This warning message will not appear on website created by a paid-for version of PHPRunner Trial.</font></p>
+<HTML {$html_attrs}>
+  <HEAD>
+    <TITLE>
+      {$pagetitle}
+    </TITLE>
+    <META content=IE=Edge http-equiv=X-UA-Compatible>
+    <META name=viewport content="width=device-width, initial-scale=1.0">
+    <META content="text/html; charset=utf-8" http-equiv=Content-Type>
+    <LINK rel=stylesheet type=text/css href="styles/default.css">
+    {BEGIN rtlCSS}
+      <LINK rel=stylesheet type=text/css href="styles/defaultRTL.css">
+    {END rtlCSS}
+    {BEGIN styleCSSFiles}
+      <LINK rel=stylesheet type=text/css href="{$stylepath}">
+    {END styleCSSFiles}
+    <META name=GENERATOR content="MSHTML 8.00.7600.16625">
+  </HEAD>
+  <BODY class="{$stylename} function-add" {$bodyattrs}>
+    {BEGIN body}
+      {$header}
+      <STYLE>
+        {$containerCss}
+      </STYLE>
+      <DIV class=bs-top>
+        {BEGIN container_editpage}
+          <DIV class=container data-pageid="{$pageid}" data-container="editpage" {$editpage_chiddenattr}>
+            {BEGIN container_header}
+              <DIV class="col-md-9 col-md-offset-3" data-pageid="{$pageid}" data-container="header" {$header_chiddenattr}>
+                {BEGIN addheader}
+                  <H2 data-pageid="{$pageid}" data-brick="addheader" {$addheader_hiddenattr}>
+                    {$pagetitlelabel tax_invoice add}
+                  </H2>
+                {END addheader}
+              </DIV>
+            {END container_header}
+            {BEGIN container_message}
+              <DIV class="col-md-6 col-md-offset-3" data-pageid="{$pageid}" data-container="message" {$message_chiddenattr}>
+                {BEGIN message_block}
+                  <DIV class="alert {$message_class}" role=alert data-pageid="{$pageid}" data-brick="message" {$message_hiddenattr}>
+                    <H5>
+                      {$message}
+                    </H5>
+                    <DIV>
+                      {BEGIN back_button}
+                        <BUTTON class="btn btn-sm btn-default" type=submit {$backbutton_attrs}>
+                          Back to list
+                        </BUTTON>
+                      {END back_button}
+                      {BEGIN view_page_button}
+                        <BUTTON class="btn btn-sm btn-default" type=submit {$view_page_button_attrs}>
+                          View
+                        </BUTTON>
+                      {END view_page_button}
+                      {BEGIN edit_page_button}
+                        <BUTTON class="btn btn-sm btn-default" type=submit {$edit_page_button_attrs}>
+                          Edit
+                        </BUTTON>
+                      {END edit_page_button}
+                    </DIV>
+                  </DIV>
+                {END message_block}
+              </DIV>
+            {END container_message}
+          </DIV>
+        {END container_editpage}
+        {BEGIN container_fields}
+          <DIV class=col-md-12 data-pageid="{$pageid}" data-container="fields" {$fields_chiddenattr}>
+            <DIV style="POSITION: relative; WIDTH: 1126px; BACKGROUND: none transparent scroll repeat 0% 0%; HEIGHT: 892px; OVERFLOW: auto" class="rnr-ff-block rnr-ff-container form-horizontal">
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1.4285; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 30px; FONT-WEIGHT: 700; LEFT: 190px" class="rnr-ff-cwrap {$fielddispclass_party_name}" data-fieldname="party_name">
+                {$label tax_invoice party_name}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 70px; FONT-WEIGHT: 400; LEFT: 190px" class="rnr-ff-cwrap {$fielddispclass_party_name}" data-fieldname="party_name">
+                {$party_name_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1.4285; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 30px; FONT-WEIGHT: 700; LEFT: 510px" class="rnr-ff-cwrap {$fielddispclass_invoice_no}" data-fieldname="invoice_no">
+                {$label tax_invoice invoice_no}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 60px; FONT-WEIGHT: 400; LEFT: 500px" class="rnr-ff-cwrap {$fielddispclass_invoice_no}" data-fieldname="invoice_no">
+                {$invoice_no_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1.4285; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 30px; FONT-WEIGHT: 700; LEFT: 720px" class="rnr-ff-cwrap {$fielddispclass_invoice_date}" data-fieldname="invoice_date">
+                {$label tax_invoice invoice_date}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 60px; FONT-WEIGHT: 400; LEFT: 700px" class="rnr-ff-cwrap {$fielddispclass_invoice_date}" data-fieldname="invoice_date">
+                {$invoice_date_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1.4285; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 110px; FONT-WEIGHT: 700; LEFT: 540px" class="rnr-ff-cwrap {$fielddispclass_dc_no}" data-fieldname="dc_no">
+                {$label tax_invoice dc_no}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; WIDTH: 110px; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 140px; FONT-WEIGHT: 400; LEFT: 510px" class="rnr-ff-cwrap {$fielddispclass_dc_no}" data-fieldname="dc_no">
+                {$dc_no_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1.4285; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 120px; FONT-WEIGHT: 700; LEFT: 190px" class="rnr-ff-cwrap {$fielddispclass_order_no}" data-fieldname="order_no">
+                {$label tax_invoice order_no}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; WIDTH: 120px; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 150px; FONT-WEIGHT: 400; LEFT: 190px" class="rnr-ff-cwrap {$fielddispclass_order_no}" data-fieldname="order_no">
+                {$order_no_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1.4285; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 190px; FONT-WEIGHT: 700; LEFT: 190px" class="rnr-ff-cwrap {$fielddispclass_order_date}" data-fieldname="order_date">
+                {$label tax_invoice order_date}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; WIDTH: 120px; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 230px; FONT-WEIGHT: 400; LEFT: 190px" class="rnr-ff-cwrap {$fielddispclass_order_date}" data-fieldname="order_date">
+                {$order_date_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1.4285; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 190px; FONT-WEIGHT: 700; LEFT: 510px" class="rnr-ff-cwrap {$fielddispclass_mode_of_despatch}" data-fieldname="mode_of_despatch">
+                {$label tax_invoice mode_of_despatch}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 220px; FONT-WEIGHT: 400; LEFT: 470px" class="rnr-ff-cwrap {$fielddispclass_mode_of_despatch}" data-fieldname="mode_of_despatch">
+                {$mode_of_despatch_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 400px; FONT-WEIGHT: 400; LEFT: 50px" class="rnr-ff-cwrap {$fielddispclass_s1}" data-fieldname="s1">
+                {$s1_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 450px; FONT-WEIGHT: 400; LEFT: 50px" class="rnr-ff-cwrap {$fielddispclass_s2}" data-fieldname="s2">
+                {$s2_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 500px; FONT-WEIGHT: 400; LEFT: 50px" class="rnr-ff-cwrap {$fielddispclass_s3}" data-fieldname="s3">
+                {$s3_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 540px; FONT-WEIGHT: 400; LEFT: 50px" class="rnr-ff-cwrap {$fielddispclass_s4}" data-fieldname="s4">
+                {$s4_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 580px; FONT-WEIGHT: 400; LEFT: 50px" class="rnr-ff-cwrap {$fielddispclass_s5}" data-fieldname="s5">
+                {$s5_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 630px; FONT-WEIGHT: 400; LEFT: 50px" class="rnr-ff-cwrap {$fielddispclass_s6}" data-fieldname="s6">
+                {$s6_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 680px; FONT-WEIGHT: 400; LEFT: 50px" class="rnr-ff-cwrap {$fielddispclass_s7}" data-fieldname="s7">
+                {$s7_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 730px; FONT-WEIGHT: 400; LEFT: 50px" class="rnr-ff-cwrap {$fielddispclass_s8}" data-fieldname="s8">
+                {$s8_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 400px; FONT-WEIGHT: 400; LEFT: 180px" class="rnr-ff-cwrap {$fielddispclass_prod_1}" data-fieldname="prod_1">
+                {$prod_1_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 450px; FONT-WEIGHT: 400; LEFT: 180px" class="rnr-ff-cwrap {$fielddispclass_prod_2}" data-fieldname="prod_2">
+                {$prod_2_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 500px; FONT-WEIGHT: 400; LEFT: 180px" class="rnr-ff-cwrap {$fielddispclass_prod_3}" data-fieldname="prod_3">
+                {$prod_3_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 540px; FONT-WEIGHT: 400; LEFT: 180px" class="rnr-ff-cwrap {$fielddispclass_prod_4}" data-fieldname="prod_4">
+                {$prod_4_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 580px; FONT-WEIGHT: 400; LEFT: 180px" class="rnr-ff-cwrap {$fielddispclass_prod_5}" data-fieldname="prod_5">
+                {$prod_5_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 630px; FONT-WEIGHT: 400; LEFT: 180px" class="rnr-ff-cwrap {$fielddispclass_prod_6}" data-fieldname="prod_6">
+                {$prod_6_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 680px; FONT-WEIGHT: 400; LEFT: 180px" class="rnr-ff-cwrap {$fielddispclass_prod_7}" data-fieldname="prod_7">
+                {$prod_7_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 730px; FONT-WEIGHT: 400; LEFT: 180px" class="rnr-ff-cwrap {$fielddispclass_prod_8}" data-fieldname="prod_8">
+                {$prod_8_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 400px; FONT-WEIGHT: 400; LEFT: 450px" class="rnr-ff-cwrap {$fielddispclass_prod_1_qty}" data-fieldname="prod_1_qty">
+                {$prod_1_qty_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 450px; FONT-WEIGHT: 400; LEFT: 450px" class="rnr-ff-cwrap {$fielddispclass_prod_2_qty}" data-fieldname="prod_2_qty">
+                {$prod_2_qty_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 500px; FONT-WEIGHT: 400; LEFT: 450px" class="rnr-ff-cwrap {$fielddispclass_prod_3_qty}" data-fieldname="prod_3_qty">
+                {$prod_3_qty_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 540px; FONT-WEIGHT: 400; LEFT: 450px" class="rnr-ff-cwrap {$fielddispclass_prod_4_qty}" data-fieldname="prod_4_qty">
+                {$prod_4_qty_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 580px; FONT-WEIGHT: 400; LEFT: 450px" class="rnr-ff-cwrap {$fielddispclass_prod_5_qty}" data-fieldname="prod_5_qty">
+                {$prod_5_qty_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 630px; FONT-WEIGHT: 400; LEFT: 450px" class="rnr-ff-cwrap {$fielddispclass_prod_6_qty}" data-fieldname="prod_6_qty">
+                {$prod_6_qty_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 680px; FONT-WEIGHT: 400; LEFT: 450px" class="rnr-ff-cwrap {$fielddispclass_prod_7_qty}" data-fieldname="prod_7_qty">
+                {$prod_7_qty_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 730px; FONT-WEIGHT: 400; LEFT: 450px" class="rnr-ff-cwrap {$fielddispclass_prod_8_qty}" data-fieldname="prod_8_qty">
+                {$prod_8_qty_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 400px; FONT-WEIGHT: 400; LEFT: 610px" class="rnr-ff-cwrap {$fielddispclass_prod_1_unit}" data-fieldname="prod_1_unit">
+                {$prod_1_unit_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 450px; FONT-WEIGHT: 400; LEFT: 610px" class="rnr-ff-cwrap {$fielddispclass_prod_2_unit}" data-fieldname="prod_2_unit">
+                {$prod_2_unit_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 500px; FONT-WEIGHT: 400; LEFT: 610px" class="rnr-ff-cwrap {$fielddispclass_prod_3_unit}" data-fieldname="prod_3_unit">
+                {$prod_3_unit_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 540px; FONT-WEIGHT: 400; LEFT: 610px" class="rnr-ff-cwrap {$fielddispclass_prod_4_unit}" data-fieldname="prod_4_unit">
+                {$prod_4_unit_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 580px; FONT-WEIGHT: 400; LEFT: 610px" class="rnr-ff-cwrap {$fielddispclass_prod_5_unit}" data-fieldname="prod_5_unit">
+                {$prod_5_unit_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 630px; FONT-WEIGHT: 400; LEFT: 610px" class="rnr-ff-cwrap {$fielddispclass_prod_6_unit}" data-fieldname="prod_6_unit">
+                {$prod_6_unit_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 680px; FONT-WEIGHT: 400; LEFT: 610px" class="rnr-ff-cwrap {$fielddispclass_prod_7_unit}" data-fieldname="prod_7_unit">
+                {$prod_7_unit_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 730px; FONT-WEIGHT: 400; LEFT: 610px" class="rnr-ff-cwrap {$fielddispclass_prod_8_unit}" data-fieldname="prod_8_unit">
+                {$prod_8_unit_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 400px; FONT-WEIGHT: 400; LEFT: 750px" class="rnr-ff-cwrap {$fielddispclass_prod_1_rate}" data-fieldname="prod_1_rate">
+                {$prod_1_rate_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 450px; FONT-WEIGHT: 400; LEFT: 750px" class="rnr-ff-cwrap {$fielddispclass_prod_2_rate}" data-fieldname="prod_2_rate">
+                {$prod_2_rate_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 500px; FONT-WEIGHT: 400; LEFT: 750px" class="rnr-ff-cwrap {$fielddispclass_prod_3_rate}" data-fieldname="prod_3_rate">
+                {$prod_3_rate_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 540px; FONT-WEIGHT: 400; LEFT: 750px" class="rnr-ff-cwrap {$fielddispclass_prod_4_rate}" data-fieldname="prod_4_rate">
+                {$prod_4_rate_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 580px; FONT-WEIGHT: 400; LEFT: 750px" class="rnr-ff-cwrap {$fielddispclass_prod_5_rate}" data-fieldname="prod_5_rate">
+                {$prod_5_rate_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 630px; FONT-WEIGHT: 400; LEFT: 750px" class="rnr-ff-cwrap {$fielddispclass_prod_6_rate}" data-fieldname="prod_6_rate">
+                {$prod_6_rate_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 680px; FONT-WEIGHT: 400; LEFT: 750px" class="rnr-ff-cwrap {$fielddispclass_prod_7_rate}" data-fieldname="prod_7_rate">
+                {$prod_7_rate_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 730px; FONT-WEIGHT: 400; LEFT: 750px" class="rnr-ff-cwrap {$fielddispclass_prod_8_rate}" data-fieldname="prod_8_rate">
+                {$prod_8_rate_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1.4285; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 800px; FONT-WEIGHT: 700; LEFT: 690px" class="rnr-ff-cwrap {$fielddispclass_vat}" data-fieldname="vat">
+                {$label tax_invoice vat}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 840px; FONT-WEIGHT: 400; LEFT: 640px" class="rnr-ff-cwrap {$fielddispclass_vat}" data-fieldname="vat">
+                {$vat_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1.4285; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 830px; FONT-WEIGHT: 700; LEFT: 70px" class="rnr-ff-cwrap {$fielddispclass_rupees_in_words}" data-fieldname="rupees_in_words">
+                {$label tax_invoice rupees_in_words}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; WIDTH: 330px; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 830px; FONT-WEIGHT: 400; LEFT: 210px" class="rnr-ff-cwrap {$fielddispclass_rupees_in_words}" data-fieldname="rupees_in_words">
+                {$rupees_in_words_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1.4285; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 110px; FONT-WEIGHT: 700; LEFT: 740px" class="rnr-ff-cwrap {$fielddispclass_dc_date}" data-fieldname="dc_date">
+                {$label tax_invoice dc_date}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; WIDTH: 140px; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 140px; FONT-WEIGHT: 400; LEFT: 700px" class="rnr-ff-cwrap {$fielddispclass_dc_date}" data-fieldname="dc_date">
+                {$dc_date_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1.4285; FONT-STYLE: normal; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 800px; FONT-WEIGHT: 700; LEFT: 790px" class="rnr-ff-cwrap {$fielddispclass_invoice_type}" data-fieldname="invoice_type">
+                {$label tax_invoice invoice_type}
+              </DIV>
+              <DIV style="POSITION: absolute; LINE-HEIGHT: 1; FONT-STYLE: normal; WIDTH: 130px; FONT-FAMILY: 'Source Sans Pro', Calibri, Candara, Arial, sans-serif; FONT-SIZE: 15px; TOP: 840px; FONT-WEIGHT: 400; LEFT: 790px" class="rnr-ff-cwrap {$fielddispclass_invoice_type}" data-fieldname="invoice_type">
+                {$invoice_type_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-LEFT: 0px; WIDTH: auto; PADDING-RIGHT: 0px; HEIGHT: auto; TOP: -380px; PADDING-TOP: 0px; LEFT: -20px" class=rnr-ff-cwrap>
+                {$party_name_editcontrol}
+              </DIV>
+              <DIV style="POSITION: absolute; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-LEFT: 0px; WIDTH: auto; PADDING-RIGHT: 0px; HEIGHT: auto; TOP: 350px; PADDING-TOP: 0px; LEFT: 60px" class=rnr-ff-cwrap>
+                <SPAN class=rnr-ff-text>
+                  <STRONG>SNO</STRONG>
+                </SPAN>
+              </DIV>
+              <DIV style="POSITION: absolute; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-LEFT: 0px; WIDTH: auto; PADDING-RIGHT: 0px; HEIGHT: auto; TOP: 350px; PADDING-TOP: 0px; LEFT: 240px" class=rnr-ff-cwrap>
+                <SPAN class=rnr-ff-text>
+                  <STRONG>Products</STRONG>
+                </SPAN>
+              </DIV>
+              <DIV style="POSITION: absolute; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-LEFT: 0px; WIDTH: auto; PADDING-RIGHT: 0px; HEIGHT: auto; TOP: 350px; PADDING-TOP: 0px; LEFT: 480px" class=rnr-ff-cwrap>
+                <SPAN class=rnr-ff-text>
+                  <STRONG>QTY</STRONG>
+                </SPAN>
+              </DIV>
+              <DIV style="POSITION: absolute; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-LEFT: 0px; WIDTH: auto; PADDING-RIGHT: 0px; HEIGHT: auto; TOP: 350px; PADDING-TOP: 0px; LEFT: 630px" class=rnr-ff-cwrap>
+                <SPAN class=rnr-ff-text>
+                  <STRONG>UNITS</STRONG>
+                </SPAN>
+              </DIV>
+              <DIV style="POSITION: absolute; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-LEFT: 0px; WIDTH: auto; PADDING-RIGHT: 0px; HEIGHT: auto; TOP: 350px; PADDING-TOP: 0px; LEFT: 780px" class=rnr-ff-cwrap>
+                <SPAN class=rnr-ff-text>
+                  <STRONG>RATE</STRONG>
+                </SPAN>
+              </DIV>
+            </DIV>
+          </DIV>
+          {$label tax_invoice party_name}
+          {$party_name_editcontrol}
+          {$label tax_invoice invoice_no}
+          {$invoice_no_editcontrol}
+          {$label tax_invoice invoice_date}
+          {$invoice_date_editcontrol}
+          {$label tax_invoice dc_no}
+          {$dc_no_editcontrol}
+          {$label tax_invoice order_no}
+          {$order_no_editcontrol}
+          {$label tax_invoice order_date}
+          {$order_date_editcontrol}
+          {$label tax_invoice mode_of_despatch}
+          {$mode_of_despatch_editcontrol}
+          {$s1_editcontrol}
+          {$s2_editcontrol}
+          {$s3_editcontrol}
+          {$s4_editcontrol}
+          {$s5_editcontrol}
+          {$s6_editcontrol}
+          {$s7_editcontrol}
+          {$s8_editcontrol}
+          {$prod_1_editcontrol}
+          {$prod_2_editcontrol}
+          {$prod_3_editcontrol}
+          {$prod_4_editcontrol}
+          {$prod_5_editcontrol}
+          {$prod_6_editcontrol}
+          {$prod_7_editcontrol}
+          {$prod_8_editcontrol}
+          {$prod_1_qty_editcontrol}
+          {$prod_2_qty_editcontrol}
+          {$prod_3_qty_editcontrol}
+          {$prod_4_qty_editcontrol}
+          {$prod_5_qty_editcontrol}
+          {$prod_6_qty_editcontrol}
+          {$prod_7_qty_editcontrol}
+          {$prod_8_qty_editcontrol}
+          {$prod_1_unit_editcontrol}
+          {$prod_2_unit_editcontrol}
+          {$prod_3_unit_editcontrol}
+          {$prod_4_unit_editcontrol}
+          {$prod_5_unit_editcontrol}
+          {$prod_6_unit_editcontrol}
+          {$prod_7_unit_editcontrol}
+          {$prod_8_unit_editcontrol}
+          {$prod_1_rate_editcontrol}
+          {$prod_2_rate_editcontrol}
+          {$prod_3_rate_editcontrol}
+          {$prod_4_rate_editcontrol}
+          {$prod_5_rate_editcontrol}
+          {$prod_6_rate_editcontrol}
+          {$prod_7_rate_editcontrol}
+          {$prod_8_rate_editcontrol}
+          {$label tax_invoice vat}
+          {$vat_editcontrol}
+          {$label tax_invoice rupees_in_words}
+          {$rupees_in_words_editcontrol}
+          {$label tax_invoice dc_date}
+          {$dc_date_editcontrol}
+          {$label tax_invoice invoice_type}
+          {$invoice_type_editcontrol}
+          {$party_name_editcontrol}
+          SNOProductsQTYUNITSRATE
+        {END container_fields}
+        {BEGIN container_bottombuttons}
+          <DIV class=container data-pageid="{$pageid}" data-container="bottombuttons" {$bottombuttons_chiddenattr}>
+            {BEGIN container_buttons}
+              <DIV class=form-group data-pageid="{$pageid}" data-container="buttons" {$buttons_chiddenattr}>
+                {BEGIN container_leftbuttons}
+                  <DIV class="col-md-3 col-md-offset-3" data-pageid="{$pageid}" data-container="leftbuttons" {$leftbuttons_chiddenattr}>
+                    {BEGIN addbuttons}
+                      {BEGIN save_button}
+                        <BUTTON class="btn btn-primary" type=submit {$savebutton_attrs}>
+                          Save
+                        </BUTTON>
+                      {END save_button}
+                      {BEGIN reset_button}
+                        <BUTTON id=resetButton{$id} class="btn btn-default" type=submit>
+                          Reset
+                        </BUTTON>
+                      {END reset_button}
+                      {BEGIN back_button}
+                        <BUTTON id=backButton{$id} class="btn btn-default" type=submit>
+                          Back to list
+                        </BUTTON>
+                      {END back_button}
+                      {BEGIN cancel_button}
+                        <A id=cancelButton{$id} class="btn btn-default" href="#">
+                          Cancel
+                        </A>
+                      {END cancel_button}
+                    {END addbuttons}
+                  </DIV>
+                {END container_leftbuttons}
+              </DIV>
+            {END container_buttons}
+          </DIV>
+        {END container_bottombuttons}
+      </DIV>
+      <DIV class=bs-middle>
+        <DIV class=bs-topmiddle>
+        </DIV>
+        <DIV class=bs-left {$blockattr_left}>
+        </DIV>
+        <DIV class=bs-center>
+        </DIV>
+        <DIV class=bs-right>
+        </DIV>
+      </DIV>
+      <DIV class=bs-bottom>
+      </DIV>
+      {$footer}
+    {END body}
+  </BODY>
+</HTML>

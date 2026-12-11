@@ -1,0 +1,46 @@
+<?php
+$dalTabledc = array();
+$dalTabledc["id"] = array("type"=>3,"varname"=>"id");
+$dalTabledc["dc_no"] = array("type"=>200,"varname"=>"dc_no");
+$dalTabledc["date"] = array("type"=>200,"varname"=>"date");
+$dalTabledc["party_name"] = array("type"=>200,"varname"=>"party_name");
+$dalTabledc["party_address"] = array("type"=>200,"varname"=>"party_address");
+$dalTabledc["your_order_no"] = array("type"=>200,"varname"=>"your_order_no");
+$dalTabledc["order_date"] = array("type"=>200,"varname"=>"order_date");
+$dalTabledc["prod_1"] = array("type"=>200,"varname"=>"prod_1");
+$dalTabledc["prod_2"] = array("type"=>200,"varname"=>"prod_2");
+$dalTabledc["prod_3"] = array("type"=>200,"varname"=>"prod_3");
+$dalTabledc["prod_4"] = array("type"=>200,"varname"=>"prod_4");
+$dalTabledc["prod_5"] = array("type"=>200,"varname"=>"prod_5");
+$dalTabledc["prod_6"] = array("type"=>200,"varname"=>"prod_6");
+$dalTabledc["prod_7"] = array("type"=>200,"varname"=>"prod_7");
+$dalTabledc["prod_8"] = array("type"=>200,"varname"=>"prod_8");
+$dalTabledc["prod_9"] = array("type"=>200,"varname"=>"prod_9");
+$dalTabledc["prod_10"] = array("type"=>200,"varname"=>"prod_10");
+$dalTabledc["prod_1_qty"] = array("type"=>200,"varname"=>"prod_1_qty");
+$dalTabledc["prod_2_qty"] = array("type"=>200,"varname"=>"prod_2_qty");
+$dalTabledc["prod_3_qty"] = array("type"=>200,"varname"=>"prod_3_qty");
+$dalTabledc["prod_4_qty"] = array("type"=>200,"varname"=>"prod_4_qty");
+$dalTabledc["prod_5_qty"] = array("type"=>200,"varname"=>"prod_5_qty");
+$dalTabledc["prod_6_qty"] = array("type"=>200,"varname"=>"prod_6_qty");
+$dalTabledc["prod_7_qty"] = array("type"=>200,"varname"=>"prod_7_qty");
+$dalTabledc["prod_8_qty"] = array("type"=>200,"varname"=>"prod_8_qty");
+$dalTabledc["prod_9_qty"] = array("type"=>200,"varname"=>"prod_9_qty");
+$dalTabledc["prod_10_qty"] = array("type"=>200,"varname"=>"prod_10_qty");
+$dalTabledc["prod_1_utp"] = array("type"=>200,"varname"=>"prod_1_utp");
+$dalTabledc["prod_2_utp"] = array("type"=>200,"varname"=>"prod_2_utp");
+$dalTabledc["prod_3_utp"] = array("type"=>200,"varname"=>"prod_3_utp");
+$dalTabledc["prod_4_utp"] = array("type"=>200,"varname"=>"prod_4_utp");
+$dalTabledc["prod_5_utp"] = array("type"=>200,"varname"=>"prod_5_utp");
+$dalTabledc["prod_6_utp"] = array("type"=>200,"varname"=>"prod_6_utp");
+$dalTabledc["prod_7_utp"] = array("type"=>200,"varname"=>"prod_7_utp");
+$dalTabledc["prod_8_utp"] = array("type"=>200,"varname"=>"prod_8_utp");
+$dalTabledc["prod_9_utp"] = array("type"=>200,"varname"=>"prod_9_utp");
+$dalTabledc["prod_10_utp"] = array("type"=>200,"varname"=>"prod_10_utp");
+$dalTabledc["Site"] = array("type"=>200,"varname"=>"Site");
+$dalTabledc["gstin_no"] = array("type"=>200,"varname"=>"gstin_no");
+$dalTabledc["transporter"] = array("type"=>200,"varname"=>"transporter");
+	$dalTabledc["id"]["key"]=true;
+
+$dal_info["cardio_at_localhost__dc"] = &$dalTabledc;
+?>

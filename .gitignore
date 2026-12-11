@@ -1,0 +1,6 @@
+# Drive import staging area (transient)
+/google_drive/
+
+# Generated / backup files (not part of the source import)
+*.bak
+templates_c/

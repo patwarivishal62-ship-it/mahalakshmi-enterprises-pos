@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<HTML {$html_attrs}><HEAD> 
+<META http-equiv="X-UA-Compatible" content="IE=Edge"> 
+<META name="viewport" content="width=device-width, initial-scale=1.0"> 
+<TITLE>{$pagetitle}</TITLE> 
+<META http-equiv="Content-Type" content="text/html; charset=utf-8"> 
+<LINK href="styles/default.css" rel="stylesheet" type="text/css"> {BEGIN rtlCSS}<LINK href="styles/defaultRTL.css" rel="stylesheet" type="text/css">{END rtlCSS} {BEGIN styleCSSFiles}<LINK href="{$stylepath}" rel="stylesheet" type="text/css">{END styleCSSFiles}      
+<META name="GENERATOR" content="MSHTML 11.00.10240.16384">
+
+<style type="text/css" media="print">
+.dontprint
+{ display: none; }
+</style>
+
+        <script type="16041aa36fd4e5d0a53183f4-text/javascript">
+    function printpage() {
+        //Get the print button and put it into a variable
+        var printButton = document.getElementById("printpagebutton");
+        //Set the print button visibility to 'hidden' 
+        printButton.style.visibility = 'hidden';
+        //Print the page content
+        window.print()
+        //Set the print button to 'visible' again 
+        //[Delete this line if you want it to stay hidden after printing]
+        printButton.style.visibility = 'visible';
+    }
+</script>
+
+
+</HEAD> 
+<BODY class="{$stylename} function-view" {$bodyattrs}>{BEGIN body}
+
+<STYLE>
+			{$containerCss}
+		</STYLE>
+ 
+<DIV class="bs-top">
+{BEGIN container_viewpage}<DIV class="container" data-container="viewpage" data-pageid="{$pageid}" {$viewpage_chiddenattr}><FONT 
+color="#000000"></FONT>&nbsp;<FONT color="#000000"></FONT> </DIV>{END container_viewpage}<FONT color="#000000"></FONT> 
+
+{BEGIN container_fields}<DIV class="form-horizontal col-md-12" style="width: 100%; color: #000;" data-container="fields" data-pageid="{$pageid}" {$fields_chiddenattr}><FONT color="#000000"></FONT> 
+<DIV data-brick="viewfields" data-pageid="{$pageid}" {$viewfields_hiddenattr}><FONT color="#000000"></FONT> 
+
+<TABLE width="100%" 
+border="1" align="center" cellpadding="1" cellspacing="1" bordercolor="" bgcolor="" rules="none" >
+  <TBODY>
+  <TR>
+    <TD style="width: 945px;" rowspan="1" colspan="5">
+      <P align="center"><FONT color="#000000"><FONT 
+      size="4"><STRONG>&nbsp;PURCHASE       
+      ORDER</STRONG></FONT>&nbsp;&nbsp;&nbsp;</FONT> </P></TD></TR>
+  <TR>
+    <TD rowspan="1" colspan="5" align="center">
+      <FONT color="#000000" size="+5">MAHALAKSHMI ENTERPRISES</FONT><br>
+     <FONT color="#000000">Material Suppliers for: HOT 
+      COLD-THERMAL INSULATION MATERIALS</FONT><br>
+      <!--<FONT color="#000000">H.No.2-20-33/6, New Ram Nagar      
+       Colony, Chilukanagar, Uppal, Hyderabad - 500039.</FONT> <br> -->
+      <FONT color="#000000">Mahalakshmi's Arcade, Plot 202, Navodaya Industrial Park, IDA,
+      Cherlapally, Hyderabad - 500051.  </FONT><br>
+      <FONT 
+      color="#000000"> E-mail - 
+      <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="751d0c115b18141d1419141e061d181c351218141c195b161a18">[email&#160;protected]</a></FONT><br></TD></TR>
+  <TR>
+    <TD  style="padding-top:25px; width: 445px;" rowspan="3" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT><FONT color="#000000">&nbsp;Seller       
+      Address:</FONT> 
+      {$seller_value} 
+      <P><FONT color="#000000">&nbsp;</FONT> </P>
+      <P><FONT color="#000000"></FONT><BR></P></TD>
+    <TD style="width: 131px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">P.O.No.:&nbsp;</FONT>&nbsp;<FONT 
+      color="#000000">&nbsp;</FONT> </TD>
+    <TD style="width: 188px;" rowspan="1" colspan="1">
+      {$po_no_value} </TD>
+    <TD style="width: 98px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;PO. Date:&nbsp;&nbsp;</FONT> </TD>
+    <TD class="runner-cc" style="width: 82px;" rowspan="1" colspan="1">
+      {$po_date_value} </TD></TR>
+  <TR>
+    <TD style="width: 131px;" rowspan="1" colspan="1">
+      <P align="left"><FONT color="#000000">&nbsp;Shipping Address:</FONT> 
+    </P></TD>
+    <TD style="width: 188px;" rowspan="1" colspan="1">
+      {$shipping_address_value} <FONT color="#000000">&nbsp;</FONT> 
+    </TD>
+    <TD style="width: 98px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> </TD>
+    <TD class="runner-cc" style="width: 82px;" rowspan="1" colspan="1"></TD></TR>
+  <TR>
+    <TD style="width: 131px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> </TD>
+    <TD style="width: 188px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> </TD>
+    <TD style="width: 98px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> </TD>
+    <TD class="runner-cc" style="width: 82px;" rowspan="1" colspan="1"></TD></TR></TBODY></TABLE>
+<DIV align="center">
+{BEGIN seller_fieldblock}
+
+  <TABLE width="100%" align="center" bordercolor=""  bgcolor="" 
+border="1" rules="all" cellspacing="1" cellpadding="1">
+    <TBODY>
+  <TR>
+    <TD style="text-align: center" colspan="1">PRODUCTS</TD>
+    <TD style="text-align: center" colspan="1">QTY</TD>
+    <TD style="text-align: center" colspan="1">UNIT PRICE</TD>
+    <TD style="text-align: center" colspan="1">TOTAL</TD>
+  </TR>
+  <TR>
+    <TD style="width: 289px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_1_value} </TD>
+    <TD style="width: 253px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      <DIV align="center">
+        {$prod_1_qty_value} 
+        {$prod_1_unit_value} </DIV></TD>
+    <TD style="text-align: center" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_1_rate_value} </TD>
+    <TD style="text-align: center" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_1_total_value} </TD></TR>
+  <TR>
+    <TD style="width: 289px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_2_value} </TD>
+    <TD style="width: 253px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      <DIV align="center">
+      {$prod_2_qty_value} 
+      {$prod_2_unit_value} </DIV></TD>
+    <TD style="text-align: center" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_2_rate_value} </TD>
+    <TD style="text-align: center" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_2_total_value} </TD></TR>
+  <TR>
+    <TD style="width: 289px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_3_value} </TD>
+    <TD style="width: 253px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      <DIV align="center">
+      {$prod_3_qty_value} 
+      {$prod_3_unit_value} </DIV></TD>
+    <TD style="text-align: center" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_3_rate_value} </TD>
+    <TD style="text-align: center" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_3_total_value} </TD></TR>
+  <TR>
+    <TD style="width: 289px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_4_value} </TD>
+    <TD style="width: 253px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      <DIV align="center">
+      {$prod_4_qty_value} 
+      {$prod_4_unit_value} </DIV></TD>
+    <TD style="text-align: center" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_4_rate_value} </TD>
+    <TD style="text-align: center" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_4_total_value} </TD></TR>
+  <TR>
+    <TD style="width: 289px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_5_value} </TD>
+    <TD style="width: 253px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      <DIV align="center">
+      {$prod_5_qty_value} 
+      {$prod_5_unit_value} </DIV></TD>
+    <TD style="text-align: center" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_5_rate_value} </TD>
+    <TD style="text-align: center" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_5_total_value} </TD></TR>
+  <TR>
+    <TD style="width: 289px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_6_value} </TD>
+    <TD style="width: 253px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      <DIV align="center">
+      {$prod_6_qty_value} 
+      {$prod_6_unit_value} </DIV></TD>
+    <TD style="text-align: center" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_6_rate_value} </TD>
+    <TD style="text-align: center" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_6_total_value} </TD></TR>
+  <TR>
+    <TD style="width: 289px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_7_value} </TD>
+    <TD style="width: 253px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      <DIV align="center">
+      {$prod_7_qty_value} 
+      {$prod_7_unit_value} </DIV></TD>
+    <TD style="text-align: center" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_7_rate_value} </TD>
+    <TD style="text-align: center" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_7_total_value} </TD></TR>
+  <TR>
+    <TD style="width: 289px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_8_value} </TD>
+    <TD style="width: 253px;" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      <DIV align="center">
+      {$prod_8_qty_value} 
+      {$prod_8_unit_value} </DIV></TD>
+    <TD style="text-align: center" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_8_rate_value} </TD>
+    <TD style="text-align: center" rowspan="1" colspan="1"><FONT 
+      color="#000000">&nbsp;</FONT> 
+      {$prod_8_total_value} </TD></TR></TBODY></TABLE>
+<TABLE>
+  <TBODY>
+  <TR>
+    <TD></TD></TR></TBODY></TABLE></DIV></DIV>
+{END seller_fieldblock}<TABLE width="100%" bordercolor=""  bgcolor="" 
+border="1" rules="all" cellspacing="1" cellpadding="1">
+  <TBODY>
+  <TR >
+    <TD style="width: 612px;" rowspan="4" colspan="3">
+       </TD>
+    <TD style="width: 186px;" rowspan="1" colspan="1">Total:</TD>
+    <TD style="width: 120px;" rowspan="1" colspan="1">
+      {$total_value}</TD></TR>
+  <TR >
+    <TD style="width: 186px;" rowspan="1" colspan="1">GST&nbsp;(%): 
+      </TD>
+    <TD style="width: 120px;" rowspan="1" colspan="1">{$vat_value_value} %</TD></TR>
+  <TR >
+    <TD style="width: 186px;" rowspan="1" colspan="1">GST&nbsp;Amount:</TD>
+    <TD class="runner-cc" style="width: 120px;" rowspan="1" colspan="1">
+      {$vat_amt_value}</TD></TR>
+  <TR>
+    <TD style="width: 186px;" rowspan="1" colspan="1">Shipping Chgs.:</TD>
+    <TD class="runner-cc" style="width: 120px;" rowspan="1" colspan="1">
+      {$shipping_chgs_value}</TD></TR>
+  <TR >
+    <TD style="width: 612px;" rowspan="1" colspan="3">Rupees: 
+      {$rupees_in_words_value}<FONT color="#000000">&nbsp;</FONT>&nbsp;<FONT 
+      color="#000000">&nbsp;</FONT> </TD>
+    <TD style="width: 186px;" rowspan="1" colspan="1">Grand Total: </TD>
+    <TD class="runner-cc" style="width: 120px;" rowspan="1" colspan="1">
+{$grand_total_value}</TD></TR></TBODY></TABLE></DIV></DIV></DIV></DIV>
+      
+      
+       <div style="padding-top:40px">
+<center><input class="button" id="printpagebutton" type="button" value="Print" onclick="if (!window.__cfRLUnblockHandlers) return false; printpage()" data-cf-modified-16041aa36fd4e5d0a53183f4-="" />
+</center></div>
+
+
+{END container_fields}
+<DIV class="bs-middle">
+<DIV class="bs-topmiddle"></DIV>
+<DIV class="bs-left" {$blockattr_left}></DIV> 
+<DIV class="bs-center"></DIV> 
+<DIV class="bs-right"></DIV></DIV>
+<DIV class="bs-bottom"></DIV>
+{$footer}{END body} <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="16041aa36fd4e5d0a53183f4-|49" defer></script></BODY></HTML>

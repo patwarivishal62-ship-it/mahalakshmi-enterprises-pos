@@ -1,0 +1,1381 @@
+<!doctype html>
+<html  {$html_attrs}>
+	<head>
+		<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+		<title>{$pagetitle}</title>
+
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link REL="stylesheet" href="styles/default.css" type="text/css">
+		{BEGIN rtlCSS}
+		<link REL="stylesheet" href="styles/defaultRTL.css" type="text/css">
+		{END rtlCSS}
+		{BEGIN styleCSSFiles}
+		<link REL="stylesheet" href="{$stylepath}" type="text/css">
+		{END styleCSSFiles}
+		{BEGIN pageCSSFiles}
+		<link REL="stylesheet" href="{$pagestylepath}" type="text/css">
+		{END pageCSSFiles}
+	</head>
+	
+	<body class="{$stylename} function-add" {$bodyattrs}>
+	{BEGIN body}
+		{$header}
+	<div class="rnr-page">
+		<div class="rnr-top {$blockclass_top}">
+			
+
+{BEGIN container_all}
+<div class="rnr-c rnr-cv rnr-c-all">
+
+
+<div  class="rnr-brickcontents style1 rnr-b-wrapper {$wrapperclass_add} rnr-wrapper rnr-cbw-add">
+
+{BEGIN container_add}
+<div class="rnr-c rnr-cv rnr-c-add">
+
+{BEGIN addheader}
+<div  class="rnr-brickcontents style2 rnr-b-addheader {$brickclass_addheader}"><span>	<h1>{$pagetitlelabel tax_invoice add}</h1>
+</span></div>{END addheader}
+
+
+{BEGIN message_block}
+<div  class="rnr-brickcontents style1 rnr-b-message {$brickclass_message}"><div class="rnr-message">{$message}</div></div>{END message_block}
+
+
+
+<div  class="rnr-brickcontents style1 rnr-b-wrapper {$wrapperclass_fields} rnr-wrapper rnr-cbw-fields">
+
+{BEGIN container_fields}
+<div class="rnr-c rnr-cv rnr-c-fields">
+
+
+<div  class="rnr-brickcontents style1 rnr-b-addfields {$brickclass_addfields}"><table class="fieldGrid">
+	{BEGIN party_name_fieldblock}
+<tr class="{$fielddispclass_party_name}" data-fieldname="party_name">
+	<td class="rnr-label">
+		{BEGIN party_name_label}{$label tax_invoice party_name}{END party_name_label}
+	</td>
+	<td class="rnr-control style3">
+		{$party_name_editcontrol}&nbsp;
+	</td>
+</tr>
+{END party_name_fieldblock}
+	{BEGIN party_address_fieldblock}
+<tr class="{$fielddispclass_party_address}" data-fieldname="party_address">
+	<td class="rnr-label">
+		{BEGIN party_address_label}{$label tax_invoice party_address}{END party_address_label}
+	</td>
+	<td class="rnr-control style3">
+		{$party_address_editcontrol}&nbsp;
+	</td>
+</tr>
+{END party_address_fieldblock}
+	{BEGIN invoice_no_fieldblock}
+<tr class="{$fielddispclass_invoice_no}" data-fieldname="invoice_no">
+	<td class="rnr-label">
+		{BEGIN invoice_no_label}{$label tax_invoice invoice_no}{END invoice_no_label}
+	</td>
+	<td class="rnr-control style3">
+		{$invoice_no_editcontrol}&nbsp;
+	</td>
+</tr>
+{END invoice_no_fieldblock}
+	{BEGIN invoice_date_fieldblock}
+<tr class="{$fielddispclass_invoice_date}" data-fieldname="invoice_date">
+	<td class="rnr-label">
+		{BEGIN invoice_date_label}{$label tax_invoice invoice_date}{END invoice_date_label}
+	</td>
+	<td class="rnr-control style3">
+		{$invoice_date_editcontrol}&nbsp;
+	</td>
+</tr>
+{END invoice_date_fieldblock}
+	{BEGIN dc_no_fieldblock}
+<tr class="{$fielddispclass_dc_no}" data-fieldname="dc_no">
+	<td class="rnr-label">
+		{BEGIN dc_no_label}{$label tax_invoice dc_no}{END dc_no_label}
+	</td>
+	<td class="rnr-control style3">
+		{$dc_no_editcontrol}&nbsp;
+	</td>
+</tr>
+{END dc_no_fieldblock}
+	{BEGIN dc_date_fieldblock}
+<tr class="{$fielddispclass_dc_date}" data-fieldname="dc_date">
+	<td class="rnr-label">
+		{BEGIN dc_date_label}{$label tax_invoice dc_date}{END dc_date_label}
+	</td>
+	<td class="rnr-control style3">
+		{$dc_date_editcontrol}&nbsp;
+	</td>
+</tr>
+{END dc_date_fieldblock}
+	{BEGIN order_no_fieldblock}
+<tr class="{$fielddispclass_order_no}" data-fieldname="order_no">
+	<td class="rnr-label">
+		{BEGIN order_no_label}{$label tax_invoice order_no}{END order_no_label}
+	</td>
+	<td class="rnr-control style3">
+		{$order_no_editcontrol}&nbsp;
+	</td>
+</tr>
+{END order_no_fieldblock}
+	{BEGIN order_date_fieldblock}
+<tr class="{$fielddispclass_order_date}" data-fieldname="order_date">
+	<td class="rnr-label">
+		{BEGIN order_date_label}{$label tax_invoice order_date}{END order_date_label}
+	</td>
+	<td class="rnr-control style3">
+		{$order_date_editcontrol}&nbsp;
+	</td>
+</tr>
+{END order_date_fieldblock}
+	{BEGIN tin_no_fieldblock}
+<tr class="{$fielddispclass_tin_no}" data-fieldname="tin_no">
+	<td class="rnr-label">
+		{BEGIN tin_no_label}{$label tax_invoice tin_no}{END tin_no_label}
+	</td>
+	<td class="rnr-control style3">
+		{$tin_no_editcontrol}&nbsp;
+	</td>
+</tr>
+{END tin_no_fieldblock}
+	{BEGIN prod_1_fieldblock}
+<tr class="{$fielddispclass_prod_1}" data-fieldname="prod_1">
+	<td class="rnr-label">
+		{BEGIN prod_1_label}{$label tax_invoice prod_1}{END prod_1_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_1_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_1_fieldblock}
+	{BEGIN prod_2_fieldblock}
+<tr class="{$fielddispclass_prod_2}" data-fieldname="prod_2">
+	<td class="rnr-label">
+		{BEGIN prod_2_label}{$label tax_invoice prod_2}{END prod_2_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_2_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_2_fieldblock}
+	{BEGIN prod_3_fieldblock}
+<tr class="{$fielddispclass_prod_3}" data-fieldname="prod_3">
+	<td class="rnr-label">
+		{BEGIN prod_3_label}{$label tax_invoice prod_3}{END prod_3_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_3_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_3_fieldblock}
+	{BEGIN prod_4_fieldblock}
+<tr class="{$fielddispclass_prod_4}" data-fieldname="prod_4">
+	<td class="rnr-label">
+		{BEGIN prod_4_label}{$label tax_invoice prod_4}{END prod_4_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_4_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_4_fieldblock}
+	{BEGIN prod_5_fieldblock}
+<tr class="{$fielddispclass_prod_5}" data-fieldname="prod_5">
+	<td class="rnr-label">
+		{BEGIN prod_5_label}{$label tax_invoice prod_5}{END prod_5_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_5_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_5_fieldblock}
+	{BEGIN prod_6_fieldblock}
+<tr class="{$fielddispclass_prod_6}" data-fieldname="prod_6">
+	<td class="rnr-label">
+		{BEGIN prod_6_label}{$label tax_invoice prod_6}{END prod_6_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_6_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_6_fieldblock}
+	{BEGIN prod_7_fieldblock}
+<tr class="{$fielddispclass_prod_7}" data-fieldname="prod_7">
+	<td class="rnr-label">
+		{BEGIN prod_7_label}{$label tax_invoice prod_7}{END prod_7_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_7_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_7_fieldblock}
+	{BEGIN prod_8_fieldblock}
+<tr class="{$fielddispclass_prod_8}" data-fieldname="prod_8">
+	<td class="rnr-label">
+		{BEGIN prod_8_label}{$label tax_invoice prod_8}{END prod_8_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_8_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_8_fieldblock}
+	{BEGIN prod_1_qty_fieldblock}
+<tr class="{$fielddispclass_prod_1_qty}" data-fieldname="prod_1_qty">
+	<td class="rnr-label">
+		{BEGIN prod_1_qty_label}{$label tax_invoice prod_1_qty}{END prod_1_qty_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_1_qty_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_1_qty_fieldblock}
+	{BEGIN prod_2_qty_fieldblock}
+<tr class="{$fielddispclass_prod_2_qty}" data-fieldname="prod_2_qty">
+	<td class="rnr-label">
+		{BEGIN prod_2_qty_label}{$label tax_invoice prod_2_qty}{END prod_2_qty_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_2_qty_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_2_qty_fieldblock}
+	{BEGIN prod_3_qty_fieldblock}
+<tr class="{$fielddispclass_prod_3_qty}" data-fieldname="prod_3_qty">
+	<td class="rnr-label">
+		{BEGIN prod_3_qty_label}{$label tax_invoice prod_3_qty}{END prod_3_qty_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_3_qty_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_3_qty_fieldblock}
+	{BEGIN prod_4_qty_fieldblock}
+<tr class="{$fielddispclass_prod_4_qty}" data-fieldname="prod_4_qty">
+	<td class="rnr-label">
+		{BEGIN prod_4_qty_label}{$label tax_invoice prod_4_qty}{END prod_4_qty_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_4_qty_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_4_qty_fieldblock}
+	{BEGIN prod_5_qty_fieldblock}
+<tr class="{$fielddispclass_prod_5_qty}" data-fieldname="prod_5_qty">
+	<td class="rnr-label">
+		{BEGIN prod_5_qty_label}{$label tax_invoice prod_5_qty}{END prod_5_qty_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_5_qty_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_5_qty_fieldblock}
+	{BEGIN prod_6_qty_fieldblock}
+<tr class="{$fielddispclass_prod_6_qty}" data-fieldname="prod_6_qty">
+	<td class="rnr-label">
+		{BEGIN prod_6_qty_label}{$label tax_invoice prod_6_qty}{END prod_6_qty_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_6_qty_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_6_qty_fieldblock}
+	{BEGIN prod_7_qty_fieldblock}
+<tr class="{$fielddispclass_prod_7_qty}" data-fieldname="prod_7_qty">
+	<td class="rnr-label">
+		{BEGIN prod_7_qty_label}{$label tax_invoice prod_7_qty}{END prod_7_qty_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_7_qty_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_7_qty_fieldblock}
+	{BEGIN prod_8_qty_fieldblock}
+<tr class="{$fielddispclass_prod_8_qty}" data-fieldname="prod_8_qty">
+	<td class="rnr-label">
+		{BEGIN prod_8_qty_label}{$label tax_invoice prod_8_qty}{END prod_8_qty_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_8_qty_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_8_qty_fieldblock}
+	{BEGIN prod_1_unit_fieldblock}
+<tr class="{$fielddispclass_prod_1_unit}" data-fieldname="prod_1_unit">
+	<td class="rnr-label">
+		{BEGIN prod_1_unit_label}{$label tax_invoice prod_1_unit}{END prod_1_unit_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_1_unit_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_1_unit_fieldblock}
+	{BEGIN prod_2_unit_fieldblock}
+<tr class="{$fielddispclass_prod_2_unit}" data-fieldname="prod_2_unit">
+	<td class="rnr-label">
+		{BEGIN prod_2_unit_label}{$label tax_invoice prod_2_unit}{END prod_2_unit_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_2_unit_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_2_unit_fieldblock}
+	{BEGIN prod_3_unit_fieldblock}
+<tr class="{$fielddispclass_prod_3_unit}" data-fieldname="prod_3_unit">
+	<td class="rnr-label">
+		{BEGIN prod_3_unit_label}{$label tax_invoice prod_3_unit}{END prod_3_unit_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_3_unit_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_3_unit_fieldblock}
+	{BEGIN prod_4_unit_fieldblock}
+<tr class="{$fielddispclass_prod_4_unit}" data-fieldname="prod_4_unit">
+	<td class="rnr-label">
+		{BEGIN prod_4_unit_label}{$label tax_invoice prod_4_unit}{END prod_4_unit_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_4_unit_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_4_unit_fieldblock}
+	{BEGIN prod_5_unit_fieldblock}
+<tr class="{$fielddispclass_prod_5_unit}" data-fieldname="prod_5_unit">
+	<td class="rnr-label">
+		{BEGIN prod_5_unit_label}{$label tax_invoice prod_5_unit}{END prod_5_unit_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_5_unit_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_5_unit_fieldblock}
+	{BEGIN prod_6_unit_fieldblock}
+<tr class="{$fielddispclass_prod_6_unit}" data-fieldname="prod_6_unit">
+	<td class="rnr-label">
+		{BEGIN prod_6_unit_label}{$label tax_invoice prod_6_unit}{END prod_6_unit_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_6_unit_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_6_unit_fieldblock}
+	{BEGIN prod_7_unit_fieldblock}
+<tr class="{$fielddispclass_prod_7_unit}" data-fieldname="prod_7_unit">
+	<td class="rnr-label">
+		{BEGIN prod_7_unit_label}{$label tax_invoice prod_7_unit}{END prod_7_unit_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_7_unit_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_7_unit_fieldblock}
+	{BEGIN prod_8_unit_fieldblock}
+<tr class="{$fielddispclass_prod_8_unit}" data-fieldname="prod_8_unit">
+	<td class="rnr-label">
+		{BEGIN prod_8_unit_label}{$label tax_invoice prod_8_unit}{END prod_8_unit_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_8_unit_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_8_unit_fieldblock}
+	{BEGIN prod_1_rate_fieldblock}
+<tr class="{$fielddispclass_prod_1_rate}" data-fieldname="prod_1_rate">
+	<td class="rnr-label">
+		{BEGIN prod_1_rate_label}{$label tax_invoice prod_1_rate}{END prod_1_rate_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_1_rate_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_1_rate_fieldblock}
+	{BEGIN prod_2_rate_fieldblock}
+<tr class="{$fielddispclass_prod_2_rate}" data-fieldname="prod_2_rate">
+	<td class="rnr-label">
+		{BEGIN prod_2_rate_label}{$label tax_invoice prod_2_rate}{END prod_2_rate_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_2_rate_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_2_rate_fieldblock}
+	{BEGIN prod_3_rate_fieldblock}
+<tr class="{$fielddispclass_prod_3_rate}" data-fieldname="prod_3_rate">
+	<td class="rnr-label">
+		{BEGIN prod_3_rate_label}{$label tax_invoice prod_3_rate}{END prod_3_rate_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_3_rate_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_3_rate_fieldblock}
+	{BEGIN prod_4_rate_fieldblock}
+<tr class="{$fielddispclass_prod_4_rate}" data-fieldname="prod_4_rate">
+	<td class="rnr-label">
+		{BEGIN prod_4_rate_label}{$label tax_invoice prod_4_rate}{END prod_4_rate_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_4_rate_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_4_rate_fieldblock}
+	{BEGIN prod_5_rate_fieldblock}
+<tr class="{$fielddispclass_prod_5_rate}" data-fieldname="prod_5_rate">
+	<td class="rnr-label">
+		{BEGIN prod_5_rate_label}{$label tax_invoice prod_5_rate}{END prod_5_rate_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_5_rate_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_5_rate_fieldblock}
+	{BEGIN prod_6_rate_fieldblock}
+<tr class="{$fielddispclass_prod_6_rate}" data-fieldname="prod_6_rate">
+	<td class="rnr-label">
+		{BEGIN prod_6_rate_label}{$label tax_invoice prod_6_rate}{END prod_6_rate_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_6_rate_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_6_rate_fieldblock}
+	{BEGIN prod_7_rate_fieldblock}
+<tr class="{$fielddispclass_prod_7_rate}" data-fieldname="prod_7_rate">
+	<td class="rnr-label">
+		{BEGIN prod_7_rate_label}{$label tax_invoice prod_7_rate}{END prod_7_rate_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_7_rate_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_7_rate_fieldblock}
+	{BEGIN prod_8_rate_fieldblock}
+<tr class="{$fielddispclass_prod_8_rate}" data-fieldname="prod_8_rate">
+	<td class="rnr-label">
+		{BEGIN prod_8_rate_label}{$label tax_invoice prod_8_rate}{END prod_8_rate_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_8_rate_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_8_rate_fieldblock}
+	{BEGIN prod_1_total_fieldblock}
+<tr class="{$fielddispclass_prod_1_total}" data-fieldname="prod_1_total">
+	<td class="rnr-label">
+		{BEGIN prod_1_total_label}{$label tax_invoice prod_1_total}{END prod_1_total_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_1_total_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_1_total_fieldblock}
+	{BEGIN prod_2_total_fieldblock}
+<tr class="{$fielddispclass_prod_2_total}" data-fieldname="prod_2_total">
+	<td class="rnr-label">
+		{BEGIN prod_2_total_label}{$label tax_invoice prod_2_total}{END prod_2_total_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_2_total_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_2_total_fieldblock}
+	{BEGIN prod_3_total_fieldblock}
+<tr class="{$fielddispclass_prod_3_total}" data-fieldname="prod_3_total">
+	<td class="rnr-label">
+		{BEGIN prod_3_total_label}{$label tax_invoice prod_3_total}{END prod_3_total_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_3_total_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_3_total_fieldblock}
+	{BEGIN prod_4_total_fieldblock}
+<tr class="{$fielddispclass_prod_4_total}" data-fieldname="prod_4_total">
+	<td class="rnr-label">
+		{BEGIN prod_4_total_label}{$label tax_invoice prod_4_total}{END prod_4_total_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_4_total_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_4_total_fieldblock}
+	{BEGIN prod_5_total_fieldblock}
+<tr class="{$fielddispclass_prod_5_total}" data-fieldname="prod_5_total">
+	<td class="rnr-label">
+		{BEGIN prod_5_total_label}{$label tax_invoice prod_5_total}{END prod_5_total_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_5_total_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_5_total_fieldblock}
+	{BEGIN prod_6_total_fieldblock}
+<tr class="{$fielddispclass_prod_6_total}" data-fieldname="prod_6_total">
+	<td class="rnr-label">
+		{BEGIN prod_6_total_label}{$label tax_invoice prod_6_total}{END prod_6_total_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_6_total_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_6_total_fieldblock}
+	{BEGIN prod_7_total_fieldblock}
+<tr class="{$fielddispclass_prod_7_total}" data-fieldname="prod_7_total">
+	<td class="rnr-label">
+		{BEGIN prod_7_total_label}{$label tax_invoice prod_7_total}{END prod_7_total_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_7_total_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_7_total_fieldblock}
+	{BEGIN prod_8_total_fieldblock}
+<tr class="{$fielddispclass_prod_8_total}" data-fieldname="prod_8_total">
+	<td class="rnr-label">
+		{BEGIN prod_8_total_label}{$label tax_invoice prod_8_total}{END prod_8_total_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_8_total_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_8_total_fieldblock}
+	{BEGIN total_fieldblock}
+<tr class="{$fielddispclass_total}" data-fieldname="total">
+	<td class="rnr-label">
+		{BEGIN total_label}{$label tax_invoice total}{END total_label}
+	</td>
+	<td class="rnr-control style3">
+		{$total_editcontrol}&nbsp;
+	</td>
+</tr>
+{END total_fieldblock}
+	{BEGIN vat_fieldblock}
+<tr class="{$fielddispclass_vat}" data-fieldname="vat">
+	<td class="rnr-label">
+		{BEGIN vat_label}{$label tax_invoice vat}{END vat_label}
+	</td>
+	<td class="rnr-control style3">
+		{$vat_editcontrol}&nbsp;
+	</td>
+</tr>
+{END vat_fieldblock}
+	{BEGIN vat_amt_fieldblock}
+<tr class="{$fielddispclass_vat_amt}" data-fieldname="vat_amt">
+	<td class="rnr-label">
+		{BEGIN vat_amt_label}{$label tax_invoice vat_amt}{END vat_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$vat_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END vat_amt_fieldblock}
+	{BEGIN grand_total_fieldblock}
+<tr class="{$fielddispclass_grand_total}" data-fieldname="grand_total">
+	<td class="rnr-label">
+		{BEGIN grand_total_label}{$label tax_invoice grand_total}{END grand_total_label}
+	</td>
+	<td class="rnr-control style3">
+		{$grand_total_editcontrol}&nbsp;
+	</td>
+</tr>
+{END grand_total_fieldblock}
+	{BEGIN rupees_in_words_fieldblock}
+<tr class="{$fielddispclass_rupees_in_words}" data-fieldname="rupees_in_words">
+	<td class="rnr-label">
+		{BEGIN rupees_in_words_label}{$label tax_invoice rupees_in_words}{END rupees_in_words_label}
+	</td>
+	<td class="rnr-control style3">
+		{$rupees_in_words_editcontrol}&nbsp;
+	</td>
+</tr>
+{END rupees_in_words_fieldblock}
+	{BEGIN invoice_type_fieldblock}
+<tr class="{$fielddispclass_invoice_type}" data-fieldname="invoice_type">
+	<td class="rnr-label">
+		{BEGIN invoice_type_label}{$label tax_invoice invoice_type}{END invoice_type_label}
+	</td>
+	<td class="rnr-control style3">
+		{$invoice_type_editcontrol}&nbsp;
+	</td>
+</tr>
+{END invoice_type_fieldblock}
+	{BEGIN prod_1_cgst_fieldblock}
+<tr class="{$fielddispclass_prod_1_cgst}" data-fieldname="prod_1_cgst">
+	<td class="rnr-label">
+		{BEGIN prod_1_cgst_label}{$label tax_invoice prod_1_cgst}{END prod_1_cgst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_1_cgst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_1_cgst_fieldblock}
+	{BEGIN prod_2_cgst_fieldblock}
+<tr class="{$fielddispclass_prod_2_cgst}" data-fieldname="prod_2_cgst">
+	<td class="rnr-label">
+		{BEGIN prod_2_cgst_label}{$label tax_invoice prod_2_cgst}{END prod_2_cgst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_2_cgst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_2_cgst_fieldblock}
+	{BEGIN prod_3_cgst_fieldblock}
+<tr class="{$fielddispclass_prod_3_cgst}" data-fieldname="prod_3_cgst">
+	<td class="rnr-label">
+		{BEGIN prod_3_cgst_label}{$label tax_invoice prod_3_cgst}{END prod_3_cgst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_3_cgst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_3_cgst_fieldblock}
+	{BEGIN prod_4_cgst_fieldblock}
+<tr class="{$fielddispclass_prod_4_cgst}" data-fieldname="prod_4_cgst">
+	<td class="rnr-label">
+		{BEGIN prod_4_cgst_label}{$label tax_invoice prod_4_cgst}{END prod_4_cgst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_4_cgst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_4_cgst_fieldblock}
+	{BEGIN prod_5_cgst_fieldblock}
+<tr class="{$fielddispclass_prod_5_cgst}" data-fieldname="prod_5_cgst">
+	<td class="rnr-label">
+		{BEGIN prod_5_cgst_label}{$label tax_invoice prod_5_cgst}{END prod_5_cgst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_5_cgst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_5_cgst_fieldblock}
+	{BEGIN prod_6_cgst_fieldblock}
+<tr class="{$fielddispclass_prod_6_cgst}" data-fieldname="prod_6_cgst">
+	<td class="rnr-label">
+		{BEGIN prod_6_cgst_label}{$label tax_invoice prod_6_cgst}{END prod_6_cgst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_6_cgst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_6_cgst_fieldblock}
+	{BEGIN prod_7_cgst_fieldblock}
+<tr class="{$fielddispclass_prod_7_cgst}" data-fieldname="prod_7_cgst">
+	<td class="rnr-label">
+		{BEGIN prod_7_cgst_label}{$label tax_invoice prod_7_cgst}{END prod_7_cgst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_7_cgst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_7_cgst_fieldblock}
+	{BEGIN prod_8_cgst_fieldblock}
+<tr class="{$fielddispclass_prod_8_cgst}" data-fieldname="prod_8_cgst">
+	<td class="rnr-label">
+		{BEGIN prod_8_cgst_label}{$label tax_invoice prod_8_cgst}{END prod_8_cgst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_8_cgst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_8_cgst_fieldblock}
+	{BEGIN prod_1_sgst_fieldblock}
+<tr class="{$fielddispclass_prod_1_sgst}" data-fieldname="prod_1_sgst">
+	<td class="rnr-label">
+		{BEGIN prod_1_sgst_label}{$label tax_invoice prod_1_sgst}{END prod_1_sgst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_1_sgst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_1_sgst_fieldblock}
+	{BEGIN prod_2_sgst_fieldblock}
+<tr class="{$fielddispclass_prod_2_sgst}" data-fieldname="prod_2_sgst">
+	<td class="rnr-label">
+		{BEGIN prod_2_sgst_label}{$label tax_invoice prod_2_sgst}{END prod_2_sgst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_2_sgst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_2_sgst_fieldblock}
+	{BEGIN prod_3_sgst_fieldblock}
+<tr class="{$fielddispclass_prod_3_sgst}" data-fieldname="prod_3_sgst">
+	<td class="rnr-label">
+		{BEGIN prod_3_sgst_label}{$label tax_invoice prod_3_sgst}{END prod_3_sgst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_3_sgst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_3_sgst_fieldblock}
+	{BEGIN prod_4_sgst_fieldblock}
+<tr class="{$fielddispclass_prod_4_sgst}" data-fieldname="prod_4_sgst">
+	<td class="rnr-label">
+		{BEGIN prod_4_sgst_label}{$label tax_invoice prod_4_sgst}{END prod_4_sgst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_4_sgst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_4_sgst_fieldblock}
+	{BEGIN prod_5_sgst_fieldblock}
+<tr class="{$fielddispclass_prod_5_sgst}" data-fieldname="prod_5_sgst">
+	<td class="rnr-label">
+		{BEGIN prod_5_sgst_label}{$label tax_invoice prod_5_sgst}{END prod_5_sgst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_5_sgst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_5_sgst_fieldblock}
+	{BEGIN prod_6_sgst_fieldblock}
+<tr class="{$fielddispclass_prod_6_sgst}" data-fieldname="prod_6_sgst">
+	<td class="rnr-label">
+		{BEGIN prod_6_sgst_label}{$label tax_invoice prod_6_sgst}{END prod_6_sgst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_6_sgst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_6_sgst_fieldblock}
+	{BEGIN prod_7_sgst_fieldblock}
+<tr class="{$fielddispclass_prod_7_sgst}" data-fieldname="prod_7_sgst">
+	<td class="rnr-label">
+		{BEGIN prod_7_sgst_label}{$label tax_invoice prod_7_sgst}{END prod_7_sgst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_7_sgst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_7_sgst_fieldblock}
+	{BEGIN prod_8_sgst_fieldblock}
+<tr class="{$fielddispclass_prod_8_sgst}" data-fieldname="prod_8_sgst">
+	<td class="rnr-label">
+		{BEGIN prod_8_sgst_label}{$label tax_invoice prod_8_sgst}{END prod_8_sgst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_8_sgst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_8_sgst_fieldblock}
+	{BEGIN prod_1_igst_fieldblock}
+<tr class="{$fielddispclass_prod_1_igst}" data-fieldname="prod_1_igst">
+	<td class="rnr-label">
+		{BEGIN prod_1_igst_label}{$label tax_invoice prod_1_igst}{END prod_1_igst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_1_igst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_1_igst_fieldblock}
+	{BEGIN prod_2_igst_fieldblock}
+<tr class="{$fielddispclass_prod_2_igst}" data-fieldname="prod_2_igst">
+	<td class="rnr-label">
+		{BEGIN prod_2_igst_label}{$label tax_invoice prod_2_igst}{END prod_2_igst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_2_igst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_2_igst_fieldblock}
+	{BEGIN prod_3_igst_fieldblock}
+<tr class="{$fielddispclass_prod_3_igst}" data-fieldname="prod_3_igst">
+	<td class="rnr-label">
+		{BEGIN prod_3_igst_label}{$label tax_invoice prod_3_igst}{END prod_3_igst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_3_igst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_3_igst_fieldblock}
+	{BEGIN prod_4_igst_fieldblock}
+<tr class="{$fielddispclass_prod_4_igst}" data-fieldname="prod_4_igst">
+	<td class="rnr-label">
+		{BEGIN prod_4_igst_label}{$label tax_invoice prod_4_igst}{END prod_4_igst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_4_igst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_4_igst_fieldblock}
+	{BEGIN prod_5_igst_fieldblock}
+<tr class="{$fielddispclass_prod_5_igst}" data-fieldname="prod_5_igst">
+	<td class="rnr-label">
+		{BEGIN prod_5_igst_label}{$label tax_invoice prod_5_igst}{END prod_5_igst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_5_igst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_5_igst_fieldblock}
+	{BEGIN prod_6_igst_fieldblock}
+<tr class="{$fielddispclass_prod_6_igst}" data-fieldname="prod_6_igst">
+	<td class="rnr-label">
+		{BEGIN prod_6_igst_label}{$label tax_invoice prod_6_igst}{END prod_6_igst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_6_igst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_6_igst_fieldblock}
+	{BEGIN prod_7_igst_fieldblock}
+<tr class="{$fielddispclass_prod_7_igst}" data-fieldname="prod_7_igst">
+	<td class="rnr-label">
+		{BEGIN prod_7_igst_label}{$label tax_invoice prod_7_igst}{END prod_7_igst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_7_igst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_7_igst_fieldblock}
+	{BEGIN prod_8_igst_fieldblock}
+<tr class="{$fielddispclass_prod_8_igst}" data-fieldname="prod_8_igst">
+	<td class="rnr-label">
+		{BEGIN prod_8_igst_label}{$label tax_invoice prod_8_igst}{END prod_8_igst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_8_igst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_8_igst_fieldblock}
+	{BEGIN prod_1_hsn_fieldblock}
+<tr class="{$fielddispclass_prod_1_hsn}" data-fieldname="prod_1_hsn">
+	<td class="rnr-label">
+		{BEGIN prod_1_hsn_label}{$label tax_invoice prod_1_hsn}{END prod_1_hsn_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_1_hsn_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_1_hsn_fieldblock}
+	{BEGIN prod_2_hsn_fieldblock}
+<tr class="{$fielddispclass_prod_2_hsn}" data-fieldname="prod_2_hsn">
+	<td class="rnr-label">
+		{BEGIN prod_2_hsn_label}{$label tax_invoice prod_2_hsn}{END prod_2_hsn_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_2_hsn_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_2_hsn_fieldblock}
+	{BEGIN prod_3_hsn_fieldblock}
+<tr class="{$fielddispclass_prod_3_hsn}" data-fieldname="prod_3_hsn">
+	<td class="rnr-label">
+		{BEGIN prod_3_hsn_label}{$label tax_invoice prod_3_hsn}{END prod_3_hsn_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_3_hsn_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_3_hsn_fieldblock}
+	{BEGIN prod_4_hsn_fieldblock}
+<tr class="{$fielddispclass_prod_4_hsn}" data-fieldname="prod_4_hsn">
+	<td class="rnr-label">
+		{BEGIN prod_4_hsn_label}{$label tax_invoice prod_4_hsn}{END prod_4_hsn_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_4_hsn_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_4_hsn_fieldblock}
+	{BEGIN prod_5_hsn_fieldblock}
+<tr class="{$fielddispclass_prod_5_hsn}" data-fieldname="prod_5_hsn">
+	<td class="rnr-label">
+		{BEGIN prod_5_hsn_label}{$label tax_invoice prod_5_hsn}{END prod_5_hsn_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_5_hsn_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_5_hsn_fieldblock}
+	{BEGIN prod_6_hsn_fieldblock}
+<tr class="{$fielddispclass_prod_6_hsn}" data-fieldname="prod_6_hsn">
+	<td class="rnr-label">
+		{BEGIN prod_6_hsn_label}{$label tax_invoice prod_6_hsn}{END prod_6_hsn_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_6_hsn_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_6_hsn_fieldblock}
+	{BEGIN prod_7_hsn_fieldblock}
+<tr class="{$fielddispclass_prod_7_hsn}" data-fieldname="prod_7_hsn">
+	<td class="rnr-label">
+		{BEGIN prod_7_hsn_label}{$label tax_invoice prod_7_hsn}{END prod_7_hsn_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_7_hsn_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_7_hsn_fieldblock}
+	{BEGIN prod_8_hsn_fieldblock}
+<tr class="{$fielddispclass_prod_8_hsn}" data-fieldname="prod_8_hsn">
+	<td class="rnr-label">
+		{BEGIN prod_8_hsn_label}{$label tax_invoice prod_8_hsn}{END prod_8_hsn_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_8_hsn_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_8_hsn_fieldblock}
+	{BEGIN prod_1_cgst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_1_cgst_amt}" data-fieldname="prod_1_cgst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_1_cgst_amt_label}{$label tax_invoice prod_1_cgst_amt}{END prod_1_cgst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_1_cgst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_1_cgst_amt_fieldblock}
+	{BEGIN prod_2_cgst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_2_cgst_amt}" data-fieldname="prod_2_cgst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_2_cgst_amt_label}{$label tax_invoice prod_2_cgst_amt}{END prod_2_cgst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_2_cgst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_2_cgst_amt_fieldblock}
+	{BEGIN prod_3_cgst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_3_cgst_amt}" data-fieldname="prod_3_cgst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_3_cgst_amt_label}{$label tax_invoice prod_3_cgst_amt}{END prod_3_cgst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_3_cgst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_3_cgst_amt_fieldblock}
+	{BEGIN prod_4_cgst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_4_cgst_amt}" data-fieldname="prod_4_cgst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_4_cgst_amt_label}{$label tax_invoice prod_4_cgst_amt}{END prod_4_cgst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_4_cgst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_4_cgst_amt_fieldblock}
+	{BEGIN prod_5_cgst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_5_cgst_amt}" data-fieldname="prod_5_cgst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_5_cgst_amt_label}{$label tax_invoice prod_5_cgst_amt}{END prod_5_cgst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_5_cgst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_5_cgst_amt_fieldblock}
+	{BEGIN prod_6_cgst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_6_cgst_amt}" data-fieldname="prod_6_cgst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_6_cgst_amt_label}{$label tax_invoice prod_6_cgst_amt}{END prod_6_cgst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_6_cgst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_6_cgst_amt_fieldblock}
+	{BEGIN prod_7_cgst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_7_cgst_amt}" data-fieldname="prod_7_cgst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_7_cgst_amt_label}{$label tax_invoice prod_7_cgst_amt}{END prod_7_cgst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_7_cgst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_7_cgst_amt_fieldblock}
+	{BEGIN prod_8_cgst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_8_cgst_amt}" data-fieldname="prod_8_cgst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_8_cgst_amt_label}{$label tax_invoice prod_8_cgst_amt}{END prod_8_cgst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_8_cgst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_8_cgst_amt_fieldblock}
+	{BEGIN prod_1_sgst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_1_sgst_amt}" data-fieldname="prod_1_sgst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_1_sgst_amt_label}{$label tax_invoice prod_1_sgst_amt}{END prod_1_sgst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_1_sgst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_1_sgst_amt_fieldblock}
+	{BEGIN prod_2_sgst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_2_sgst_amt}" data-fieldname="prod_2_sgst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_2_sgst_amt_label}{$label tax_invoice prod_2_sgst_amt}{END prod_2_sgst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_2_sgst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_2_sgst_amt_fieldblock}
+	{BEGIN prod_3_sgst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_3_sgst_amt}" data-fieldname="prod_3_sgst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_3_sgst_amt_label}{$label tax_invoice prod_3_sgst_amt}{END prod_3_sgst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_3_sgst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_3_sgst_amt_fieldblock}
+	{BEGIN prod_4_sgst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_4_sgst_amt}" data-fieldname="prod_4_sgst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_4_sgst_amt_label}{$label tax_invoice prod_4_sgst_amt}{END prod_4_sgst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_4_sgst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_4_sgst_amt_fieldblock}
+	{BEGIN prod_5_sgst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_5_sgst_amt}" data-fieldname="prod_5_sgst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_5_sgst_amt_label}{$label tax_invoice prod_5_sgst_amt}{END prod_5_sgst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_5_sgst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_5_sgst_amt_fieldblock}
+	{BEGIN prod_6_sgst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_6_sgst_amt}" data-fieldname="prod_6_sgst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_6_sgst_amt_label}{$label tax_invoice prod_6_sgst_amt}{END prod_6_sgst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_6_sgst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_6_sgst_amt_fieldblock}
+	{BEGIN prod_7_sgst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_7_sgst_amt}" data-fieldname="prod_7_sgst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_7_sgst_amt_label}{$label tax_invoice prod_7_sgst_amt}{END prod_7_sgst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_7_sgst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_7_sgst_amt_fieldblock}
+	{BEGIN prod_8_sgst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_8_sgst_amt}" data-fieldname="prod_8_sgst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_8_sgst_amt_label}{$label tax_invoice prod_8_sgst_amt}{END prod_8_sgst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_8_sgst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_8_sgst_amt_fieldblock}
+	{BEGIN prod_1_igst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_1_igst_amt}" data-fieldname="prod_1_igst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_1_igst_amt_label}{$label tax_invoice prod_1_igst_amt}{END prod_1_igst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_1_igst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_1_igst_amt_fieldblock}
+	{BEGIN prod_2_igst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_2_igst_amt}" data-fieldname="prod_2_igst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_2_igst_amt_label}{$label tax_invoice prod_2_igst_amt}{END prod_2_igst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_2_igst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_2_igst_amt_fieldblock}
+	{BEGIN prod_3_igst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_3_igst_amt}" data-fieldname="prod_3_igst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_3_igst_amt_label}{$label tax_invoice prod_3_igst_amt}{END prod_3_igst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_3_igst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_3_igst_amt_fieldblock}
+	{BEGIN prod_4_igst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_4_igst_amt}" data-fieldname="prod_4_igst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_4_igst_amt_label}{$label tax_invoice prod_4_igst_amt}{END prod_4_igst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_4_igst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_4_igst_amt_fieldblock}
+	{BEGIN prod_5_igst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_5_igst_amt}" data-fieldname="prod_5_igst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_5_igst_amt_label}{$label tax_invoice prod_5_igst_amt}{END prod_5_igst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_5_igst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_5_igst_amt_fieldblock}
+	{BEGIN prod_6_igst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_6_igst_amt}" data-fieldname="prod_6_igst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_6_igst_amt_label}{$label tax_invoice prod_6_igst_amt}{END prod_6_igst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_6_igst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_6_igst_amt_fieldblock}
+	{BEGIN prod_7_igst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_7_igst_amt}" data-fieldname="prod_7_igst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_7_igst_amt_label}{$label tax_invoice prod_7_igst_amt}{END prod_7_igst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_7_igst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_7_igst_amt_fieldblock}
+	{BEGIN prod_8_igst_amt_fieldblock}
+<tr class="{$fielddispclass_prod_8_igst_amt}" data-fieldname="prod_8_igst_amt">
+	<td class="rnr-label">
+		{BEGIN prod_8_igst_amt_label}{$label tax_invoice prod_8_igst_amt}{END prod_8_igst_amt_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_8_igst_amt_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_8_igst_amt_fieldblock}
+	{BEGIN cgst_total_fieldblock}
+<tr class="{$fielddispclass_cgst_total}" data-fieldname="cgst_total">
+	<td class="rnr-label">
+		{BEGIN cgst_total_label}{$label tax_invoice cgst_total}{END cgst_total_label}
+	</td>
+	<td class="rnr-control style3">
+		{$cgst_total_editcontrol}&nbsp;
+	</td>
+</tr>
+{END cgst_total_fieldblock}
+	{BEGIN sgst_total_fieldblock}
+<tr class="{$fielddispclass_sgst_total}" data-fieldname="sgst_total">
+	<td class="rnr-label">
+		{BEGIN sgst_total_label}{$label tax_invoice sgst_total}{END sgst_total_label}
+	</td>
+	<td class="rnr-control style3">
+		{$sgst_total_editcontrol}&nbsp;
+	</td>
+</tr>
+{END sgst_total_fieldblock}
+	{BEGIN igst_total_fieldblock}
+<tr class="{$fielddispclass_igst_total}" data-fieldname="igst_total">
+	<td class="rnr-label">
+		{BEGIN igst_total_label}{$label tax_invoice igst_total}{END igst_total_label}
+	</td>
+	<td class="rnr-control style3">
+		{$igst_total_editcontrol}&nbsp;
+	</td>
+</tr>
+{END igst_total_fieldblock}
+	{BEGIN prod_1_gtotal_fieldblock}
+<tr class="{$fielddispclass_prod_1_gtotal}" data-fieldname="prod_1_gtotal">
+	<td class="rnr-label">
+		{BEGIN prod_1_gtotal_label}{$label tax_invoice prod_1_gtotal}{END prod_1_gtotal_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_1_gtotal_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_1_gtotal_fieldblock}
+	{BEGIN prod_2_gtotal_fieldblock}
+<tr class="{$fielddispclass_prod_2_gtotal}" data-fieldname="prod_2_gtotal">
+	<td class="rnr-label">
+		{BEGIN prod_2_gtotal_label}{$label tax_invoice prod_2_gtotal}{END prod_2_gtotal_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_2_gtotal_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_2_gtotal_fieldblock}
+	{BEGIN prod_3_gtotal_fieldblock}
+<tr class="{$fielddispclass_prod_3_gtotal}" data-fieldname="prod_3_gtotal">
+	<td class="rnr-label">
+		{BEGIN prod_3_gtotal_label}{$label tax_invoice prod_3_gtotal}{END prod_3_gtotal_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_3_gtotal_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_3_gtotal_fieldblock}
+	{BEGIN prod_4_gtotal_fieldblock}
+<tr class="{$fielddispclass_prod_4_gtotal}" data-fieldname="prod_4_gtotal">
+	<td class="rnr-label">
+		{BEGIN prod_4_gtotal_label}{$label tax_invoice prod_4_gtotal}{END prod_4_gtotal_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_4_gtotal_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_4_gtotal_fieldblock}
+	{BEGIN prod_5_gtotal_fieldblock}
+<tr class="{$fielddispclass_prod_5_gtotal}" data-fieldname="prod_5_gtotal">
+	<td class="rnr-label">
+		{BEGIN prod_5_gtotal_label}{$label tax_invoice prod_5_gtotal}{END prod_5_gtotal_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_5_gtotal_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_5_gtotal_fieldblock}
+	{BEGIN prod_6_gtotal_fieldblock}
+<tr class="{$fielddispclass_prod_6_gtotal}" data-fieldname="prod_6_gtotal">
+	<td class="rnr-label">
+		{BEGIN prod_6_gtotal_label}{$label tax_invoice prod_6_gtotal}{END prod_6_gtotal_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_6_gtotal_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_6_gtotal_fieldblock}
+	{BEGIN prod_7_gtotal_fieldblock}
+<tr class="{$fielddispclass_prod_7_gtotal}" data-fieldname="prod_7_gtotal">
+	<td class="rnr-label">
+		{BEGIN prod_7_gtotal_label}{$label tax_invoice prod_7_gtotal}{END prod_7_gtotal_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_7_gtotal_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_7_gtotal_fieldblock}
+	{BEGIN prod_8_gtotal_fieldblock}
+<tr class="{$fielddispclass_prod_8_gtotal}" data-fieldname="prod_8_gtotal">
+	<td class="rnr-label">
+		{BEGIN prod_8_gtotal_label}{$label tax_invoice prod_8_gtotal}{END prod_8_gtotal_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_8_gtotal_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_8_gtotal_fieldblock}
+	{BEGIN grand_grand_total_fieldblock}
+<tr class="{$fielddispclass_grand_grand_total}" data-fieldname="grand_grand_total">
+	<td class="rnr-label">
+		{BEGIN grand_grand_total_label}{$label tax_invoice grand_grand_total}{END grand_grand_total_label}
+	</td>
+	<td class="rnr-control style3">
+		{$grand_grand_total_editcontrol}&nbsp;
+	</td>
+</tr>
+{END grand_grand_total_fieldblock}
+	{BEGIN total_gst_fieldblock}
+<tr class="{$fielddispclass_total_gst}" data-fieldname="total_gst">
+	<td class="rnr-label">
+		{BEGIN total_gst_label}{$label tax_invoice total_gst}{END total_gst_label}
+	</td>
+	<td class="rnr-control style3">
+		{$total_gst_editcontrol}&nbsp;
+	</td>
+</tr>
+{END total_gst_fieldblock}
+	{BEGIN transporter_fieldblock}
+<tr class="{$fielddispclass_transporter}" data-fieldname="transporter">
+	<td class="rnr-label">
+		{BEGIN transporter_label}{$label tax_invoice transporter}{END transporter_label}
+	</td>
+	<td class="rnr-control style3">
+		{$transporter_editcontrol}&nbsp;
+	</td>
+</tr>
+{END transporter_fieldblock}
+	{BEGIN vehicle_no_fieldblock}
+<tr class="{$fielddispclass_vehicle_no}" data-fieldname="vehicle_no">
+	<td class="rnr-label">
+		{BEGIN vehicle_no_label}{$label tax_invoice vehicle_no}{END vehicle_no_label}
+	</td>
+	<td class="rnr-control style3">
+		{$vehicle_no_editcontrol}&nbsp;
+	</td>
+</tr>
+{END vehicle_no_fieldblock}
+	{BEGIN state_code_fieldblock}
+<tr class="{$fielddispclass_state_code}" data-fieldname="state_code">
+	<td class="rnr-label">
+		{BEGIN state_code_label}{$label tax_invoice state_code}{END state_code_label}
+	</td>
+	<td class="rnr-control style3">
+		{$state_code_editcontrol}&nbsp;
+	</td>
+</tr>
+{END state_code_fieldblock}
+</table></div>
+
+
+{BEGIN addbuttons}
+<div  class="rnr-brickcontents style2 rnr-b-addbuttons {$brickclass_addbuttons}">{BEGIN save_button}
+<a href="#" class="rnr-button main" id="saveButton{$id}">Save</a>
+{END save_button}
+{BEGIN reset_button}
+<a href="#" class="rnr-button" id="resetButton{$id}">Reset</a>
+{END reset_button}
+{BEGIN cancel_button}
+<a href="#" class="rnr-button" id="cancelButton{$id}">Cancel</a>
+{END cancel_button}
+{BEGIN back_button}
+<a href="#" class="rnr-button" id="backButton{$id}">Back to list</a>
+{END back_button}
+{BEGIN backToMenu_button}
+<a href="#" class="rnr-button" id="backToMenuButton{$id}">Back to menu</a>
+{END backToMenu_button}</div>{END addbuttons}
+
+
+</div>
+{END container_fields}
+
+</div>
+
+
+</div>
+{END container_add}
+
+</div>
+
+
+
+</div>
+{END container_all}
+
+
+		</div>
+		<div class="rnr-middle">
+			<div class="rnr-left {$blockclass_left}">
+				
+			</div>
+			<div class="rnr-center {$blockclass_center}">
+				
+			</div>
+			<div class="rnr-right {$blockclass_right}">
+				
+			</div>
+		</div>
+		<div class="rnr-bottom {$blockclass_bottom}">
+			<!--%%bottom%%-->
+		</div>
+	</div>
+		
+		{$footer}
+	{END body}
+	</body>
+</html>

@@ -1,0 +1,863 @@
+<!doctype html>
+<html  {$html_attrs}>
+	<head>
+		<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+		<title>{$pagetitle}</title>
+
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link REL="stylesheet" href="styles/default.css" type="text/css">
+		{BEGIN rtlCSS}
+		<link REL="stylesheet" href="styles/defaultRTL.css" type="text/css">
+		{END rtlCSS}
+		{BEGIN styleCSSFiles}
+		<link REL="stylesheet" href="{$stylepath}" type="text/css">
+		{END styleCSSFiles}
+		{BEGIN pageCSSFiles}
+		<link REL="stylesheet" href="{$pagestylepath}" type="text/css">
+		{END pageCSSFiles}
+	</head>
+	
+	<body class="{$stylename} function-search" {$bodyattrs}>
+	{BEGIN body}
+		{$header}
+	<div class="rnr-page">
+		<div class="rnr-top {$blockclass_top}">
+			
+
+{BEGIN container_search}
+<div class="rnr-c rnr-cv rnr-c-search">
+
+{BEGIN searchheader}
+<div  class="rnr-brickcontents style2 rnr-b-srchheader {$brickclass_srchheader}"><span>	<h1>{$pagetitlelabel dc search}</h1>
+</span></div>{END searchheader}
+
+
+{BEGIN conditions_block}
+<div  class="rnr-brickcontents style1 rnr-b-srchconditions {$brickclass_srchconditions}">	<center>
+	<span class=fieldname>Criteria:&nbsp;</span>	
+	<input type="radio" class="rnr-radio-button" name="srchType{$id}" {$all_checkbox}><label for="all_checkbox"> All conditions</label>
+	&nbsp;&nbsp;&nbsp;
+	<input type="radio" class="rnr-radio-button" name="srchType{$id}" {$any_checkbox}><label for="any_checkbox"> Any condition</label>
+	</center></div>{END conditions_block}
+
+
+
+<div  class="rnr-brickcontents style1 rnr-b-wrapper {$wrapperclass_fields} rnr-wrapper rnr-cbw-fields">
+
+{BEGIN container_fields}
+<div class="rnr-c rnr-cv rnr-c-fields">
+
+
+<div  class="rnr-brickcontents style1 rnr-b-srchfields {$brickclass_srchfields}"><table class="fieldGrid">
+	<tr>
+		<td>&nbsp;</td>
+		<td>NOT</td>
+		<td colspan=3>&nbsp; </td>
+	</tr>
+	<tr class="{$fielddispclass_id}">
+	{BEGIN id_fieldblock}		
+	<td>
+		{$label dc id}
+	</td>
+	<td>
+		<input type="checkbox" {$id_notbox}>
+	</td>
+	<td>
+		{$searchtype_id}
+	</td>
+	<td>
+		{$id_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$id_editcontrol1}&nbsp;
+	</td>
+{END id_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_dc_no}">
+	{BEGIN dc_no_fieldblock}		
+	<td>
+		{$label dc dc_no}
+	</td>
+	<td>
+		<input type="checkbox" {$dc_no_notbox}>
+	</td>
+	<td>
+		{$searchtype_dc_no}
+	</td>
+	<td>
+		{$dc_no_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$dc_no_editcontrol1}&nbsp;
+	</td>
+{END dc_no_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_date}">
+	{BEGIN date_fieldblock}		
+	<td>
+		{$label dc date}
+	</td>
+	<td>
+		<input type="checkbox" {$date_notbox}>
+	</td>
+	<td>
+		{$searchtype_date}
+	</td>
+	<td>
+		{$date_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$date_editcontrol1}&nbsp;
+	</td>
+{END date_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_party_name}">
+	{BEGIN party_name_fieldblock}		
+	<td>
+		{$label dc party_name}
+	</td>
+	<td>
+		<input type="checkbox" {$party_name_notbox}>
+	</td>
+	<td>
+		{$searchtype_party_name}
+	</td>
+	<td>
+		{$party_name_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$party_name_editcontrol1}&nbsp;
+	</td>
+{END party_name_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_party_address}">
+	{BEGIN party_address_fieldblock}		
+	<td>
+		{$label dc party_address}
+	</td>
+	<td>
+		<input type="checkbox" {$party_address_notbox}>
+	</td>
+	<td>
+		{$searchtype_party_address}
+	</td>
+	<td>
+		{$party_address_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$party_address_editcontrol1}&nbsp;
+	</td>
+{END party_address_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_your_order_no}">
+	{BEGIN your_order_no_fieldblock}		
+	<td>
+		{$label dc your_order_no}
+	</td>
+	<td>
+		<input type="checkbox" {$your_order_no_notbox}>
+	</td>
+	<td>
+		{$searchtype_your_order_no}
+	</td>
+	<td>
+		{$your_order_no_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$your_order_no_editcontrol1}&nbsp;
+	</td>
+{END your_order_no_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_order_date}">
+	{BEGIN order_date_fieldblock}		
+	<td>
+		{$label dc order_date}
+	</td>
+	<td>
+		<input type="checkbox" {$order_date_notbox}>
+	</td>
+	<td>
+		{$searchtype_order_date}
+	</td>
+	<td>
+		{$order_date_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$order_date_editcontrol1}&nbsp;
+	</td>
+{END order_date_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_1}">
+	{BEGIN prod_1_fieldblock}		
+	<td>
+		{$label dc prod_1}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_1_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_1}
+	</td>
+	<td>
+		{$prod_1_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_1_editcontrol1}&nbsp;
+	</td>
+{END prod_1_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_2}">
+	{BEGIN prod_2_fieldblock}		
+	<td>
+		{$label dc prod_2}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_2_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_2}
+	</td>
+	<td>
+		{$prod_2_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_2_editcontrol1}&nbsp;
+	</td>
+{END prod_2_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_3}">
+	{BEGIN prod_3_fieldblock}		
+	<td>
+		{$label dc prod_3}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_3_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_3}
+	</td>
+	<td>
+		{$prod_3_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_3_editcontrol1}&nbsp;
+	</td>
+{END prod_3_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_4}">
+	{BEGIN prod_4_fieldblock}		
+	<td>
+		{$label dc prod_4}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_4_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_4}
+	</td>
+	<td>
+		{$prod_4_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_4_editcontrol1}&nbsp;
+	</td>
+{END prod_4_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_5}">
+	{BEGIN prod_5_fieldblock}		
+	<td>
+		{$label dc prod_5}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_5_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_5}
+	</td>
+	<td>
+		{$prod_5_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_5_editcontrol1}&nbsp;
+	</td>
+{END prod_5_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_6}">
+	{BEGIN prod_6_fieldblock}		
+	<td>
+		{$label dc prod_6}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_6_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_6}
+	</td>
+	<td>
+		{$prod_6_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_6_editcontrol1}&nbsp;
+	</td>
+{END prod_6_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_7}">
+	{BEGIN prod_7_fieldblock}		
+	<td>
+		{$label dc prod_7}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_7_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_7}
+	</td>
+	<td>
+		{$prod_7_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_7_editcontrol1}&nbsp;
+	</td>
+{END prod_7_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_8}">
+	{BEGIN prod_8_fieldblock}		
+	<td>
+		{$label dc prod_8}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_8_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_8}
+	</td>
+	<td>
+		{$prod_8_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_8_editcontrol1}&nbsp;
+	</td>
+{END prod_8_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_9}">
+	{BEGIN prod_9_fieldblock}		
+	<td>
+		{$label dc prod_9}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_9_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_9}
+	</td>
+	<td>
+		{$prod_9_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_9_editcontrol1}&nbsp;
+	</td>
+{END prod_9_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_10}">
+	{BEGIN prod_10_fieldblock}		
+	<td>
+		{$label dc prod_10}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_10_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_10}
+	</td>
+	<td>
+		{$prod_10_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_10_editcontrol1}&nbsp;
+	</td>
+{END prod_10_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_1_qty}">
+	{BEGIN prod_1_qty_fieldblock}		
+	<td>
+		{$label dc prod_1_qty}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_1_qty_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_1_qty}
+	</td>
+	<td>
+		{$prod_1_qty_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_1_qty_editcontrol1}&nbsp;
+	</td>
+{END prod_1_qty_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_2_qty}">
+	{BEGIN prod_2_qty_fieldblock}		
+	<td>
+		{$label dc prod_2_qty}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_2_qty_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_2_qty}
+	</td>
+	<td>
+		{$prod_2_qty_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_2_qty_editcontrol1}&nbsp;
+	</td>
+{END prod_2_qty_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_3_qty}">
+	{BEGIN prod_3_qty_fieldblock}		
+	<td>
+		{$label dc prod_3_qty}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_3_qty_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_3_qty}
+	</td>
+	<td>
+		{$prod_3_qty_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_3_qty_editcontrol1}&nbsp;
+	</td>
+{END prod_3_qty_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_4_qty}">
+	{BEGIN prod_4_qty_fieldblock}		
+	<td>
+		{$label dc prod_4_qty}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_4_qty_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_4_qty}
+	</td>
+	<td>
+		{$prod_4_qty_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_4_qty_editcontrol1}&nbsp;
+	</td>
+{END prod_4_qty_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_5_qty}">
+	{BEGIN prod_5_qty_fieldblock}		
+	<td>
+		{$label dc prod_5_qty}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_5_qty_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_5_qty}
+	</td>
+	<td>
+		{$prod_5_qty_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_5_qty_editcontrol1}&nbsp;
+	</td>
+{END prod_5_qty_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_6_qty}">
+	{BEGIN prod_6_qty_fieldblock}		
+	<td>
+		{$label dc prod_6_qty}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_6_qty_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_6_qty}
+	</td>
+	<td>
+		{$prod_6_qty_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_6_qty_editcontrol1}&nbsp;
+	</td>
+{END prod_6_qty_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_7_qty}">
+	{BEGIN prod_7_qty_fieldblock}		
+	<td>
+		{$label dc prod_7_qty}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_7_qty_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_7_qty}
+	</td>
+	<td>
+		{$prod_7_qty_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_7_qty_editcontrol1}&nbsp;
+	</td>
+{END prod_7_qty_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_8_qty}">
+	{BEGIN prod_8_qty_fieldblock}		
+	<td>
+		{$label dc prod_8_qty}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_8_qty_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_8_qty}
+	</td>
+	<td>
+		{$prod_8_qty_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_8_qty_editcontrol1}&nbsp;
+	</td>
+{END prod_8_qty_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_9_qty}">
+	{BEGIN prod_9_qty_fieldblock}		
+	<td>
+		{$label dc prod_9_qty}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_9_qty_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_9_qty}
+	</td>
+	<td>
+		{$prod_9_qty_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_9_qty_editcontrol1}&nbsp;
+	</td>
+{END prod_9_qty_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_10_qty}">
+	{BEGIN prod_10_qty_fieldblock}		
+	<td>
+		{$label dc prod_10_qty}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_10_qty_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_10_qty}
+	</td>
+	<td>
+		{$prod_10_qty_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_10_qty_editcontrol1}&nbsp;
+	</td>
+{END prod_10_qty_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_1_utp}">
+	{BEGIN prod_1_utp_fieldblock}		
+	<td>
+		{$label dc prod_1_utp}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_1_utp_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_1_utp}
+	</td>
+	<td>
+		{$prod_1_utp_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_1_utp_editcontrol1}&nbsp;
+	</td>
+{END prod_1_utp_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_2_utp}">
+	{BEGIN prod_2_utp_fieldblock}		
+	<td>
+		{$label dc prod_2_utp}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_2_utp_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_2_utp}
+	</td>
+	<td>
+		{$prod_2_utp_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_2_utp_editcontrol1}&nbsp;
+	</td>
+{END prod_2_utp_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_3_utp}">
+	{BEGIN prod_3_utp_fieldblock}		
+	<td>
+		{$label dc prod_3_utp}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_3_utp_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_3_utp}
+	</td>
+	<td>
+		{$prod_3_utp_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_3_utp_editcontrol1}&nbsp;
+	</td>
+{END prod_3_utp_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_4_utp}">
+	{BEGIN prod_4_utp_fieldblock}		
+	<td>
+		{$label dc prod_4_utp}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_4_utp_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_4_utp}
+	</td>
+	<td>
+		{$prod_4_utp_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_4_utp_editcontrol1}&nbsp;
+	</td>
+{END prod_4_utp_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_5_utp}">
+	{BEGIN prod_5_utp_fieldblock}		
+	<td>
+		{$label dc prod_5_utp}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_5_utp_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_5_utp}
+	</td>
+	<td>
+		{$prod_5_utp_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_5_utp_editcontrol1}&nbsp;
+	</td>
+{END prod_5_utp_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_6_utp}">
+	{BEGIN prod_6_utp_fieldblock}		
+	<td>
+		{$label dc prod_6_utp}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_6_utp_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_6_utp}
+	</td>
+	<td>
+		{$prod_6_utp_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_6_utp_editcontrol1}&nbsp;
+	</td>
+{END prod_6_utp_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_7_utp}">
+	{BEGIN prod_7_utp_fieldblock}		
+	<td>
+		{$label dc prod_7_utp}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_7_utp_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_7_utp}
+	</td>
+	<td>
+		{$prod_7_utp_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_7_utp_editcontrol1}&nbsp;
+	</td>
+{END prod_7_utp_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_8_utp}">
+	{BEGIN prod_8_utp_fieldblock}		
+	<td>
+		{$label dc prod_8_utp}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_8_utp_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_8_utp}
+	</td>
+	<td>
+		{$prod_8_utp_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_8_utp_editcontrol1}&nbsp;
+	</td>
+{END prod_8_utp_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_9_utp}">
+	{BEGIN prod_9_utp_fieldblock}		
+	<td>
+		{$label dc prod_9_utp}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_9_utp_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_9_utp}
+	</td>
+	<td>
+		{$prod_9_utp_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_9_utp_editcontrol1}&nbsp;
+	</td>
+{END prod_9_utp_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_prod_10_utp}">
+	{BEGIN prod_10_utp_fieldblock}		
+	<td>
+		{$label dc prod_10_utp}
+	</td>
+	<td>
+		<input type="checkbox" {$prod_10_utp_notbox}>
+	</td>
+	<td>
+		{$searchtype_prod_10_utp}
+	</td>
+	<td>
+		{$prod_10_utp_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$prod_10_utp_editcontrol1}&nbsp;
+	</td>
+{END prod_10_utp_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_Site}">
+	{BEGIN Site_fieldblock}		
+	<td>
+		{$label dc Site}
+	</td>
+	<td>
+		<input type="checkbox" {$Site_notbox}>
+	</td>
+	<td>
+		{$searchtype_Site}
+	</td>
+	<td>
+		{$Site_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$Site_editcontrol1}&nbsp;
+	</td>
+{END Site_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_gstin_no}">
+	{BEGIN gstin_no_fieldblock}		
+	<td>
+		{$label dc gstin_no}
+	</td>
+	<td>
+		<input type="checkbox" {$gstin_no_notbox}>
+	</td>
+	<td>
+		{$searchtype_gstin_no}
+	</td>
+	<td>
+		{$gstin_no_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$gstin_no_editcontrol1}&nbsp;
+	</td>
+{END gstin_no_fieldblock}
+	</tr>
+	<tr class="{$fielddispclass_transporter}">
+	{BEGIN transporter_fieldblock}		
+	<td>
+		{$label dc transporter}
+	</td>
+	<td>
+		<input type="checkbox" {$transporter_notbox}>
+	</td>
+	<td>
+		{$searchtype_transporter}
+	</td>
+	<td>
+		{$transporter_editcontrol}&nbsp;
+	</td>
+	<td>
+		{$transporter_editcontrol1}&nbsp;
+	</td>
+{END transporter_fieldblock}
+	</tr>
+
+</table></div>
+
+
+{BEGIN searchbuttons}
+<div  class="rnr-brickcontents style2 rnr-b-srchbuttons {$brickclass_srchbuttons}">{BEGIN search_button}
+<a href="#" class="rnr-button main" {$searchbutton_attrs}>Search</a>
+{END search_button} 
+{BEGIN reset_button}
+<a href="#" class="rnr-button" {$resetbutton_attrs}>Reset</a>
+{END reset_button}
+{BEGIN back_button}
+<a href="#" class="rnr-button" {$backbutton_attrs}>Back to list</a>
+{END back_button}</div>{END searchbuttons}
+
+
+</div>
+{END container_fields}
+
+</div>
+
+
+</div>
+{END container_search}
+
+
+		</div>
+		<div class="rnr-middle">
+			<div class="rnr-left {$blockclass_left}">
+				
+			</div>
+			<div class="rnr-center {$blockclass_center}">
+				
+			</div>
+			<div class="rnr-right {$blockclass_right}">
+				
+			</div>
+		</div>
+		<div class="rnr-bottom {$blockclass_bottom}">
+			<!--%%bottom%%-->
+		</div>
+	</div>
+		
+		{$footer}
+	{END body}
+	</body>
+</html>
