@@ -10,9 +10,9 @@ class FilterIntervalSlider extends FilterControl
 	protected $minKnobValue;	
 	protected $maxKnobValue;
 	
-	public function FilterIntervalSlider($fName, $pageObject, $id, $viewControls)
+	public function __construct($fName, $pageObject, $id, $viewControls)
 	{
-		parent::FilterControl($fName, $pageObject, $id, $viewControls);
+		parent::__construct($fName, $pageObject, $id, $viewControls);
 	
 		$this->filterFormat = FF_INTERVAL_SLIDER;
 	

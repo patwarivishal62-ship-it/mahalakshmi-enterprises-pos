@@ -80,7 +80,7 @@ class SearchPanel
 	 * @param array $params
 	 * @return SearchPanel
 	 */
-	function SearchPanel(&$params)
+	function __construct(&$params)
 	{
 		// copy properties to object
 		RunnerApply($this, $params);

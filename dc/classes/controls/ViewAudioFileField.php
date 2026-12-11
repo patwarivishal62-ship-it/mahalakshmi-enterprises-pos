@@ -2,7 +2,7 @@
 include_once getabspath("classes/controls/ViewFileField.php");
 class ViewAudioFileField extends ViewFileField
 {
-	public function showDBValue(&$data, $keylink)
+	public function showDBValue(&$data, $keylink = "")
 	{
 		$value = "";
 		$fileName = $data[$this->field];

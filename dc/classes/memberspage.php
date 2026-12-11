@@ -36,10 +36,10 @@ class MembersPage extends ListPage_Simple
 	 * @param array $params
 	 * @return MembersPage
 	 */
-	function MembersPage(&$params) 
+	function __construct(&$params) 
 	{
 		// call parent
-		parent::ListPage_Simple($params);
+		parent::__construct($params);
 		
 			
 		$this->listAjax = false;

@@ -66,7 +66,7 @@ class FilterControl
 	public $parentFilterName = "";
 	
 	
-	public function FilterControl($fName, $pageObj, $id, $viewControls)
+	public function __construct($fName, $pageObj, $id, $viewControls)
 	{		
 		$this->id = $id;
 		$this->fName = $fName;

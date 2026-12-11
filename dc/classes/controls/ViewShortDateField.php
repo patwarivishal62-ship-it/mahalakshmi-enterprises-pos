@@ -1,7 +1,7 @@
 <?php
 class ViewShortDateField extends ViewControl
 {
-	public function showDBValue(&$data, $keylink)
+	public function showDBValue(&$data, $keylink = "")
 	{
 		return $this->getTextValue( $data );
 	}

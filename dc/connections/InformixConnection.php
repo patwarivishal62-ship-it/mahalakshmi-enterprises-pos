@@ -10,9 +10,9 @@ class InformixConnection extends Connection
 	protected $dbname;	 
 	
 	
-	function InformixConnection( $params )
+	function __construct( $params )
 	{
-		parent::Connection( $params );
+		parent::__construct( $params );
 	}
 	
 	/**

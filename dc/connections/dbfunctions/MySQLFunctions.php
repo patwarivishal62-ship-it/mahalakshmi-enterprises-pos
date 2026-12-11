@@ -8,9 +8,9 @@ class MySQLFunctions extends DBFunctions
 	protected $conn = null;
 	
 	
-	function MySQLFunctions( $leftWrapper, $rightWrapper, $extraParams )
+	function __construct( $leftWrapper, $rightWrapper, $extraParams )
 	{
-		parent::DBFunctions( $leftWrapper, $rightWrapper, $extraParams );
+		parent::__construct( $leftWrapper, $rightWrapper, $extraParams );
 		
 		$this->conn = $extraParams["conn"];	
 	}

@@ -94,10 +94,10 @@ class ListPage_Lookup extends ListPage_Embed
       *
       * @param array $params
       */
-	function ListPage_Lookup(&$params)
+	function __construct(&$params)
 	{
 		// call parent constructor. always at the first line!!!
-		parent::ListPage_Embed($params);
+		parent::__construct($params);
 		// init params
 		$this->initLookupParams();	
 		

@@ -1,7 +1,7 @@
 <?php
 class ViewDatabaseFileField extends ViewControl
 {
-	public function showDBValue(&$data, $keylink)
+	public function showDBValue(&$data, $keylink = "")
 	{
 		$value = "";
 		$fileNameF = $this->container->pSet->getFilenameField($this->field);

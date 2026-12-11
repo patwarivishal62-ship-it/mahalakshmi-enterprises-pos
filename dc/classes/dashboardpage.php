@@ -7,9 +7,9 @@ class DashboardPage extends RunnerPage
 	 * @constructor
 	 * @param &Array params
 	 */
-	function DashboardPage(&$params)
+	function __construct(&$params)
 	{
-		parent::RunnerPage($params);
+		parent::__construct($params);
 		
 		// Set language params, if have more than one language
 		$this->setLangParams();

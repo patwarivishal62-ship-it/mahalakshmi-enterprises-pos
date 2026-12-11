@@ -35,7 +35,7 @@ class Connection
 	public $SQLUpdateMode;
 	
 	
-	function Connection( $params )
+	function __construct( $params )
 	{
 		include_once getabspath("connections/QueryResult.php");
 		

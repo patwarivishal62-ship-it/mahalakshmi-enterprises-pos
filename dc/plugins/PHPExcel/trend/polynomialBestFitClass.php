@@ -149,7 +149,7 @@ class PHPExcel_Polynomial_Best_Fit extends PHPExcel_Best_Fit
 	}	//	function _polynomial_regression()
 
 
-	function __construct($order, $yValues, $xValues=array(), $const=True) {
+	function __construct($order, $yValues = array(), $xValues = array(), $const = True) {
 		if (parent::__construct($yValues, $xValues) !== False) {
 			if ($order < $this->_valueCount) {
 				$this->_bestFitType .= '_'.$order;

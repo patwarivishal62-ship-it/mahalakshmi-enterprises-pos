@@ -30,7 +30,7 @@ class FilterPanel
 	protected $viewControls;
 	
 	
-	public function FilterPanel(&$params)
+	public function __construct(&$params)
 	{
 		RunnerApply($this, $params);
 			

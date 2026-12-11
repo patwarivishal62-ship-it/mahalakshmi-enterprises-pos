@@ -15,7 +15,7 @@ class RunnerLdap
 	
 	var $ldap_useCustom = false;
 	
-	function RunnerLdap($aDomainName, $aServerIP, $useCustom)
+	function __construct($aDomainName, $aServerIP, $useCustom)
 	{
 		$this->ldap_domainName = $aDomainName;
 		$this->ldap_serverIP = $aServerIP;

@@ -4,9 +4,9 @@
  */
 class SearchPanelLookup extends SearchPanel {
 
-	function SearchPanelLookup(&$params) 
+	function __construct(&$params) 
 	{
-		parent::SearchPanel($params);
+		parent::__construct($params);
 	}
 	
 	function searchAssign()

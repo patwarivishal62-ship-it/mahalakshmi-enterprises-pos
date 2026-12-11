@@ -31,7 +31,7 @@ class ConnectionManager
 	/**
 	 * @constructor
 	 */
-	function ConnectionManager()
+	function __construct()
 	{
 		$this->_setConnectionsData();
 		$this->_setTablesConnectionIds();

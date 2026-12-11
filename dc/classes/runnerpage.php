@@ -675,7 +675,7 @@ class RunnerPage
 	public $format = "";
 
 
-	function RunnerPage(&$params)
+	function __construct(&$params)
 	{
 		global $locale_info, $cCharset, $page_layouts;
 		

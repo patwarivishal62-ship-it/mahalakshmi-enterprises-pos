@@ -1,7 +1,7 @@
 <?php
 class ViewHyperlinkField extends ViewControl
 {
-	public function showDBValue(&$data, $keylink)
+	public function showDBValue(&$data, $keylink = "")
 	{
 		if(!strlen($data[$this->field]))
 			return "";

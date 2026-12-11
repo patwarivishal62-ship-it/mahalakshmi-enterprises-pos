@@ -1,7 +1,7 @@
 <?php
 class ViewPercentField extends ViewControl
 {
-	public function showDBValue(&$data, $keylink)
+	public function showDBValue(&$data, $keylink = "")
 	{
 		if( $data[ $this->field ] == null || $data[ $this->field ] == "" )
 			return "";

@@ -1,7 +1,7 @@
 <?php
 class ViewTimeField extends ViewControl
 {
-	public function showDBValue(&$data, $keylink)
+	public function showDBValue(&$data, $keylink = "")
 	{	
 		$result = $this->getTextValue( $data );
 		

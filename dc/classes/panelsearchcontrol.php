@@ -62,7 +62,7 @@ class PanelSearchControl extends SearchControl
 	/**
 	 * @return String
 	 */
-	function getCtrlSearchTypeOptions($fName, $selOpt, $not, $flexible, $both = false) 
+	function getCtrlSearchTypeOptions($fName, $selOpt, $not, $flexible = false, $both = false) 
 	{	
 		if( !$flexible && ($selOpt == EMPTY_SEARCH || $selOpt == NOT_EMPTY) ) 
 			return $this->getControl($fName)->buildSearchOptions(array(EMPTY_SEARCH, NOT_EMPTY), $selOpt, $not, true);

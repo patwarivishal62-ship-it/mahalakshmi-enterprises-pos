@@ -2,9 +2,9 @@
 require_once getabspath('classes/controls/DateTimeControl.php');
 class TimeField extends DateTimeControl
 {
-	function TimeField($field, $pageObject, $id, $connection)
+	function __construct($field, $pageObject, $id, $connection)
 	{
-		parent::EditControl($field, $pageObject, $id, $connection);
+		parent::__construct($field, $pageObject, $id, $connection);
 		$this->format = EDIT_FORMAT_TIME;
 	}
 	
@@ -77,7 +77,7 @@ class TimeField extends DateTimeControl
 		//$SearchFor2 = $this->prepare_datetime_for_search($SearchFor2);
 		$SearchFor = prepare_for_db($this->field, $SearchFor, "time");
 		$SearchFor2 = prepare_for_db($this->field, $SearchFor2, "time");
-		return parent::SQLWhere($SearchFor, $strSearchOption, $SearchFor2, $etype, $isSuggest);
+		return parent::__construct($SearchFor, $strSearchOption, $SearchFor2, $etype, $isSuggest);
 	}
 }
 ?>

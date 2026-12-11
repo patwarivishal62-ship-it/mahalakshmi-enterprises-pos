@@ -27,9 +27,9 @@ class ViewPage extends RunnerPage
 	/**
 	 * @constructor
 	 */
-	function ViewPage(&$params)
+	function __construct(&$params)
 	{
-		parent::RunnerPage($params);
+		parent::__construct($params);
 		
 		$this->setKeysForJs();
 		

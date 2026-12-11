@@ -9,9 +9,9 @@ class ImportPage extends RunnerPage
 	public $audit = null;
 	
 	
-	function ImportPage(&$params)
+	function __construct(&$params)
 	{
-		parent::RunnerPage($params);
+		parent::__construct($params);
 		
 		$this->audit = GetAuditObject( $this->tName );
 		

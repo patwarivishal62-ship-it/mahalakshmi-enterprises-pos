@@ -20,7 +20,7 @@ class ViewDatabaseVideoField extends ViewControl
 		$this->AddCSSFile("include/video/theme/style.css");
 	}
 	
-	public function showDBValue(&$data, $keylink)
+	public function showDBValue(&$data, $keylink = "")
 	{
 		$value = "";
 		if (@$data[$this->field] != NULL && $this->container->pageType != PAGE_PRINT )

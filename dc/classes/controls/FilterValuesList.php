@@ -37,9 +37,9 @@ class FilterValuesList extends FilterControl
 	protected $hiddenExtraItemClassName = "filter-item-hidden";
 	
 	
-	public function FilterValuesList($fName, $pageObject, $id, $viewControls)
+	public function __construct($fName, $pageObject, $id, $viewControls)
 	{
-		parent::FilterControl($fName, $pageObject, $id, $viewControls);
+		parent::__construct($fName, $pageObject, $id, $viewControls);
 		
 		$this->filterFormat = FF_VALUE_LIST;
 		$this->separator = "~equals~";
@@ -374,7 +374,7 @@ class FilterValuesList extends FilterControl
 	 * @param Array parentFiltersData (optional)
 	 * @return Array
 	 */
-	protected function getFilterBlockStructure( $filterControl, $visibilityClass, $value, $parentFiltersData = array() )
+	protected function getFilterBlockStructure($filterControl, $visibilityClass = "", $value = "", $parentFiltersData = array() )
 	{
 		$sortValue = $value;
 		if( $this->useFormatedValueInSorting )

@@ -14,9 +14,9 @@ class ODBCConnection extends Connection
 	protected $ODBCPWD;
 	
 	
-	function ODBCConnection( $params )
+	function __construct( $params )
 	{
-		parent::Connection( $params );
+		parent::__construct( $params );
 	}
 	
 	/**

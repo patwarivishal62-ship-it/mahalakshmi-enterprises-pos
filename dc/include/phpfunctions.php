@@ -25,7 +25,7 @@ class facebookWrapper
 {
 	var $fbObj = null;
 
-	function facebookWrapper()
+	function __construct()
 	{
 		include_once('plugins/facebook/facebook.php');
 		$this->fbObj = new Facebook(array(
@@ -925,7 +925,15 @@ function runner_error_handler($errno, $errstr, $errfile, $errline)
 {
 	global $strLastSQL;
 	
-	if ($errno==2048 || $errno == 8)
+	if ($errno==2048 || $errno == 8 || $errno == 8192 || $errno == 16384)
+		return 0;
+	if ($errno == 2 && strpos($errstr, "Undefined array key") !== false)
+		return 0;
+	if ($errno == 2 && strpos($errstr, "Undefined variable") !== false)
+		return 0;
+	if ($errno == 2 && strpos($errstr, "Undefined property") !== false)
+		return 0;
+	if ($errno == 2 && strpos($errstr, "Trying to access array offset") !== false)
 		return 0;	
 	if($errno==8192)
 	{

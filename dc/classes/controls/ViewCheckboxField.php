@@ -1,7 +1,7 @@
 <?php
 class ViewCheckboxField extends ViewControl
 {
-	public function showDBValue(&$data, $keylink)
+	public function showDBValue(&$data, $keylink = "")
 	{		
 		$result = "<img src=\"";
 		$imgSrc = "images/check_";

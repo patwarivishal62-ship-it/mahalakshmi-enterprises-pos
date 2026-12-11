@@ -119,7 +119,7 @@ class SearchClause
 	
 	protected $dashboardSearchClause = null;
 	
-	function SearchClause(&$params)
+	function __construct(&$params)
 	{
 		global $strTableName;
 		$this->searchOptions["contains"] = array("option" => "Contains", "not" => false);

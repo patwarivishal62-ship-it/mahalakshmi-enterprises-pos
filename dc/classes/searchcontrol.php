@@ -26,7 +26,7 @@ class SearchControl
 	 */		
 	var $controlsContainer;
 		
-	function SearchControl($id, $tName = '', &$searchClauseObj, &$pageObj)
+	function __construct($id, $tName = '', &$searchClauseObj, &$pageObj)
 	{
 		$this->tName = $tName;
 		

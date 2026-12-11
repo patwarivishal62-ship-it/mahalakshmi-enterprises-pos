@@ -15,9 +15,9 @@ class ViewImageDownloadField extends ViewFileField
 	protected $thumbHeight;
 	
 	
-	function ViewImageDownloadField($field, $container, $pageobject)
+	function __construct($field, $container, $pageobject = null)
 	{
-		parent::ViewFileField($field, $container, $pageobject);
+		parent::__construct($field, $container, $pageobject);
 		
 		$this->showThumbnails = $container->pSet->showThumbnail( $this->field );
 		$this->setOfThumbnails = $container->pSet->showListOfThumbnails( $this->field );
@@ -54,7 +54,7 @@ class ViewImageDownloadField extends ViewFileField
 		$this->AddCSSFile("include/zoombox/zoombox.css");
 	}
 	
-	public function showDBValue(&$data, $keylink)
+	public function showDBValue(&$data, $keylink = "")
 	{
 		if($data[$this->field] == '')
 			return '';

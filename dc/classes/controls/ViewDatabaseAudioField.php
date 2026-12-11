@@ -1,7 +1,7 @@
 <?php
 class ViewDatabaseAudioField extends ViewControl
 {
-	public function showDBValue(&$data, $keylink)
+	public function showDBValue(&$data, $keylink = "")
 	{	
 		$value = "";
 		$title = "";

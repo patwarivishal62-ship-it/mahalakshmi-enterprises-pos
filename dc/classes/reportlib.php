@@ -43,7 +43,7 @@ class ReportField
 	 */	 
 	var $_connection;
 	
-	function ReportField($name, $interval, $alias, $table, $connection, $cipherer)
+	function __construct($name, $interval, $alias, $table, $connection, $cipherer)
 	{
 		$this->_name = $name;
 		$this->_interval = $interval;
@@ -175,7 +175,7 @@ class ReportField
 
 class ReportNumericField extends ReportField
 {
-	function ReportNumericField($name, $interval, $alias, $table, $connection, $cipherer)
+	function __construct($name, $interval, $alias, $table, $connection, $cipherer)
 	{
 		ReportField::ReportField($name, $interval, $alias, $table, $connection, $cipherer);
 	}
@@ -200,7 +200,7 @@ class ReportNumericField extends ReportField
 		}
 	}
 	
-	function getFieldName($fieldValue, $data)
+	function getFieldName($fieldValue, $data = null)
 	{
 		$value = $data[$this->_recordBasedRequest ? $this->_name : $this->_sqlname];
 		if($value == null)
@@ -250,7 +250,7 @@ class ReportNumericField extends ReportField
 
 class ReportCharField extends ReportField
 {
-	function ReportCharField($name, $interval, $alias, $table, $connection, $cipherer)
+	function __construct($name, $interval, $alias, $table, $connection, $cipherer)
 	{
 		ReportField::ReportField($name, $interval, $alias, $table, $connection, $cipherer);
 	}
@@ -278,7 +278,7 @@ class ReportCharField extends ReportField
 		}
 	}
 	
-	function getFieldName($fieldValue, $data)
+	function getFieldName($fieldValue, $data = null)
 	{
 		$value = $data[$this->_recordBasedRequest ? $this->_name : $this->_sqlname];
 		if($value == null)
@@ -350,7 +350,7 @@ class ReportCharField extends ReportField
 
 class ReportDateField extends ReportField
 {
-	function ReportDateField($name, $interval, $alias, $table, $connection, $cipherer)
+	function __construct($name, $interval, $alias, $table, $connection, $cipherer)
 	{
 		ReportField::ReportField($name, $interval, $alias, $table, $connection, $cipherer);
 	}
@@ -422,7 +422,7 @@ class ReportDateField extends ReportField
 		return $grp;
 	}
 	
-	function getSelectSql($hasGrouping)
+	function getSelectSql($hasGrouping = false)
 	{
 		$fname = $this->_oldAlgorithm ? RunnerPage::_getFieldSQLDecrypt($this->_name, $this->_connection, $this->pSet, $this->cipherer) : cached_ffn($this->_name, true);
 		if($this->_interval == 0)
@@ -518,7 +518,7 @@ class ReportDateField extends ReportField
 		return $ret ? '('.$ret.')' : '';
 	}
 	
-	function getFieldName($fieldValue, $data)
+	function getFieldName($fieldValue, $data = null)
 	{
 		global $locale_info;
 		
@@ -882,7 +882,7 @@ class SQLStatement
 	var $searchWhereClause = "";
 	var $searchHavingClause = "";
 	
-	function SQLStatement($sql, $order, $groupsTotal, $connection, &$params, $searchWhereClause, $searchHavingClause, $cipherer)
+	function __construct($sql, $order, $groupsTotal, $connection, &$params, $searchWhereClause, $searchHavingClause, $cipherer)
 	{
 		// copy properties to object
 		RunnerApply($this, $params);	
@@ -1360,7 +1360,7 @@ class Summarable
 	
 	var $cipherer = null;
 	
-    function Summarable(&$params)
+    function __construct(&$params)
     {
     	RunnerApply($this, $params);
 		Summarable::init();
@@ -1639,7 +1639,7 @@ class ReportGroups extends Summarable
 	// table fields list
 	var $fieldsArr = array();
 	
-	function ReportGroups(&$sql, $connection, $groupsTotal, &$params)
+	function __construct(&$sql, $connection, $groupsTotal, &$params)
 	{
 		// copy properties to object
 		RunnerApply($this, $params);
@@ -1843,7 +1843,7 @@ class ReportLogic extends Summarable
 	var $pageObject = null;
 	var $pSet = null;
 	
-    function ReportLogic($sql, $order, $connection, $groupsTotal, $groupsPerPage, &$params, $searchWhereClause, $searchHavingClause, $pageObject = null)
+    function __construct($sql, $order, $connection, $groupsTotal, $groupsPerPage, &$params, $searchWhereClause, $searchHavingClause, $pageObject = null)
     {
     	RunnerApply($this, $params);
 		Summarable::Summarable($params);
@@ -2305,7 +2305,7 @@ class Report extends ReportLogic
 	// table fields list
 	var $fieldsArr = array();
 	
-    function Report($sql, $order, $connection, $groupsTotal, $groupsPerPage, &$params, $searchWhereClause, $searchHavingClause, $pageObject = null)
+    function __construct($sql, $order, $connection, $groupsTotal, $groupsPerPage, &$params, $searchWhereClause, $searchHavingClause, $pageObject = null)
     {
     	// copy properties to object
 		RunnerApply($this, $params);

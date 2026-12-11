@@ -11,7 +11,7 @@ class DBInfo
 	protected $connectionObj;
 	
 	
-	function DBInfo( $connObj )
+	function __construct( $connObj )
 	{
 		$this->connectionObj = $connObj;
 	}

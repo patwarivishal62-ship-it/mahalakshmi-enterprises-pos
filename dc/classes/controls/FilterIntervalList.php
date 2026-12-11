@@ -9,9 +9,9 @@ class FilterIntervalList extends FilterControl
 	protected $showWithNoRecords = false;
 	
 		
-	public function FilterIntervalList($fName, $pageObject, $id, $viewControls)
+	public function __construct($fName, $pageObject, $id, $viewControls)
 	{
-		parent::FilterControl($fName, $pageObject, $id, $viewControls);
+		parent::__construct($fName, $pageObject, $id, $viewControls);
 
 		$this->separator = "~interval~";
 		$this->filterFormat = FF_INTERVAL_LIST;
@@ -305,7 +305,7 @@ class FilterIntervalList extends FilterControl
 	 * @param Array parentFiltersData (optional)	 
 	 * @return Array
 	 */
-	protected function getFilterBlockStructure( $filterControl, $visibilityClass, $value, $parentFiltersData = array() )
+	protected function getFilterBlockStructure($filterControl, $visibilityClass = "", $value = "", $parentFiltersData = array() )
 	{		
 		return array(
 			$this->gfName."_filter" => $filterControl, 

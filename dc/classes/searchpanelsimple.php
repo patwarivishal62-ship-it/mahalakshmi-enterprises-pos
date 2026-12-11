@@ -13,9 +13,9 @@ class SearchPanelSimple extends SearchPanel {
 	
 	var $searchOptions = array();
 	
-	function SearchPanelSimple(&$params) 
+	function __construct(&$params) 
 	{
-		parent::SearchPanel($params);
+		parent::__construct($params);
 		
 		$this->isDisplaySearchPanel = $this->pSet->showSearchPanel();
 		$this->isFlexibleSearch = $this->pSet->isFlexibleSearch();

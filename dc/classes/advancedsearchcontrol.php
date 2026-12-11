@@ -6,8 +6,8 @@
  */
 class AdvancedSearchControl extends SearchControl 
 {
-	function AdvancedSearchControl($id, $tName, &$searchClauseObj, &$pageObj) {
-		parent::SearchControl($id, $tName, $searchClauseObj, $pageObj);
+	function __construct($id, $tName = '', &$searchClauseObj, &$pageObj) {
+		parent::__construct($id, $tName, $searchClauseObj, $pageObj);
 		$this->getSrchPanelAttrs['ctrlTypeComboStatus'] = true;
 	}
 	

@@ -89,7 +89,7 @@ class Chart
 	protected $connection;
 	
 	
-	function Chart(&$ch_array, $param)
+	function __construct(&$ch_array, $param)
 	{
 		global $field_labels;
 		
@@ -1030,9 +1030,9 @@ class Chart_Bar extends Chart
 	var $_2d;
 	var $bar;
 	
-	function Chart_Bar(&$ch_array, $param)
+	function __construct(&$ch_array, $param)
 	{
-		parent::Chart($ch_array, $param);
+		parent::__construct($ch_array, $param);
 		$this->stacked=$param["stacked"];
 		$this->_2d=$param["2d"];
 		$this->bar=$param["bar"];
@@ -1195,9 +1195,9 @@ class Chart_Bar extends Chart
 class Chart_Line extends Chart
 {
 	var $type_line;
-	function Chart_Line(&$ch_array, $param)
+	function __construct(&$ch_array, $param)
 	{
-		parent::Chart($ch_array, $param);
+		parent::__construct($ch_array, $param);
 		$this->type_line=$param["type_line"];
 	}
 	
@@ -1298,9 +1298,9 @@ class Chart_Line extends Chart
 class Chart_Area extends Chart
 {
 	var $stacked;
-	function Chart_Area(&$ch_array, $param)
+	function __construct(&$ch_array, $param)
 	{
-		parent::Chart($ch_array, $param);
+		parent::__construct($ch_array, $param);
 		$this->stacked=$param["stacked"];
 	}
 	
@@ -1406,9 +1406,9 @@ class Chart_Pie extends Chart
 {
 	var $pie;
 	var $_2d;
-	function Chart_Pie(&$ch_array, $param)
+	function __construct(&$ch_array, $param)
 	{
-		parent::Chart($ch_array, $param);
+		parent::__construct($ch_array, $param);
 		$this->pie=$param["pie"];
 		$this->_2d=$param["2d"];
 	}
@@ -1499,9 +1499,9 @@ class Chart_Pie extends Chart
 }
 class Chart_Combined extends Chart
 {
-	function Chart_Combined(&$ch_array, $param)
+	function __construct(&$ch_array, $param)
 	{
-		parent::Chart($ch_array, $param);
+		parent::__construct($ch_array, $param);
 	}
 	function color_series($series)
 	{
@@ -1655,9 +1655,9 @@ class Chart_Funnel extends Chart
 	var $ftype;
 	var $inver;
 	
-	function Chart_Funnel(&$ch_array, $param)
+	function __construct(&$ch_array, $param)
 	{
-		parent::Chart($ch_array, $param);
+		parent::__construct($ch_array, $param);
 		$this->ftype=$param["funnel_type"]; 
 		$this->inver=$param["funnel_inv"]; 
 	}
@@ -1774,9 +1774,9 @@ class Chart_Bubble extends Chart
 	var $_2d;
 	var $oppos;
 	
-	function Chart_Bubble(&$ch_array, $param)
+	function __construct(&$ch_array, $param)
 	{
-		parent::Chart($ch_array, $param);
+		parent::__construct($ch_array, $param);
 		//$this->strLabel="";
 		$this->_2d=$param["2d"];
 		$this->oppos=$param["oppos"];
@@ -1914,9 +1914,9 @@ class Chart_Gauge extends Chart
 	var $scale_max;
 	var $major_interval;
 	var $minor_interval;
-	function Chart_Gauge(&$ch_array, $param)
+	function __construct(&$ch_array, $param)
 	{
-		parent::Chart($ch_array, $param);
+		parent::__construct($ch_array, $param);
 		$this->type_gauge=$param["type_gauge"];
 		$this->orientation=$param["orientation"];
 	}
@@ -2277,9 +2277,9 @@ class Chart_Ohlc extends Chart
 		$this->writeDetailsData();
 		echo "</anychart>"."\n";
 	}
-	function Chart_Ohlc(&$ch_array, $param)
+	function __construct(&$ch_array, $param)
 	{
-		parent::Chart($ch_array, $param);
+		parent::__construct($ch_array, $param);
 		$this->ohcl_type=$param["ohcl_type"];
 		$this->sleg="Series";
 	}

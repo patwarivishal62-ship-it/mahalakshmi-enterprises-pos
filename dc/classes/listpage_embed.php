@@ -25,12 +25,12 @@ class ListPage_Embed extends ListPage
 	 *
 	 * @param array $params
 	 */
-	function ListPage_Embed(&$params)
+	function __construct(&$params)
 	{
 		// copy properties to object
 		//RunnerApply($this, $params);
 		// call parent constructor
-		parent::ListPage($params);
+		parent::__construct($params);
 	}
 	/**
 	 * Add common html code for curent mode

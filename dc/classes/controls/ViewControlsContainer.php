@@ -53,7 +53,7 @@ class ViewControlsContainer
 	
 	var $searchHighlight = false;
 	
-	public function ViewControlsContainer($pSet, $pageType, $pageObject = null)
+	public function __construct($pSet, $pageType, $pageObject = null)
 	{
 		$this->pSet = $pSet;
 		$this->pageType = $pageType;

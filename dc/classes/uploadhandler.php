@@ -30,7 +30,7 @@ class UploadHandler
      */
     public $pSet = null;
 
-    function UploadHandler($options=null) {
+    function __construct($options=null) {
 		$this->formStamp = "";
 		$this->pageType = "";
 		$this->table = "";

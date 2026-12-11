@@ -21,9 +21,9 @@ class ChartPage extends RunnerPage
 	/**
 	 * @constructor
 	 */
-	function ChartPage(&$params = "")
+	function __construct(&$params = "")
 	{
-		parent::RunnerPage($params);
+		parent::__construct($params);
 		
 		$this->jsSettings['tableSettings'][ $this->tName ]['simpleSearchActive'] = $this->searchClauseObj->simpleSearchActive;
 	}

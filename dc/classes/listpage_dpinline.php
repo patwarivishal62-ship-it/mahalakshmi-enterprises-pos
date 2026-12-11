@@ -38,12 +38,12 @@ class ListPage_DPInline extends ListPage_Embed
 	 * Constructor, set initial params
 	 * @param array $params
 	 */
-	function ListPage_DPInline(&$params)
+	function __construct(&$params)
 	{
 		// copy properties to object
 		//RunnerApply($this, $params);
 		// call parent constructor
-		parent::ListPage_Embed($params);
+		parent::__construct($params);
 		
 		if(isMobile())
 			$this->pageSize = -1;

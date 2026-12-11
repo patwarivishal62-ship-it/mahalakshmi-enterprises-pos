@@ -26,7 +26,7 @@ class RunnerCipherer
 	protected $connection;
 	
 	
-	function RunnerCipherer($strTableName, $pSet = null)
+	function __construct($strTableName, $pSet = null)
 	{
 		$this->key = GetGlobalData("encryptionKey", 'emptykey');
 		$this->strTableName = $strTableName;

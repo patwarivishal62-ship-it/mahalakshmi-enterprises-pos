@@ -1,9 +1,9 @@
 <?php
 class FileFieldSingle extends EditControl
 {
-	function FileFieldSingle($field, $pageObject, $id, $connection)
+	function __construct($field, $pageObject, $id, $connection)
 	{
-		parent::EditControl($field, $pageObject, $id, $connection);
+		parent::__construct($field, $pageObject, $id, $connection);
 		$this->format = EDIT_FORMAT_FILE;
 	}
 	

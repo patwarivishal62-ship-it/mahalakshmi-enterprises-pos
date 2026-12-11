@@ -33,7 +33,7 @@ class AuditTrailTable
 	 */
 	protected $connection;
 	
-	function AuditTrailTable()
+	function __construct()
 	{
 		global $cman;
 		
@@ -376,7 +376,7 @@ class AuditTrailFile
 	var $params;
 	var $maxFieldLength = 300;
 	
-	function AuditTrailFile()
+	function __construct()
 	{
 		$userid="";
 		if(@$_SESSION["UserID"])

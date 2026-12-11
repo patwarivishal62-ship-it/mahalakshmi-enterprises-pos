@@ -84,9 +84,9 @@ class LookupField extends EditControl
 	protected $lookupConnection;
 	
 	
-	function LookupField($field, $pageObject, $id, $connection)
+	function __construct($field, $pageObject, $id, $connection)
 	{
-		parent::EditControl($field, $pageObject, $id, $connection);
+		parent::__construct($field, $pageObject, $id, $connection);
 		
 		$this->tName = $this->pageObject->tName;
 		if($this->pageObject->tableBasedSearchPanelAdded)
@@ -1032,7 +1032,7 @@ class LookupField extends EditControl
 	function SQLWhere( $SearchFor, $strSearchOption, $SearchFor2, $etype, $isSuggest )
 	{
 		if( $this->lookupType == LT_LISTOFVALUES )
-			return parent::SQLWhere($SearchFor, $strSearchOption, $SearchFor2, $etype, $isSuggest);
+			return parent::__construct($SearchFor, $strSearchOption, $SearchFor2, $etype, $isSuggest);
 			
 		$baseResult = $this->baseSQLWhere($strSearchOption);
 		if( $baseResult === false )

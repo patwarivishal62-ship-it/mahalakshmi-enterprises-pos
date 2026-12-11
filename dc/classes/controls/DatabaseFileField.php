@@ -1,9 +1,9 @@
 <?php
 class DatabaseFileField extends EditControl
 {
-	function DatabaseFileField($field, $pageObject, $id, $connection)
+	function __construct($field, $pageObject, $id, $connection)
 	{
-		parent::EditControl($field, $pageObject, $id, $connection);
+		parent::__construct($field, $pageObject, $id, $connection);
 		$this->format = $pageObject->pSetEdit->getEditFormat($field);
 	}
 	

@@ -1,7 +1,7 @@
 <?php
 class ViewCurrencyField extends ViewControl
 {
-	public function showDBValue(&$data, $keylink)
+	public function showDBValue(&$data, $keylink = "")
 	{
 		$result = str_format_currency($data[$this->field]);
 		

@@ -118,7 +118,7 @@ class ViewControl
 			return $this->container;
 	}
 	
-	public function ViewControl($field, $container, $pageObject = null)
+	public function __construct($field, $container, $pageObject = null)
 	{	
 		$this->useUTF8 = "utf-8" == "utf-8";
 		$this->field = $field;
@@ -837,7 +837,7 @@ class ViewControlTypes
 {
 	public $viewTypes = array();
 		
-	function ViewControlTypes() 
+	function __construct() 
 	{		
 		$this->viewTypes[FORMAT_NONE] = "";
 		$this->viewTypes[FORMAT_DATE_SHORT] = "ViewShortDateField";

@@ -4,9 +4,9 @@ class SearchPageDash extends SearchPage
 {	
 	public $tableSettings = array();
 	
-	function SearchPageDash(&$params)
+	function __construct(&$params)
 	{
-		parent::SearchPage($params);
+		parent::__construct($params);
 		
 		if ($this->mode == SEARCH_DASHBOARD)
 		{

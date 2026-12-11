@@ -5,9 +5,9 @@ class LookupTextField extends LookupField
 	var $localPSet;
 	var $linkAndDisplaySame = false;
 	
-	function LookupTextField($field, $pageObject, $id, $connection)
+	function __construct($field, $pageObject, $id, $connection)
 	{
-		parent::EditControl($field, $pageObject, $id, $connection);
+		parent::__construct($field, $pageObject, $id, $connection);
 		$this->format = EDIT_FORMAT_LOOKUP_WIZARD;
 		
 		$this->lookupPageType = $this->pageObject->pSetEdit->getPageTypeByFieldEditFormat($this->field, EDIT_FORMAT_LOOKUP_WIZARD);

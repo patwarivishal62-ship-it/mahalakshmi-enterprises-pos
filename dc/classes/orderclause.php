@@ -16,7 +16,7 @@ class OrderField
 	 */
 	var $userDefined = true;
 	
-	function OrderField($fieldIndex, $orderDirection = 'ASC', $userDefined = true)
+	function __construct($fieldIndex, $orderDirection = 'ASC', $userDefined = true)
 	{
 		$this->fieldIndex = $fieldIndex;
 		$this->orderDirection = $orderDirection == "a" || $orderDirection == "ASC" ? "ASC" : "DESC";
@@ -38,7 +38,7 @@ class OrderClause
 	var $listObject = null;
 	var $moveNext = true;
 	
-	function OrderClause($listObject)
+	function __construct($listObject)
 	{
 		$this->listObject = $listObject;
 	}

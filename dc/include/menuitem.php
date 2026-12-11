@@ -104,7 +104,7 @@ class MenuItem
 	 * @param obj $menuParent
 	 * @return MenuItem
 	 */
-	function MenuItem(&$menuItemInfo, &$menuNodes, &$menuParent, &$menuTableMap )
+	function __construct(&$menuItemInfo, &$menuNodes, &$menuParent, &$menuTableMap )
 	{	
 		global $pageObject;
 		global $menuNodesIndex;

@@ -32,9 +32,9 @@ class ReportPrintPage extends ReportPage
 	public $landscape = 0;
 	
 	
-	function ReportPrintPage(&$params) 
+	function __construct(&$params) 
 	{
-		parent::ReportPage($params);
+		parent::__construct($params);
 		
 		$this->crossTable = $this->pSet->isCrossTabReport() ? 1 : 0;
 		$this->jsSettings['tableSettings'][ $this->tName ]['reportType'] = $this->crossTable;

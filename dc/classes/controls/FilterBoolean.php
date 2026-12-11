@@ -1,9 +1,9 @@
 <?php
 class FilterBoolean extends FilterControl
 {
-	public function FilterBoolean($fName, $pageObject, $id, $viewControls)
+	public function __construct($fName, $pageObject, $id, $viewControls)
 	{
-		parent::FilterControl($fName, $pageObject, $id, $viewControls);
+		parent::__construct($fName, $pageObject, $id, $viewControls);
 		
 		$this->separator = "~checked~";
 		$this->filterFormat = FF_BOOLEAN;

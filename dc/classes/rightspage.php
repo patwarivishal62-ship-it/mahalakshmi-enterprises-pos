@@ -52,10 +52,10 @@ class RightsPage extends ListPage
 	 * @param array $params
 	 * @return RightsPage
 	 */
-	function RightsPage(&$params)
+	function __construct(&$params)
 	{
 		// copy properties to object
-		parent::RunnerPage($params);
+		parent::__construct($params);
 		
 		$this->permissionNames["A"] = true;
 		$this->permissionNames["D"] = true;

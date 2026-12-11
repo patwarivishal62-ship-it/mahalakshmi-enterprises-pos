@@ -15,7 +15,7 @@ class Button
 	
 	var $nextInd;
 	
-	function Button(&$params)
+	function __construct(&$params)
 	{
 		RunnerApply($this, $params);
 		

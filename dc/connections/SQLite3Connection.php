@@ -4,9 +4,9 @@ class SQLite3Connection extends Connection
 	protected $dbname;
 	
 	
-	function SQLite3Connection( $params )
+	function __construct( $params )
 	{
-		parent::Connection( $params );
+		parent::__construct( $params );
 	}
 	
 	/**

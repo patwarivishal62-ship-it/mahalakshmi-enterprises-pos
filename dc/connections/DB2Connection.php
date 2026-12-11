@@ -12,9 +12,9 @@ class DB2Connection extends Connection
 	protected $dbname;
 	
 	
-	function DB2Connection( $params )
+	function __construct( $params )
 	{
-		parent::Connection( $params );
+		parent::__construct( $params );
 	}
 	
 	/**

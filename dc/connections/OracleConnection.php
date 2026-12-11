@@ -8,9 +8,9 @@ class OracleConnection extends Connection
 	protected $sid;	 
 	
 	
-	function OracleConnection( $params )
+	function __construct( $params )
 	{
-		parent::Connection( $params );
+		parent::__construct( $params );
 	}
 
 	/**

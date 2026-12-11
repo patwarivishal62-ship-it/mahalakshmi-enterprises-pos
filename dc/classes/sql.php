@@ -6,7 +6,7 @@ class SQLEntity
 {
 	protected $connection = null;
 	
-	function SQLEntity(){}
+	function __construct(){}
 	function IsAggregationFunctionCall() 
 	{
 		return false;
@@ -41,7 +41,7 @@ class SQLEntity
 class SQLNonParsed extends SQLEntity
 {
 	var $m_sql;
-	function SQLNonParsed($proto)
+	function __construct($proto)
 	{
 		$this->m_sql = isset($proto["m_sql"]) ? $proto["m_sql"] : '';
 	}
@@ -71,7 +71,7 @@ class SQLField extends SQLEntity
 	protected $m_srcTableName;
 	
 	
-	function SQLField($proto)
+	function __construct($proto)
 	{
 		$this->m_strName = isset($proto["m_strName"]) ? $proto["m_strName"] : null;
 		$this->m_strTable = isset($proto["m_strTable"]) ? $proto["m_strTable"] : null;
@@ -128,7 +128,7 @@ class SQLFieldListItem extends SQLEntity
 	protected $m_srcTableName;
 	
 	
-	function SQLFieldListItem($proto)
+	function __construct($proto)
 	{
 		$this->m_expr = isset($proto["m_expr"]) ? $proto["m_expr"] : null;
 		$this->m_alias = isset($proto["m_alias"]) ? $proto["m_alias"] : null;
@@ -231,7 +231,7 @@ class SQLFromListItem extends SQLEntity
 	 */
 	protected $m_srcTableName;
 	
-	function SQLFromListItem($proto)
+	function __construct($proto)
 	{
 		$this->m_link = isset($proto["m_link"]) ? $proto["m_link"] : null;
 		$this->m_table = isset($proto["m_table"]) ? $proto["m_table"] : null;
@@ -330,7 +330,7 @@ class SQLJoinOn extends SQLEntity
 	var $m_field1;
 	var $m_field2;
       
-	function SQLJoinOn($proto)
+	function __construct($proto)
 	{
 		$this->m_field1 = isset($proto["m_field1"]) ? $proto["m_field1"] : null;
 		$this->m_field2 = isset($proto["m_field2"]) ? $proto["m_field2"] : null;
@@ -342,7 +342,7 @@ class SQLFunctionCall extends SQLEntity
 	var $m_functiontype;
 	var $m_strFunctionName;
 	var $m_arguments;
-	function SQLFunctionCall($proto)
+	function __construct($proto)
 	{
 		$this->m_functiontype = isset($proto["m_functiontype"]) ? $proto["m_functiontype"] : null;
 		$this->m_strFunctionName = isset($proto["m_strFunctionName"]) ? $proto["m_strFunctionName"] : null;
@@ -398,7 +398,7 @@ class SQLFunctionCall extends SQLEntity
 class SQLGroupByItem extends SQLEntity
 {
 	var $m_column;
-	function SQLGroupByItem($proto)
+	function __construct($proto)
 	{
 		$this->m_column = isset($proto["m_column"]) ? $proto["m_column"] : null;
 	}
@@ -433,7 +433,7 @@ class SQLLogicalExpr extends SQLEntity
 	var $query;
 	var $postSql;
 	
-	function SQLLogicalExpr($proto)
+	function __construct($proto)
 	{
 		$this->m_sql = isset($proto["m_sql"]) ? $proto["m_sql"] : null;
 		$this->m_uniontype = isset($proto["m_uniontype"]) ? $proto["m_uniontype"] : null;
@@ -567,7 +567,7 @@ class SQLOrderByItem extends SQLEntity
 	var $m_column;
 	var $m_bAsc;
 	var $m_nColumn;
-	function SQLOrderByItem($proto)
+	function __construct($proto)
 	{
 		$this->m_column = isset($proto["m_column"]) ? $proto["m_column"] : null;
 		$this->m_bAsc = isset($proto["m_bAsc"]) ? $proto["m_bAsc"] : null;
@@ -608,7 +608,7 @@ class SQLTable extends SQLEntity
 	protected $m_srcTableName;	
 	
 	
-	function SQLTable($proto)
+	function __construct($proto)
 	{
 		$this->m_strName = isset($proto["m_strName"]) ? $proto["m_strName"] : null;
 		$this->m_columns = isset($proto["m_columns"]) ? $proto["m_columns"] : null;
@@ -654,7 +654,7 @@ class SQLQuery extends SQLEntity
 	
 	protected $m_srcTableName;
 	
-	function SQLQuery($proto)
+	function __construct($proto)
 	{
 		$this->m_strHead = isset($proto["m_strHead"]) ? $proto["m_strHead"] : null;
 		$this->m_strFieldList = isset($proto["m_strFieldList"]) ? $proto["m_strFieldList"] : null;
@@ -1276,7 +1276,7 @@ class SQLQuery extends SQLEntity
 
 class SQLCountQuery extends SQLQuery
 {
-	function SQLCountQuery($src)
+	function __construct($src)
 	{
 		// copy base class memebers
 		foreach($src as $k => $v)

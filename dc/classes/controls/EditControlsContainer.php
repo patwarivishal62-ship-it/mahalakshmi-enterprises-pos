@@ -29,7 +29,7 @@ class EditControlsContainer
 	protected $connection;
 	
 	
-	public function EditControlsContainer($pageObject, $pSetEdit, $pageType, $cipherer = "")
+	public function __construct($pageObject, $pSetEdit, $pageType, $cipherer = "")
 	{
 		if($pageObject != null)
 		{

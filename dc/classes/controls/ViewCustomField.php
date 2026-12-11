@@ -1,7 +1,7 @@
 <?php
 class ViewCustomField extends ViewControl
 {
-	public function showDBValue(&$data, $keylink)
+	public function showDBValue(&$data, $keylink = "")
 	{
 		$fieldData = $data[$this->field];
 		if(!is_null($this->displayField))

@@ -2,9 +2,9 @@
 require_once getabspath('classes/controls/DateTimeControl.php');
 class DateField extends DateTimeControl
 {
-	function DateField($field, $pageObject, $id, $connection)
+	function __construct($field, $pageObject, $id, $connection)
 	{
-		parent::EditControl($field, $pageObject, $id, $connection);
+		parent::__construct($field, $pageObject, $id, $connection);
 		$this->format = EDIT_FORMAT_DATE;
 	}
 	

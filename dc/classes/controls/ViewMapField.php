@@ -1,7 +1,7 @@
 <?php
 class ViewMapField extends ViewControl
 {
-	public function showDBValue(&$data, $keylink)
+	public function showDBValue(&$data, $keylink = "")
 	{
 		if( !$this->pageObject)
 		{

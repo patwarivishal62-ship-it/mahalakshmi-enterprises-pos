@@ -23,9 +23,9 @@ class ViewLookupWizardField extends ViewControl
 	*/ 
 	protected $lookupConnection;
 	
-	public function ViewLookupWizardField($field, $container, $pageObject)
+	public function __construct($field, $container, $pageObject = null)
 	{
-		parent::ViewControl($field, $container, $pageObject);
+		parent::__construct($field, $container, $pageObject);
 		
 		$this->lookupPSet = null;
 		$this->cipherer = null; 
@@ -291,7 +291,7 @@ class ViewLookupWizardField extends ViewControl
 	 * @param &Array data
 	 * @param String keylink
 	 */
-	public function showDBValue(&$data, $keylink)
+	public function showDBValue(&$data, $keylink = "")
 	{
 		$value = $data[ $this->field ];
 		if( !strlen($value) )

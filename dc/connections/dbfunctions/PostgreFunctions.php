@@ -8,9 +8,9 @@ class PostgreFunctions extends DBFunctions
 	protected $postgreDbVersion;
 	
 	
-	function PostgreFunctions( $leftWrapper, $rightWrapper, $extraParams )
+	function __construct( $leftWrapper, $rightWrapper, $extraParams )
 	{
-		parent::DBFunctions(  $leftWrapper, $rightWrapper, $extraParams  );
+		parent::__construct(  $leftWrapper, $rightWrapper, $extraParams  );
 		
 		$this->postgreDbVersion = $extraParams["postgreDbVersion"];
 	}

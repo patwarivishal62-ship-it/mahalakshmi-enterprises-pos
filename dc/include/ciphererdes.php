@@ -10,7 +10,7 @@ class RunnerCiphererDES
 	
 	var $mcryptModule = null;
 	
-	function RunnerCiphererDES($key){
+	function __construct($key){
 		$this->mcryptModule = mcrypt_module_open(MCRYPT_DES, '', MCRYPT_MODE_CBC, '');
 		$this->key = substr($key, 0, mcrypt_enc_get_key_size($this->mcryptModule));
 	}

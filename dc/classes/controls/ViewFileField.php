@@ -11,9 +11,9 @@ class ViewFileField extends ViewControl
 	 */
 	var $upload_handler = null;
 	
-	function ViewFileField($field, $container, $pageobject)
+	function __construct($field, $container, $pageobject = null)
 	{
-		parent::ViewControl($field, $container, $pageobject);
+		parent::__construct($field, $container, $pageobject);
 		$this->initUploadHandler();
 	}
 	

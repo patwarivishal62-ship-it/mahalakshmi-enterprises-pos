@@ -35,9 +35,9 @@ class ReportPage extends RunnerPage
 	public $crosstableRefresh = false;
 	
 	
-	function ReportPage(&$params) 
+	function __construct(&$params) 
 	{
-		parent::RunnerPage($params);
+		parent::__construct($params);
 		
 		$this->crossTable = $this->pSet->isCrossTabReport();
 		

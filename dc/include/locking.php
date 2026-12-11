@@ -18,7 +18,7 @@ class oLocking
 	/**
 	 * @constructor
 	 */
-	function oLocking()
+	function __construct()
 	{
 		global $cman;
 		

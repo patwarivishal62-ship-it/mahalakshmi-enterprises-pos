@@ -96,7 +96,7 @@ class CrossTableReport
 	 * @param Array rpt_array
 	 * @param String strSQL
 	 */
-	function CrossTableReport($rpt_array, $strSQL)
+	function __construct($rpt_array, $strSQL)
 	{
 		$this->xml_array = $rpt_array;
 

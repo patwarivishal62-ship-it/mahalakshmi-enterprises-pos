@@ -10,9 +10,9 @@ class ADOConnection extends Connection
 	protected $ODBCString;
 	
 	
-	function ADOConnection( $params )
+	function __construct( $params )
 	{
-		parent::Connection( $params );
+		parent::__construct( $params );
 	}
 	
 	/**

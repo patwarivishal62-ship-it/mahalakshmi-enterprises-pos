@@ -10,9 +10,9 @@ class MSSQLUnixConnection extends Connection
 	protected $dbname;
 
 	
-	function MSSQLUnixConnection( $params )
+	function __construct( $params )
 	{
-		parent::Connection( $params );
+		parent::__construct( $params );
 	}
 
 	/**

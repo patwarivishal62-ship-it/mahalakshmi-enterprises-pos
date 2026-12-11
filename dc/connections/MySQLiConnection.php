@@ -16,9 +16,9 @@ class MySQLiConnection extends Connection
 	protected $subqueriesSupported = true;
 	
 	
-	function MySQLiConnection( $params )
+	function __construct( $params )
 	{
-		parent::Connection( $params );
+		parent::__construct( $params );
 	}
 
 	/**

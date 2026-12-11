@@ -10,10 +10,10 @@ class ListPage_Ajax extends ListPage_Simple
 	 *
 	 * @param array $params
 	 */	
-	function ListPage_Ajax(&$params) 
+	function __construct(&$params) 
 	{
 		// call parent constructor
-		parent::ListPage ($params);	
+		parent::__construct($params);	
 	}
 	/**
 	 * Add common assign for ajax mode on list page

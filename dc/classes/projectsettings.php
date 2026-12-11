@@ -19,7 +19,7 @@ class ProjectSettings
 	
 	var $_detailsTableData = array();
 		
-	function ProjectSettings($table = "", $page = "")
+	function __construct($table = "", $page = "")
 	{
 		if($table && $table != NOT_TABLE_BASED_TNAME)
 			$this->setTable($table);

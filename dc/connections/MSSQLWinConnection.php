@@ -20,9 +20,9 @@ class MSSQLWinConnection extends Connection
 	protected $mssql_dmy;
 
 	
-	function MSSQLWinConnection( $params )
+	function __construct( $params )
 	{
-		parent::Connection( $params );
+		parent::__construct( $params );
 	}
 
 	/**

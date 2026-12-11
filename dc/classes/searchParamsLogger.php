@@ -40,7 +40,7 @@ class searchParamsLogger
 	protected $savedSearchesParams = array(); 
 	
 	
-	public function searchParamsLogger( $tableName ) 
+	public function __construct( $tableName ) 
 	{		
 		global $cman;
 		$this->tableName = $tableName;

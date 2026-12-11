@@ -10,10 +10,10 @@ class ListPage_Simple extends ListPage
 	 *
 	 * @param array $params
 	 */	
-	function ListPage_Simple(&$params) 
+	function __construct(&$params) 
 	{
 		// call parent constructor
-		parent::ListPage ($params);	
+		parent::__construct($params);	
 		$this->pSetEdit = new ProjectSettings($this->tName, PAGE_SEARCH);
 	}
 	/**

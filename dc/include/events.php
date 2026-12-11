@@ -35,7 +35,7 @@ class eventsBase
 
 class class_GlobalEvents extends eventsBase
 { 
-	function class_GlobalEvents()
+	function __construct()
 	{
 	// fill list of events
 

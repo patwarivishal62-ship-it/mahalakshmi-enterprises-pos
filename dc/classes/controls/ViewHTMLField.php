@@ -1,7 +1,7 @@
 <?php
 class ViewHTMLField extends ViewControl
 {
-	public function showDBValue(&$data, $keylink)
+	public function showDBValue(&$data, $keylink = "")
 	{
 		$value = $this->refineHTMLValue( $data[ $this->field ] );
 		return "<table><tr><td>".$this->processText( $value, $keylink )."</td></tr></table>";

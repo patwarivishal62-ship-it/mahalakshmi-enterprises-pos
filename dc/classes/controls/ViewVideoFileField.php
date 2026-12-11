@@ -21,7 +21,7 @@ class ViewVideoFileField extends ViewFileField
 		$this->AddCSSFile("include/video/theme/style.css");
 	}
 	
-	public function showDBValue(&$data, $keylink)
+	public function showDBValue(&$data, $keylink = "")
 	{
 		$value = "";
 		$fieldIsUrl = $this->container->pSet->isVideoUrlField($this->field);

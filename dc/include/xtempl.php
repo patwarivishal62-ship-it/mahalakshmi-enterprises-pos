@@ -65,7 +65,7 @@ class XTempl
 	/**
 	 * @param Boolean hideAddedCharts (optional) #9607 1.
 	 */
-	function XTempl( $hideAddedCharts = false )
+	function __construct( $hideAddedCharts = false )
 	{
 		global $mlang_charsets;
 		

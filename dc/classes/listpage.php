@@ -219,10 +219,10 @@ class ListPage extends RunnerPage
 	 * Constructor, set initial params
 	 * @param array $params
 	 */
-	function ListPage(&$params) 
+	function __construct(&$params) 
 	{
 		// call parent constructor
-		parent::RunnerPage($params);
+		parent::__construct($params);
 		
 		$this->showAddInPopup = $this->pSet->isShowAddInPopup();
 		$this->showEditInPopup = $this->pSet->isShowEditInPopup();

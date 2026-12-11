@@ -18,7 +18,7 @@ class QueryResult
 	protected $handle;
 	
 	
-	function QueryResult( $connectionObj, $qHandle )
+	function __construct( $connectionObj, $qHandle )
 	{
 		$this->connectionObj = $connectionObj;
 		$this->handle = $qHandle;

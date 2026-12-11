@@ -53,9 +53,9 @@ class PrintPage extends RunnerPage
 	/**
 	 * @constructor
 	 */
-	function PrintPage(&$params = "")
+	function __construct(&$params = "")
 	{
-		parent::RunnerPage($params);
+		parent::__construct($params);
 		if( $this->selectedRecords )
 		{
 			$this->allPagesMode = true;

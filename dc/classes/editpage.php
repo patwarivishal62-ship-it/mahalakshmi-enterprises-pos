@@ -73,10 +73,10 @@ class EditPage extends RunnerPage
 	/**
 	 * @constructor
 	 */
-	function EditPage(&$params)
+	function __construct(&$params)
 	{
 
-		parent::RunnerPage($params);
+		parent::__construct($params);
 		
 		$this->setKeysForJs();
 		

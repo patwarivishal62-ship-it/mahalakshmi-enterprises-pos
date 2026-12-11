@@ -14,9 +14,9 @@ class PostgreConnection extends Connection
 	public $postgreDbVersion = 8;
 	
 	
-	function PostgreConnection( $params )
+	function __construct( $params )
 	{
-		parent::Connection( $params );
+		parent::__construct( $params );
 	}
 	
 	/**

@@ -8,9 +8,9 @@ class ViewFileDownloadField extends ViewFileField
 	 * addJSFiles
 	 * Add control JS files to page object
 	 */
-	function ViewFileDownloadField($field, $container, $pageobject)
+	function __construct($field, $container, $pageobject = null)
 	{
-		parent::ViewFileField($field, $container, $pageobject);
+		parent::__construct($field, $container, $pageobject);
 		$this->sizeUnits = array("KB", "MB", "GB", "TB");
 	}
 	function addJSFiles()
@@ -31,7 +31,7 @@ class ViewFileDownloadField extends ViewFileField
 			$this->AddCSSFile("include/zoombox/zoombox.css");
 	}
 	
-	public function showDBValue(&$data, $keylink)
+	public function showDBValue(&$data, $keylink = "")
 	{
 		$value = "";
 		$this->upload_handler->tkeys = $keylink;

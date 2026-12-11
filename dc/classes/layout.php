@@ -12,7 +12,7 @@ class TLayout
 	var $skins = array();
 	var $skinsparams = array();
 	
-	function TLayout($name, $style, $styleMobile)
+	function __construct($name, $style, $styleMobile)
 	{
 		$this->name = $name;
 		$this->style = $style;

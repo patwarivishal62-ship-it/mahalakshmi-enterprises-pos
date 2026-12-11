@@ -67,7 +67,7 @@ class EditControl
 	protected $connection;
 	
 	
-	function EditControl($field, $pageObject, $id, $connection)
+	function __construct($field, $pageObject, $id, $connection)
 	{
 		$this->field = $field;
 		$this->goodFieldName = GoodFieldName($field);
@@ -762,7 +762,7 @@ class ControlTypes
 		
 	public $forSearch = null;
 		
-	function ControlTypes() 
+	function __construct() 
 	{
 		$this->forEdit = array();
 		$this->forEdit[EDIT_FORMAT_TEXT_FIELD] = "TextField";

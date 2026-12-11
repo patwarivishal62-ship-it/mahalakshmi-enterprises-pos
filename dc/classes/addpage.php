@@ -117,9 +117,9 @@ class AddPage extends RunnerPage
 	/**
 	 * @constructor
 	 */ 
-	function AddPage(&$params)
+	function __construct(&$params)
 	{
-		parent::RunnerPage($params);
+		parent::__construct($params);
 		
 		$this->addFields = $this->getPageFields();
 		$this->auditObj = GetAuditObject($this->tName);

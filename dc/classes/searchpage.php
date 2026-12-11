@@ -31,9 +31,9 @@ class SearchPage extends RunnerPage
 	/**
 	 * @constructor
 	 */
-	function SearchPage(&$params)
+	function __construct(&$params)
 	{
-		parent::RunnerPage($params);
+		parent::__construct($params);
 		
 		$this->formBricks["header"] = "searchheader";
 		$this->formBricks["footer"] = "searchbuttons";

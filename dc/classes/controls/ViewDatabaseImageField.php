@@ -6,9 +6,9 @@ class ViewDatabaseImageField extends ViewControl
 	protected $thumbWidth;
 	protected $thumbHeight;
 	
-	function ViewDatabaseImageField($field, $container, $pageobject)
+	function __construct($field, $container, $pageobject = null)
 	{
-		parent::ViewControl($field, $container, $pageobject);
+		parent::__construct($field, $container, $pageobject);
 		$this->showThumbnails = $container->pSet->showThumbnail( $this->field );
 		
 		if( $this->showThumbnails )
@@ -37,7 +37,7 @@ class ViewDatabaseImageField extends ViewControl
 		$this->AddCSSFile("include/zoombox/zoombox.css");
 	}
 	
-	public function showDBValue(&$data, $keylink)
+	public function showDBValue(&$data, $keylink = "")
 	{
 		if( !$data[ $this->field ] )
 			return "";

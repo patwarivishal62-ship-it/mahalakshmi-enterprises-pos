@@ -14,7 +14,7 @@ class DBFunctions
 	protected $strRightWrapper;
 
 	
-	function DBFunctions( $leftWrapper, $rightWrapper, $extraParams )
+	function __construct( $leftWrapper, $rightWrapper, $extraParams )
 	{
 		$this->strLeftWrapper = $leftWrapper;
 		$this->strRightWrapper = $rightWrapper;

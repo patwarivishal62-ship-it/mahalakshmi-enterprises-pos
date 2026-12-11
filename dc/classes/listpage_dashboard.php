@@ -28,9 +28,9 @@ class ListPage_Dashboard extends ListPage_Embed
      * @constructor
      * @param array params
      */
-	function ListPage_Dashboard(&$params)
+	function __construct(&$params)
 	{
-		parent::ListPage_Embed($params);
+		parent::__construct($params);
 
 		$this->dashSet = new ProjectSettings( $this->dashTName );
 		$this->dashElementData = $this->dashSet->getDashboardElementData( $this->dashElementName );

@@ -53,9 +53,9 @@ class FilterIntervalDateSlider extends FilterIntervalSlider
 	protected $months = array();
 	
 	
-	public function FilterIntervalDateSlider($fName, $pageObject, $id, $viewControls)
+	public function __construct($fName, $pageObject, $id, $viewControls)
 	{
-		parent::FilterIntervalSlider($fName, $pageObject, $id, $viewControls);
+		parent::__construct($fName, $pageObject, $id, $viewControls);
 
 		$this->stepType = $this->pSet->getFilterStepType($fName);
 		
