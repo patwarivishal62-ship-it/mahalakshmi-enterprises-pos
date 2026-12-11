@@ -1,0 +1,362 @@
+<!doctype html>
+<html  {$html_attrs}>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+      {$pagetitle}
+    </title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <link REL="stylesheet" href="styles/default.css" type="text/css">
+    {BEGIN rtlCSS}
+      <link REL="stylesheet" href="styles/defaultRTL.css" type="text/css">
+    {END rtlCSS}
+    {BEGIN styleCSSFiles}
+      <link REL="stylesheet" href="{$stylepath}" type="text/css">
+    {END styleCSSFiles}
+  </head>
+  <BODY class="{$stylename} function-edit" {$bodyattrs}>
+    {BEGIN body}
+      {$header}
+      <style>
+        {$containerCss}
+      </style>
+      <DIV class="bs-top">
+        {BEGIN container_editpage}
+          <DIV {$editpage_chiddenattr} data-pageid="{$pageid}" data-container="editpage" class="container">
+            {BEGIN container_header}
+              <DIV {$header_chiddenattr} data-pageid="{$pageid}" data-container="header" class="col-md-9 col-md-offset-3">
+                {BEGIN editheader}
+                  <h2 {$editheader_hiddenattr} data-pageid="{$pageid}" data-brick="editheader" >
+                    {$pagetitlelabel tax_invoice edit}
+                  </h2>
+                {END editheader}
+              </div>
+            {END container_header}
+            {BEGIN container_message}
+              <DIV {$message_chiddenattr} data-pageid="{$pageid}" data-container="message" class="col-md-6 col-md-offset-3">
+                {BEGIN message_block}
+                  <DIV {$message_hiddenattr} data-pageid="{$pageid}" data-brick="message" class="alert {$message_class}" role="alert">
+                    <h5>
+                      {$message}
+                    </h5>
+                    <div>
+                      {BEGIN back_button}
+                        <BUTTON class="btn btn-sm btn-default" {$backbutton_attrs}>
+                          Back to list
+                        </button>
+                      {END back_button}
+                      {BEGIN view_page_button}
+                        <BUTTON class="btn btn-sm btn-default" {$view_page_button_attrs}>
+                          View
+                        </button>
+                      {END view_page_button}
+                    </div>
+                  </div>
+                {END message_block}
+              </div>
+            {END container_message}
+          </div>
+        {END container_editpage}
+        {BEGIN container_fields}
+          <DIV {$fields_chiddenattr} data-pageid="{$pageid}" data-container="fields" class="col-md-12">
+            <DIV class="rnr-ff-block rnr-ff-container form-horizontal" style="background-position: 0% 0%; width: 1147px; height: 863px; overflow: auto; position: relative; background-image: none; background-attachment: scroll; background-repeat: repeat; background-color: transparent;">
+              <DIV class="rnr-ff-cwrap {$fielddispclass_party_name}" style='left: 130px; top: 30px; line-height: 1.4285; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 700; position: absolute;' data-fieldname="party_name">
+                {$label tax_invoice party_name}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_party_name}" style='left: 260px; top: 30px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="party_name">
+                {$party_name_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_invoice_no}" style='left: 550px; top: 30px; line-height: 1.4285; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 700; position: absolute;' data-fieldname="invoice_no">
+                {$label tax_invoice invoice_no}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_invoice_no}" style='left: 670px; top: 30px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="invoice_no">
+                {$invoice_no_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_invoice_date}" style='left: 540px; top: 70px; line-height: 1.4285; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 700; position: absolute;' data-fieldname="invoice_date">
+                {$label tax_invoice invoice_date}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_invoice_date}" style='left: 670px; top: 70px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="invoice_date">
+                {$invoice_date_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_dc_no}" style='left: 160px; top: 100px; line-height: 1.4285; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 700; position: absolute;' data-fieldname="dc_no">
+                {$label tax_invoice dc_no}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_dc_no}" style='left: 260px; top: 100px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="dc_no">
+                {$dc_no_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_order_no}" style='left: 140px; top: 140px; line-height: 1.4285; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 700; position: absolute;' data-fieldname="order_no">
+                {$label tax_invoice order_no}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_order_no}" style='left: 260px; top: 140px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="order_no">
+                {$order_no_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_order_date}" style='left: 550px; top: 110px; line-height: 1.4285; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 700; position: absolute;' data-fieldname="order_date">
+                {$label tax_invoice order_date}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_order_date}" style='left: 670px; top: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="order_date">
+                {$order_date_editcontrol}
+              </DIV>
+
+             
+  <DIV class="rnr-ff-cwrap {$fielddispclass_shipping}" style='left: 570px; top: 170px; line-height: 1.4285; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 700; position: absolute;' data-fieldname="shipping">
+                {$label tax_invoice shipping}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_shipping}" style='left: 690px; top: 170px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="shipping">
+                {$shipping_editcontrol}
+              </DIV>
+
+
+              <DIV class="rnr-ff-cwrap {$fielddispclass_mode_of_despatch}" style='left: 500px; top: 150px; line-height: 1.4285; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 700; position: absolute;' data-fieldname="mode_of_despatch">
+                {$label tax_invoice mode_of_despatch}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_mode_of_despatch}" style='left: 670px; top: 150px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="mode_of_despatch">
+                {$mode_of_despatch_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_s1}" style='left: 70px; top: 260px; width: 60px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="s1">
+                {$s1_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_s2}" style='left: 70px; top: 310px; width: 60px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="s2">
+                {$s2_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_s3}" style='left: 70px; top: 360px; width: 60px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="s3">
+                {$s3_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_s4}" style='left: 70px; top: 410px; width: 60px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="s4">
+                {$s4_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_s5}" style='left: 70px; top: 460px; width: 60px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="s5">
+                {$s5_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_s6}" style='left: 70px; top: 510px; width: 60px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="s6">
+                {$s6_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_s7}" style='left: 70px; top: 560px; width: 60px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="s7">
+                {$s7_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_s8}" style='left: 70px; top: 610px; width: 60px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="s8">
+                {$s8_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_1}" style='left: 170px; top: 260px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_1">
+                {$prod_1_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_2}" style='left: 170px; top: 310px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_2">
+                {$prod_2_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_3}" style='left: 170px; top: 360px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_3">
+                {$prod_3_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_4}" style='left: 170px; top: 410px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_4">
+                {$prod_4_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_5}" style='left: 170px; top: 460px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_5">
+                {$prod_5_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_6}" style='left: 170px; top: 510px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_6">
+                {$prod_6_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_7}" style='left: 170px; top: 560px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_7">
+                {$prod_7_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_8}" style='left: 170px; top: 610px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_8">
+                {$prod_8_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_1_qty}" style='left: 420px; top: 260px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_1_qty">
+                {$prod_1_qty_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_2_qty}" style='left: 420px; top: 310px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_2_qty">
+                {$prod_2_qty_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_3_qty}" style='left: 420px; top: 360px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_3_qty">
+                {$prod_3_qty_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_4_qty}" style='left: 420px; top: 410px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_4_qty">
+                {$prod_4_qty_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_5_qty}" style='left: 420px; top: 460px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_5_qty">
+                {$prod_5_qty_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_6_qty}" style='left: 420px; top: 510px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_6_qty">
+                {$prod_6_qty_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_7_qty}" style='left: 420px; top: 560px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_7_qty">
+                {$prod_7_qty_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_8_qty}" style='left: 420px; top: 610px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_8_qty">
+                {$prod_8_qty_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_1_unit}" style='left: 560px; top: 260px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_1_unit">
+                {$prod_1_unit_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_2_unit}" style='left: 560px; top: 310px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_2_unit">
+                {$prod_2_unit_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_3_unit}" style='left: 560px; top: 360px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_3_unit">
+                {$prod_3_unit_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_4_unit}" style='left: 560px; top: 410px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_4_unit">
+                {$prod_4_unit_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_5_unit}" style='left: 560px; top: 460px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_5_unit">
+                {$prod_5_unit_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_6_unit}" style='left: 560px; top: 510px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_6_unit">
+                {$prod_6_unit_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_7_unit}" style='left: 560px; top: 560px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_7_unit">
+                {$prod_7_unit_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_8_unit}" style='left: 560px; top: 610px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_8_unit">
+                {$prod_8_unit_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_1_rate}" style='left: 700px; top: 260px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_1_rate">
+                {$prod_1_rate_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_2_rate}" style='left: 700px; top: 310px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_2_rate">
+                {$prod_2_rate_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_3_rate}" style='left: 700px; top: 360px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_3_rate">
+                {$prod_3_rate_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_4_rate}" style='left: 700px; top: 410px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_4_rate">
+                {$prod_4_rate_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_5_rate}" style='left: 700px; top: 460px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_5_rate">
+                {$prod_5_rate_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_6_rate}" style='left: 700px; top: 510px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_6_rate">
+                {$prod_6_rate_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_7_rate}" style='left: 700px; top: 560px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_7_rate">
+                {$prod_7_rate_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_8_rate}" style='left: 700px; top: 610px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_8_rate">
+                {$prod_8_rate_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_1_total}" style='left: 850px; top: 260px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_1_total">
+                {$prod_1_total_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_2_total}" style='left: 850px; top: 310px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_2_total">
+                {$prod_2_total_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_3_total}" style='left: 850px; top: 360px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_3_total">
+                {$prod_3_total_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_4_total}" style='left: 850px; top: 410px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_4_total">
+                {$prod_4_total_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_5_total}" style='left: 850px; top: 460px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_5_total">
+                {$prod_5_total_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_6_total}" style='left: 850px; top: 510px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_6_total">
+                {$prod_6_total_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_7_total}" style='left: 850px; top: 560px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_7_total">
+                {$prod_7_total_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_prod_8_total}" style='left: 850px; top: 610px; width: 110px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="prod_8_total">
+                {$prod_8_total_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_total}" style='left: 710px; top: 660px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="total">
+                {$total_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_vat}" style='left: 710px; top: 710px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="vat">
+                {$vat_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_grand_total}" style='left: 710px; top: 760px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="grand_total">
+                {$grand_total_editcontrol}
+              </DIV>
+              <DIV class="rnr-ff-cwrap {$fielddispclass_rupees_in_words}" style='left: 710px; top: 810px; line-height: 1; font-family: "Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14px; font-style: normal; font-weight: 400; position: absolute;' data-fieldname="rupees_in_words">
+                {$rupees_in_words_editcontrol}
+              </DIV>
+            </DIV>
+          </div>
+        {END container_fields}
+        {BEGIN container_bottombuttons}
+          <DIV {$bottombuttons_chiddenattr} data-pageid="{$pageid}" data-container="bottombuttons" class="container">
+            {BEGIN container_buttons}
+              <DIV {$buttons_chiddenattr} data-pageid="{$pageid}" data-container="buttons" class="form-group">
+                {BEGIN container_leftbuttons}
+                  <DIV {$leftbuttons_chiddenattr} data-pageid="{$pageid}" data-container="leftbuttons" class="col-md-3 col-md-offset-3">
+                    {BEGIN editbuttons}
+                      {BEGIN save_button}
+                        <BUTTON class="btn btn-primary" {$savebutton_attrs}>
+                          Save
+                        </button>
+                      {END save_button}
+                      {BEGIN back_button}
+                        <BUTTON class="btn btn-default" {$backbutton_attrs}>
+                          Back to list
+                        </button>
+                      {END back_button}
+                      {BEGIN close_button}
+                        <A href="#" class="btn btn-default" {$closebutton_attrs}>
+                          Cancel
+                        </a>
+                      {END close_button}
+                    {END editbuttons}
+                  </div>
+                {END container_leftbuttons}
+                {BEGIN container_leftbuttons_1}
+                  <DIV {$leftbuttons_1_chiddenattr} data-pageid="{$pageid}" data-container="leftbuttons_1" class="text-right col-md-3">
+                    {BEGIN righteditbuttons}
+                      <DIV class="btn-group" role="group">
+                        {BEGIN prev_button}
+                          <BUTTON class="btn btn-default {$prevbutton_class}" {$prevbutton_attrs}>
+                            <SPAN class="glyphicon glyphicon-chevron-left">
+                            </span>
+                          </button>
+                        {END prev_button}
+                        {BEGIN next_button}
+                          <BUTTON class="btn btn-default {$nextbutton_class}" {$nextbutton_attrs}>
+                            <SPAN class="glyphicon glyphicon-chevron-right">
+                            </span>
+                          </button>
+                        {END next_button}
+                        <DIV class="btn-group dropup" role="group">
+                          <BUTTON class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <SPAN class="glyphicon glyphicon-menu-hamburger">
+                            </span>
+                          </button>
+                          <UL class="dropdown-menu dropdown-left">
+                            {BEGIN reset_button}
+                              <li>
+                                <a href="#" {$resetbutton_attrs}>
+                                  Reset
+                                </a>
+                              </li>
+                            {END reset_button}
+                            {BEGIN view_page_button}
+                              <li>
+                                <a href="#" {$view_page_button_attrs}>
+                                  View
+                                </a>
+                              </li>
+                            {END view_page_button}
+                          </ul>
+                        </div>
+                      </div>
+                    {END righteditbuttons}
+                  </div>
+                {END container_leftbuttons_1}
+              </div>
+            {END container_buttons}
+          </div>
+        {END container_bottombuttons}
+      </div>
+      <DIV class="bs-middle">
+        <DIV class="bs-topmiddle">
+        </div>
+        <DIV class="bs-left" {$blockattr_left}>
+        </div>
+        <DIV class="bs-center">
+        </div>
+        <DIV class="bs-right">
+        </div>
+      </div>
+      <DIV class="bs-bottom">
+      </div>
+      {$footer}
+    {END body}
+  </body>
+</html>

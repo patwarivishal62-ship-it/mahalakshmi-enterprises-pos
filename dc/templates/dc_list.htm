@@ -1,0 +1,979 @@
+<!doctype html>
+<html  {$html_attrs}>
+	<head>
+		<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+		<title>{$pagetitle}</title>
+
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link REL="stylesheet" href="styles/default.css" type="text/css">
+		{BEGIN rtlCSS}
+		<link REL="stylesheet" href="styles/defaultRTL.css" type="text/css">
+		{END rtlCSS}
+		{BEGIN styleCSSFiles}
+		<link REL="stylesheet" href="{$stylepath}" type="text/css">
+		{END styleCSSFiles}
+		{BEGIN pageCSSFiles}
+		<link REL="stylesheet" href="{$pagestylepath}" type="text/css">
+		{END pageCSSFiles}
+	</head>
+	
+	<body class="{$stylename} function-list" {$bodyattrs}>
+	{BEGIN body}
+		{$header}
+	<div class="rnr-page">
+		<div class="rnr-top {$blockclass_top}">
+			
+
+
+
+{BEGIN container_toplinks}
+<div class="rnr-c rnr-ch rnr-c-toplinks">
+<div class="rnr-hfiller"></div>
+
+{BEGIN asearch_link}
+<div  class="style1 rnr-br rnr-b-toplinks_advsearch {$brickclass_toplinks_advsearch}">	<a href="dc_search.php" class="rnr-button" {$advsearchlink_attrs}>Advanced search</a>
+</div>
+{END asearch_link}
+
+
+
+
+
+</div>
+{END container_toplinks}
+
+
+
+{BEGIN container_search}
+<div class="rnr-c rnr-ch rnr-c-search">
+
+{BEGIN searchform_block}
+<div  class="style1 rnr-bl rnr-b-search {$brickclass_search}">	<span>
+		{BEGIN searchform_text}
+		<input type="text" {$searchfor_attrs} size="25">
+		{END searchform_text}
+		{BEGIN searchform_search}
+			<a href="#" class="rnr-button img" data-icon="search" {$searchbutton_attrs}></a>
+		{END searchform_search}
+		{BEGIN searchform_showall}	
+		<a href="#" class="rnr-button" {$showAllCont_attrs} {$showallbutton_attrs}>Show all</a>
+		{END searchform_showall}
+	</span>
+</div>
+{END searchform_block}
+
+
+{BEGIN searchformbuttons_block}
+<div  class="style1 rnr-bl rnr-b-search_buttons {$brickclass_search_buttons}">{BEGIN searchPanelTopButtons}
+<span>
+	<a href="#" class="rnr-button img" id="showSrchWin{$id}" data-icon="panelfloat" {$showHideSearchWin_attrs}></a>
+	<a href="#" class="rnr-button img" id="showOptPanel{$id}" data-icon="paneldown" {$showHideSearchPanel_attrs}></a>
+</span>
+{END searchPanelTopButtons}
+</div>
+{END searchformbuttons_block}
+
+
+{BEGIN searchsaving_block}
+<div  class="style1 rnr-bl rnr-b-search_saving_buttons {$brickclass_search_saving_buttons}"></div>
+{END searchsaving_block}
+
+<div class="rnr-hfiller"></div>
+{BEGIN details_block}
+<div  class="style1 rnr-br rnr-b-details_found {$brickclass_details_found}">	<span {$details_attrs}>
+			Details found: <b><span class="rnr-details_found_count">{$records_found}</span></b>
+	</span>
+</div>
+{END details_block}
+
+
+{BEGIN pages_block}
+<div  class="style1 rnr-br rnr-b-page_of {$brickclass_page_of}">	<span {$pages_attrs}>
+		Page <b>{$page}</b> of <b>{$maxpages}</b>
+	</span>
+
+</div>
+{END pages_block}
+
+
+{BEGIN recordspp_block}
+<div  class="style1 rnr-br rnr-b-recsperpage {$brickclass_recsperpage}">	<span id="recordspp_block{$id}" name="recordspp_block{$id}">
+			Records Per Page:&nbsp;{$recsPerPage}
+	</span>	
+</div>
+{END recordspp_block}
+
+
+</div>
+{END container_search}
+
+
+		</div>
+		<div class="rnr-middle">
+			<div class="rnr-left {$blockclass_left}">
+				
+
+
+
+
+
+{BEGIN container_left}
+<div class="rnr-c rnr-cv rnr-c-left">
+
+{BEGIN searchPanel}
+<div  class="rnr-brickcontents style1 rnr-b-searchpanel {$brickclass_searchpanel}"><div class="searchPanelContainer">
+<div class="searchOptions bottomPanelBorder" {$srchOpt_attrs}>
+	
+	<!-- Search panel content -->
+	<div class="srchCritTop" style="display: none;">
+		Criteria:&nbsp;
+		<input type="radio" name="srchType{$id}" class="rnr-radio-button" {$all_checkbox}>&nbsp;{BEGIN all_checkbox_label}<span>all</span>{END all_checkbox_label}
+		&nbsp;&nbsp;&nbsp;
+		<input type="radio" name="srchType{$id}" class="rnr-radio-button" {$any_checkbox}>&nbsp;{BEGIN any_checkbox_label}<span>any</span>{END any_checkbox_label}
+	</div>
+	
+	<div class="addOption">
+		<span class="rnr-buttons-group">
+			<a href="#" id="showHideControlChooseMenu{$id}" class="rnr-button" {$showHideCtrls_attrs}>Add field</a>
+		</span>
+		
+		<a href="#" id="showHideSearchType{$id}" class="rnr-button" {$showHideCtrlsOpt_attrs}>{$showHideOpt_mess}</a>
+	</div>
+	
+
+	<table class="controlsBlock {$controls_block_class}">
+				{BEGIN searchCtrlBlock}
+		<tr class="srchPanelRow" {$filterRow_attrs}>
+			<td class="srchPanelCell">{$delCtrlButt}</td>	
+			<td class="srchPanelCell">{$fLabel}:&nbsp;</td>
+			<td class="srchPanelCell srchPanelCell2">
+				<div class="rnr-searchtype">{$searchtype}</div>
+				<div class="rnr-searchcontrol">{$searchcontrol}</div>
+				<div class="rnr-searchcontrol">{$searchcontrol1}</div>
+			</td>	
+		</tr>
+		{END searchCtrlBlock}
+	</table>	
+
+
+	
+	<div class="bottomSearchButt" align="left" {$bottomSearchButt_attrs}>
+		<a href="#" class="rnr-button" id="searchButton{$id}" {$searchbutton_attrs}>Search</a>
+	</div>
+</div>
+
+</div></div>{END searchPanel}
+
+
+
+{BEGIN menu_block}
+{$menu main}
+{END menu_block}
+
+
+</div>
+{END container_left}
+
+
+			</div>
+			<div class="rnr-center {$blockclass_center}">
+				
+
+{BEGIN container_recordcontrols}
+<div class="rnr-c rnr-ch rnr-c-recordcontrols">
+
+{BEGIN newrecord_controls_block}
+<div  class="style1 rnr-bl rnr-b-recordcontrols_new {$brickclass_recordcontrols_new}">		{BEGIN add_link}
+		<a href="dc_add.php" class="rnr-button" {$addlink_attrs}>Add new</a>
+	{END add_link}
+
+	
+
+</div>
+{END newrecord_controls_block}
+
+
+{BEGIN record_controls_block}
+<div  class="style1 rnr-bl rnr-b-recordcontrol {$brickclass_recordcontrol}">	
+	
+		{BEGIN deleteselected_link}
+		<a href="#" class="rnr-button" {$deleteselectedlink_attrs} {$deleteselectedlink_span}>Delete selected</a>
+	{END deleteselected_link}
+
+	
+	
+</div>
+{END record_controls_block}
+
+<div class="rnr-hfiller"></div>
+</div>
+{END container_recordcontrols}
+
+
+
+{BEGIN container_message}
+<div class="rnr-c rnr-ch rnr-c-message">
+
+{BEGIN message_block}
+<div  class="style1 rnr-bc rnr-b-message {$brickclass_message}"><div class="rnr-message">{$message}</div></div>
+{END message_block}
+
+
+</div>
+{END container_message}
+
+
+
+{BEGIN container_grid}
+
+
+{BEGIN grid_block}
+						<table class="rnr-c rnr-cont rnr-c-grid rnr-b-grid rnr-gridtable  hoverable " cellpadding="0" >
+						<thead>
+															{BEGIN grid_header}
+								<tr class="rnr-toprow style1 {$gridHeader_class}" >
+									{BEGIN record_header}
+									{BEGIN listIcons_column}
+									<th iEditCont="all">&nbsp;</th>
+									{END listIcons_column}	
+
+																		{BEGIN checkbox_column}
+									<th class="rnr-bc">
+										<input type="checkbox" {$checkboxheader_attrs}>
+									</th>
+									{END checkbox_column}
+
+																																			{BEGIN id_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$id_class}">
+									{BEGIN id_fieldheader}
+																				<span {$id_orderlinkattrs}>
+											{$label dc id}
+										</span>
+									{END id_fieldheader}
+									</th>
+									{END id_fieldheadercolumn}
+
+																	{BEGIN dc_no_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$dc_no_class}">
+									{BEGIN dc_no_fieldheader}
+																				<span {$dc_no_orderlinkattrs}>
+											{$label dc dc_no}
+										</span>
+									{END dc_no_fieldheader}
+									</th>
+									{END dc_no_fieldheadercolumn}
+
+																	{BEGIN date_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$date_class}">
+									{BEGIN date_fieldheader}
+																				<span {$date_orderlinkattrs}>
+											{$label dc date}
+										</span>
+									{END date_fieldheader}
+									</th>
+									{END date_fieldheadercolumn}
+
+																	{BEGIN party_name_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$party_name_class}">
+									{BEGIN party_name_fieldheader}
+																				<span {$party_name_orderlinkattrs}>
+											{$label dc party_name}
+										</span>
+									{END party_name_fieldheader}
+									</th>
+									{END party_name_fieldheadercolumn}
+
+																	{BEGIN party_address_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$party_address_class}">
+									{BEGIN party_address_fieldheader}
+																				<span {$party_address_orderlinkattrs}>
+											{$label dc party_address}
+										</span>
+									{END party_address_fieldheader}
+									</th>
+									{END party_address_fieldheadercolumn}
+
+																	{BEGIN your_order_no_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$your_order_no_class}">
+									{BEGIN your_order_no_fieldheader}
+																				<span {$your_order_no_orderlinkattrs}>
+											{$label dc your_order_no}
+										</span>
+									{END your_order_no_fieldheader}
+									</th>
+									{END your_order_no_fieldheadercolumn}
+
+																	{BEGIN order_date_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$order_date_class}">
+									{BEGIN order_date_fieldheader}
+																				<span {$order_date_orderlinkattrs}>
+											{$label dc order_date}
+										</span>
+									{END order_date_fieldheader}
+									</th>
+									{END order_date_fieldheadercolumn}
+
+																	{BEGIN prod_1_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_1_class}">
+									{BEGIN prod_1_fieldheader}
+																				<span {$prod_1_orderlinkattrs}>
+											{$label dc prod_1}
+										</span>
+									{END prod_1_fieldheader}
+									</th>
+									{END prod_1_fieldheadercolumn}
+
+																	{BEGIN prod_2_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_2_class}">
+									{BEGIN prod_2_fieldheader}
+																				<span {$prod_2_orderlinkattrs}>
+											{$label dc prod_2}
+										</span>
+									{END prod_2_fieldheader}
+									</th>
+									{END prod_2_fieldheadercolumn}
+
+																	{BEGIN prod_3_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_3_class}">
+									{BEGIN prod_3_fieldheader}
+																				<span {$prod_3_orderlinkattrs}>
+											{$label dc prod_3}
+										</span>
+									{END prod_3_fieldheader}
+									</th>
+									{END prod_3_fieldheadercolumn}
+
+																	{BEGIN prod_4_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_4_class}">
+									{BEGIN prod_4_fieldheader}
+																				<span {$prod_4_orderlinkattrs}>
+											{$label dc prod_4}
+										</span>
+									{END prod_4_fieldheader}
+									</th>
+									{END prod_4_fieldheadercolumn}
+
+																	{BEGIN prod_5_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_5_class}">
+									{BEGIN prod_5_fieldheader}
+																				<span {$prod_5_orderlinkattrs}>
+											{$label dc prod_5}
+										</span>
+									{END prod_5_fieldheader}
+									</th>
+									{END prod_5_fieldheadercolumn}
+
+																	{BEGIN prod_6_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_6_class}">
+									{BEGIN prod_6_fieldheader}
+																				<span {$prod_6_orderlinkattrs}>
+											{$label dc prod_6}
+										</span>
+									{END prod_6_fieldheader}
+									</th>
+									{END prod_6_fieldheadercolumn}
+
+																	{BEGIN prod_7_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_7_class}">
+									{BEGIN prod_7_fieldheader}
+																				<span {$prod_7_orderlinkattrs}>
+											{$label dc prod_7}
+										</span>
+									{END prod_7_fieldheader}
+									</th>
+									{END prod_7_fieldheadercolumn}
+
+																	{BEGIN prod_8_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_8_class}">
+									{BEGIN prod_8_fieldheader}
+																				<span {$prod_8_orderlinkattrs}>
+											{$label dc prod_8}
+										</span>
+									{END prod_8_fieldheader}
+									</th>
+									{END prod_8_fieldheadercolumn}
+
+																	{BEGIN prod_9_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_9_class}">
+									{BEGIN prod_9_fieldheader}
+																				<span {$prod_9_orderlinkattrs}>
+											{$label dc prod_9}
+										</span>
+									{END prod_9_fieldheader}
+									</th>
+									{END prod_9_fieldheadercolumn}
+
+																	{BEGIN prod_10_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_10_class}">
+									{BEGIN prod_10_fieldheader}
+																				<span {$prod_10_orderlinkattrs}>
+											{$label dc prod_10}
+										</span>
+									{END prod_10_fieldheader}
+									</th>
+									{END prod_10_fieldheadercolumn}
+
+																	{BEGIN prod_1_qty_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_1_qty_class}">
+									{BEGIN prod_1_qty_fieldheader}
+																				<span {$prod_1_qty_orderlinkattrs}>
+											{$label dc prod_1_qty}
+										</span>
+									{END prod_1_qty_fieldheader}
+									</th>
+									{END prod_1_qty_fieldheadercolumn}
+
+																	{BEGIN prod_2_qty_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_2_qty_class}">
+									{BEGIN prod_2_qty_fieldheader}
+																				<span {$prod_2_qty_orderlinkattrs}>
+											{$label dc prod_2_qty}
+										</span>
+									{END prod_2_qty_fieldheader}
+									</th>
+									{END prod_2_qty_fieldheadercolumn}
+
+																	{BEGIN prod_3_qty_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_3_qty_class}">
+									{BEGIN prod_3_qty_fieldheader}
+																				<span {$prod_3_qty_orderlinkattrs}>
+											{$label dc prod_3_qty}
+										</span>
+									{END prod_3_qty_fieldheader}
+									</th>
+									{END prod_3_qty_fieldheadercolumn}
+
+																	{BEGIN prod_4_qty_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_4_qty_class}">
+									{BEGIN prod_4_qty_fieldheader}
+																				<span {$prod_4_qty_orderlinkattrs}>
+											{$label dc prod_4_qty}
+										</span>
+									{END prod_4_qty_fieldheader}
+									</th>
+									{END prod_4_qty_fieldheadercolumn}
+
+																	{BEGIN prod_5_qty_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_5_qty_class}">
+									{BEGIN prod_5_qty_fieldheader}
+																				<span {$prod_5_qty_orderlinkattrs}>
+											{$label dc prod_5_qty}
+										</span>
+									{END prod_5_qty_fieldheader}
+									</th>
+									{END prod_5_qty_fieldheadercolumn}
+
+																	{BEGIN prod_6_qty_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_6_qty_class}">
+									{BEGIN prod_6_qty_fieldheader}
+																				<span {$prod_6_qty_orderlinkattrs}>
+											{$label dc prod_6_qty}
+										</span>
+									{END prod_6_qty_fieldheader}
+									</th>
+									{END prod_6_qty_fieldheadercolumn}
+
+																	{BEGIN prod_7_qty_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_7_qty_class}">
+									{BEGIN prod_7_qty_fieldheader}
+																				<span {$prod_7_qty_orderlinkattrs}>
+											{$label dc prod_7_qty}
+										</span>
+									{END prod_7_qty_fieldheader}
+									</th>
+									{END prod_7_qty_fieldheadercolumn}
+
+																	{BEGIN prod_8_qty_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_8_qty_class}">
+									{BEGIN prod_8_qty_fieldheader}
+																				<span {$prod_8_qty_orderlinkattrs}>
+											{$label dc prod_8_qty}
+										</span>
+									{END prod_8_qty_fieldheader}
+									</th>
+									{END prod_8_qty_fieldheadercolumn}
+
+																	{BEGIN prod_9_qty_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_9_qty_class}">
+									{BEGIN prod_9_qty_fieldheader}
+																				<span {$prod_9_qty_orderlinkattrs}>
+											{$label dc prod_9_qty}
+										</span>
+									{END prod_9_qty_fieldheader}
+									</th>
+									{END prod_9_qty_fieldheadercolumn}
+
+																	{BEGIN prod_10_qty_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_10_qty_class}">
+									{BEGIN prod_10_qty_fieldheader}
+																				<span {$prod_10_qty_orderlinkattrs}>
+											{$label dc prod_10_qty}
+										</span>
+									{END prod_10_qty_fieldheader}
+									</th>
+									{END prod_10_qty_fieldheadercolumn}
+
+																	{BEGIN prod_1_utp_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_1_utp_class}">
+									{BEGIN prod_1_utp_fieldheader}
+																				<span {$prod_1_utp_orderlinkattrs}>
+											{$label dc prod_1_utp}
+										</span>
+									{END prod_1_utp_fieldheader}
+									</th>
+									{END prod_1_utp_fieldheadercolumn}
+
+																	{BEGIN prod_2_utp_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_2_utp_class}">
+									{BEGIN prod_2_utp_fieldheader}
+																				<span {$prod_2_utp_orderlinkattrs}>
+											{$label dc prod_2_utp}
+										</span>
+									{END prod_2_utp_fieldheader}
+									</th>
+									{END prod_2_utp_fieldheadercolumn}
+
+																	{BEGIN prod_3_utp_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_3_utp_class}">
+									{BEGIN prod_3_utp_fieldheader}
+																				<span {$prod_3_utp_orderlinkattrs}>
+											{$label dc prod_3_utp}
+										</span>
+									{END prod_3_utp_fieldheader}
+									</th>
+									{END prod_3_utp_fieldheadercolumn}
+
+																	{BEGIN prod_4_utp_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_4_utp_class}">
+									{BEGIN prod_4_utp_fieldheader}
+																				<span {$prod_4_utp_orderlinkattrs}>
+											{$label dc prod_4_utp}
+										</span>
+									{END prod_4_utp_fieldheader}
+									</th>
+									{END prod_4_utp_fieldheadercolumn}
+
+																	{BEGIN prod_5_utp_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_5_utp_class}">
+									{BEGIN prod_5_utp_fieldheader}
+																				<span {$prod_5_utp_orderlinkattrs}>
+											{$label dc prod_5_utp}
+										</span>
+									{END prod_5_utp_fieldheader}
+									</th>
+									{END prod_5_utp_fieldheadercolumn}
+
+																	{BEGIN prod_6_utp_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_6_utp_class}">
+									{BEGIN prod_6_utp_fieldheader}
+																				<span {$prod_6_utp_orderlinkattrs}>
+											{$label dc prod_6_utp}
+										</span>
+									{END prod_6_utp_fieldheader}
+									</th>
+									{END prod_6_utp_fieldheadercolumn}
+
+																	{BEGIN prod_7_utp_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_7_utp_class}">
+									{BEGIN prod_7_utp_fieldheader}
+																				<span {$prod_7_utp_orderlinkattrs}>
+											{$label dc prod_7_utp}
+										</span>
+									{END prod_7_utp_fieldheader}
+									</th>
+									{END prod_7_utp_fieldheadercolumn}
+
+																	{BEGIN prod_8_utp_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_8_utp_class}">
+									{BEGIN prod_8_utp_fieldheader}
+																				<span {$prod_8_utp_orderlinkattrs}>
+											{$label dc prod_8_utp}
+										</span>
+									{END prod_8_utp_fieldheader}
+									</th>
+									{END prod_8_utp_fieldheadercolumn}
+
+																	{BEGIN prod_9_utp_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_9_utp_class}">
+									{BEGIN prod_9_utp_fieldheader}
+																				<span {$prod_9_utp_orderlinkattrs}>
+											{$label dc prod_9_utp}
+										</span>
+									{END prod_9_utp_fieldheader}
+									</th>
+									{END prod_9_utp_fieldheadercolumn}
+
+																	{BEGIN prod_10_utp_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$prod_10_utp_class}">
+									{BEGIN prod_10_utp_fieldheader}
+																				<span {$prod_10_utp_orderlinkattrs}>
+											{$label dc prod_10_utp}
+										</span>
+									{END prod_10_utp_fieldheader}
+									</th>
+									{END prod_10_utp_fieldheadercolumn}
+
+																	{BEGIN Site_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$Site_class}">
+									{BEGIN Site_fieldheader}
+																				<span {$Site_orderlinkattrs}>
+											{$label dc Site}
+										</span>
+									{END Site_fieldheader}
+									</th>
+									{END Site_fieldheadercolumn}
+
+																	{BEGIN gstin_no_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$gstin_no_class}">
+									{BEGIN gstin_no_fieldheader}
+																				<span {$gstin_no_orderlinkattrs}>
+											{$label dc gstin_no}
+										</span>
+									{END gstin_no_fieldheader}
+									</th>
+									{END gstin_no_fieldheadercolumn}
+
+																	{BEGIN transporter_fieldheadercolumn}
+									<th class="rnr-gridfieldlabel {$transporter_class}">
+									{BEGIN transporter_fieldheader}
+																				<span {$transporter_orderlinkattrs}>
+											{$label dc transporter}
+										</span>
+									{END transporter_fieldheader}
+									</th>
+									{END transporter_fieldheadercolumn}
+
+
+									
+									<th class="rnr-edge">&nbsp;</th>
+									{BEGIN endrecordheader_block}
+									<th class="rnr-cs">&nbsp;</th>
+									
+									{END endrecordheader_block}
+									
+									{END record_header}
+									
+								</tr>
+								{END grid_header}
+
+						</thead>
+						<tbody>	
+															{BEGIN grid_row}
+								<tr class="rnr-row style1 {$rowclass}" {$rowattrs} {$rowstyle}>
+									{BEGIN grid_record}
+									{BEGIN listIcons_column}
+									<td class="rnr-cc rnr-bc rnr-icons" iEditCont="all" {$rowstyle} {$recordattrs}>
+																		{BEGIN edit_column}
+									{BEGIN edit_link}
+																			<a class="rnr-button-img" {$editlink_attrs} data-icon="edit" title="Edit"></a>
+									{END edit_link}
+									{END edit_column}
+
+									
+									
+																		{BEGIN view_column}
+									{BEGIN view_link}
+																			<a class="rnr-button-img" {$viewlink_attrs} data-icon="view" title="View"></a>
+									{END view_link}
+									{END view_column}
+									</td>	
+									{END listIcons_column}	
+
+																		{BEGIN checkbox_column}
+									<td class="rnr-bc" iEditCont="checkBox" {$rowstyle} {$recordattrs}>
+									{BEGIN checkbox}
+									<input type="checkbox" {$checkbox_attrs}>
+									{END checkbox}
+									</td>
+									{END checkbox_column}
+
+
+										{BEGIN id_fieldcolumn}
+	<td class="{$id_class}" {$id_style} {$recordattrs}>
+		{$id_value}
+	</td>
+{END id_fieldcolumn}
+
+	{BEGIN dc_no_fieldcolumn}
+	<td class="{$dc_no_class}" {$dc_no_style} {$recordattrs}>
+		{$dc_no_value}
+	</td>
+{END dc_no_fieldcolumn}
+
+	{BEGIN date_fieldcolumn}
+	<td class="{$date_class}" {$date_style} {$recordattrs}>
+		{$date_value}
+	</td>
+{END date_fieldcolumn}
+
+	{BEGIN party_name_fieldcolumn}
+	<td class="{$party_name_class}" {$party_name_style} {$recordattrs}>
+		{$party_name_value}
+	</td>
+{END party_name_fieldcolumn}
+
+	{BEGIN party_address_fieldcolumn}
+	<td class="{$party_address_class}" {$party_address_style} {$recordattrs}>
+		{$party_address_value}
+	</td>
+{END party_address_fieldcolumn}
+
+	{BEGIN your_order_no_fieldcolumn}
+	<td class="{$your_order_no_class}" {$your_order_no_style} {$recordattrs}>
+		{$your_order_no_value}
+	</td>
+{END your_order_no_fieldcolumn}
+
+	{BEGIN order_date_fieldcolumn}
+	<td class="{$order_date_class}" {$order_date_style} {$recordattrs}>
+		{$order_date_value}
+	</td>
+{END order_date_fieldcolumn}
+
+	{BEGIN prod_1_fieldcolumn}
+	<td class="{$prod_1_class}" {$prod_1_style} {$recordattrs}>
+		{$prod_1_value}
+	</td>
+{END prod_1_fieldcolumn}
+
+	{BEGIN prod_2_fieldcolumn}
+	<td class="{$prod_2_class}" {$prod_2_style} {$recordattrs}>
+		{$prod_2_value}
+	</td>
+{END prod_2_fieldcolumn}
+
+	{BEGIN prod_3_fieldcolumn}
+	<td class="{$prod_3_class}" {$prod_3_style} {$recordattrs}>
+		{$prod_3_value}
+	</td>
+{END prod_3_fieldcolumn}
+
+	{BEGIN prod_4_fieldcolumn}
+	<td class="{$prod_4_class}" {$prod_4_style} {$recordattrs}>
+		{$prod_4_value}
+	</td>
+{END prod_4_fieldcolumn}
+
+	{BEGIN prod_5_fieldcolumn}
+	<td class="{$prod_5_class}" {$prod_5_style} {$recordattrs}>
+		{$prod_5_value}
+	</td>
+{END prod_5_fieldcolumn}
+
+	{BEGIN prod_6_fieldcolumn}
+	<td class="{$prod_6_class}" {$prod_6_style} {$recordattrs}>
+		{$prod_6_value}
+	</td>
+{END prod_6_fieldcolumn}
+
+	{BEGIN prod_7_fieldcolumn}
+	<td class="{$prod_7_class}" {$prod_7_style} {$recordattrs}>
+		{$prod_7_value}
+	</td>
+{END prod_7_fieldcolumn}
+
+	{BEGIN prod_8_fieldcolumn}
+	<td class="{$prod_8_class}" {$prod_8_style} {$recordattrs}>
+		{$prod_8_value}
+	</td>
+{END prod_8_fieldcolumn}
+
+	{BEGIN prod_9_fieldcolumn}
+	<td class="{$prod_9_class}" {$prod_9_style} {$recordattrs}>
+		{$prod_9_value}
+	</td>
+{END prod_9_fieldcolumn}
+
+	{BEGIN prod_10_fieldcolumn}
+	<td class="{$prod_10_class}" {$prod_10_style} {$recordattrs}>
+		{$prod_10_value}
+	</td>
+{END prod_10_fieldcolumn}
+
+	{BEGIN prod_1_qty_fieldcolumn}
+	<td class="{$prod_1_qty_class}" {$prod_1_qty_style} {$recordattrs}>
+		{$prod_1_qty_value}
+	</td>
+{END prod_1_qty_fieldcolumn}
+
+	{BEGIN prod_2_qty_fieldcolumn}
+	<td class="{$prod_2_qty_class}" {$prod_2_qty_style} {$recordattrs}>
+		{$prod_2_qty_value}
+	</td>
+{END prod_2_qty_fieldcolumn}
+
+	{BEGIN prod_3_qty_fieldcolumn}
+	<td class="{$prod_3_qty_class}" {$prod_3_qty_style} {$recordattrs}>
+		{$prod_3_qty_value}
+	</td>
+{END prod_3_qty_fieldcolumn}
+
+	{BEGIN prod_4_qty_fieldcolumn}
+	<td class="{$prod_4_qty_class}" {$prod_4_qty_style} {$recordattrs}>
+		{$prod_4_qty_value}
+	</td>
+{END prod_4_qty_fieldcolumn}
+
+	{BEGIN prod_5_qty_fieldcolumn}
+	<td class="{$prod_5_qty_class}" {$prod_5_qty_style} {$recordattrs}>
+		{$prod_5_qty_value}
+	</td>
+{END prod_5_qty_fieldcolumn}
+
+	{BEGIN prod_6_qty_fieldcolumn}
+	<td class="{$prod_6_qty_class}" {$prod_6_qty_style} {$recordattrs}>
+		{$prod_6_qty_value}
+	</td>
+{END prod_6_qty_fieldcolumn}
+
+	{BEGIN prod_7_qty_fieldcolumn}
+	<td class="{$prod_7_qty_class}" {$prod_7_qty_style} {$recordattrs}>
+		{$prod_7_qty_value}
+	</td>
+{END prod_7_qty_fieldcolumn}
+
+	{BEGIN prod_8_qty_fieldcolumn}
+	<td class="{$prod_8_qty_class}" {$prod_8_qty_style} {$recordattrs}>
+		{$prod_8_qty_value}
+	</td>
+{END prod_8_qty_fieldcolumn}
+
+	{BEGIN prod_9_qty_fieldcolumn}
+	<td class="{$prod_9_qty_class}" {$prod_9_qty_style} {$recordattrs}>
+		{$prod_9_qty_value}
+	</td>
+{END prod_9_qty_fieldcolumn}
+
+	{BEGIN prod_10_qty_fieldcolumn}
+	<td class="{$prod_10_qty_class}" {$prod_10_qty_style} {$recordattrs}>
+		{$prod_10_qty_value}
+	</td>
+{END prod_10_qty_fieldcolumn}
+
+	{BEGIN prod_1_utp_fieldcolumn}
+	<td class="{$prod_1_utp_class}" {$prod_1_utp_style} {$recordattrs}>
+		{$prod_1_utp_value}
+	</td>
+{END prod_1_utp_fieldcolumn}
+
+	{BEGIN prod_2_utp_fieldcolumn}
+	<td class="{$prod_2_utp_class}" {$prod_2_utp_style} {$recordattrs}>
+		{$prod_2_utp_value}
+	</td>
+{END prod_2_utp_fieldcolumn}
+
+	{BEGIN prod_3_utp_fieldcolumn}
+	<td class="{$prod_3_utp_class}" {$prod_3_utp_style} {$recordattrs}>
+		{$prod_3_utp_value}
+	</td>
+{END prod_3_utp_fieldcolumn}
+
+	{BEGIN prod_4_utp_fieldcolumn}
+	<td class="{$prod_4_utp_class}" {$prod_4_utp_style} {$recordattrs}>
+		{$prod_4_utp_value}
+	</td>
+{END prod_4_utp_fieldcolumn}
+
+	{BEGIN prod_5_utp_fieldcolumn}
+	<td class="{$prod_5_utp_class}" {$prod_5_utp_style} {$recordattrs}>
+		{$prod_5_utp_value}
+	</td>
+{END prod_5_utp_fieldcolumn}
+
+	{BEGIN prod_6_utp_fieldcolumn}
+	<td class="{$prod_6_utp_class}" {$prod_6_utp_style} {$recordattrs}>
+		{$prod_6_utp_value}
+	</td>
+{END prod_6_utp_fieldcolumn}
+
+	{BEGIN prod_7_utp_fieldcolumn}
+	<td class="{$prod_7_utp_class}" {$prod_7_utp_style} {$recordattrs}>
+		{$prod_7_utp_value}
+	</td>
+{END prod_7_utp_fieldcolumn}
+
+	{BEGIN prod_8_utp_fieldcolumn}
+	<td class="{$prod_8_utp_class}" {$prod_8_utp_style} {$recordattrs}>
+		{$prod_8_utp_value}
+	</td>
+{END prod_8_utp_fieldcolumn}
+
+	{BEGIN prod_9_utp_fieldcolumn}
+	<td class="{$prod_9_utp_class}" {$prod_9_utp_style} {$recordattrs}>
+		{$prod_9_utp_value}
+	</td>
+{END prod_9_utp_fieldcolumn}
+
+	{BEGIN prod_10_utp_fieldcolumn}
+	<td class="{$prod_10_utp_class}" {$prod_10_utp_style} {$recordattrs}>
+		{$prod_10_utp_value}
+	</td>
+{END prod_10_utp_fieldcolumn}
+
+	{BEGIN Site_fieldcolumn}
+	<td class="{$Site_class}" {$Site_style} {$recordattrs}>
+		{$Site_value}
+	</td>
+{END Site_fieldcolumn}
+
+	{BEGIN gstin_no_fieldcolumn}
+	<td class="{$gstin_no_class}" {$gstin_no_style} {$recordattrs}>
+		{$gstin_no_value}
+	</td>
+{END gstin_no_fieldcolumn}
+
+	{BEGIN transporter_fieldcolumn}
+	<td class="{$transporter_class}" {$transporter_style} {$recordattrs}>
+		{$transporter_value}
+	</td>
+{END transporter_fieldcolumn}
+
+
+									<td class="rnr-edge" {$recordattrs}>&nbsp;</td>
+									{BEGIN endrecord_block}
+									<td class="rnr-cs" {$endrecordblock_attrs}>&nbsp;</td>
+									{END endrecord_block}
+																	
+									{END grid_record}
+
+								</tr>
+								{END grid_row}
+															
+						</tbody>
+					</table>
+					
+
+{END grid_block}
+
+
+
+{END container_grid}
+
+
+
+{BEGIN container_pagination}
+<div class="rnr-c rnr-ch rnr-c-pagination">
+
+{BEGIN pagination_block}
+<div  class="style1 rnr-bc rnr-b-pagination {$brickclass_pagination}">{$pagination}</div>
+{END pagination_block}
+
+
+</div>
+{END container_pagination}
+
+
+			</div>
+			<div class="rnr-right {$blockclass_right}">
+				
+			</div>
+		</div>
+		<div class="rnr-bottom {$blockclass_bottom}">
+			<!--%%bottom%%-->
+		</div>
+	</div>
+		
+		{$footer}
+	{END body}
+	</body>
+</html>

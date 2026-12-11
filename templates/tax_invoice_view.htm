@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<HTML {$html_attrs}><HEAD><TITLE>{$pagetitle}</TITLE> 
+<META http-equiv="X-UA-Compatible" content="IE=Edge"> 
+<META name="viewport" content="width=device-width, initial-scale=1.0"> 
+<META http-equiv="Content-Type" content="text/html; charset=utf-8"><LINK href="styles/default.css" rel="stylesheet" type="text/css">{BEGIN rtlCSS}<LINK href="styles/defaultRTL.css" rel="stylesheet" type="text/css">{END rtlCSS}{BEGIN styleCSSFiles}<LINK href="{$stylepath}" rel="stylesheet" type="text/css">{END styleCSSFiles} 
+<META name="GENERATOR" content="MSHTML 11.00.10570.1001"> 
+<STYLE type="text/css" media="print">
+.dontprint
+{ display: none; }
+</STYLE>
+ 
+<SCRIPT type="63615c8b4fc44e0e680725a2-text/javascript">
+    function printpage() {
+        //Get the print button and put it into a variable
+        var printButton = document.getElementById("printpagebutton");
+        //Set the print button visibility to 'hidden' 
+        printButton.style.visibility = 'hidden';
+        //Print the page content
+        window.print()
+        //Set the print button to 'visible' again 
+        //[Delete this line if you want it to stay hidden after printing]
+        printButton.style.visibility = 'visible';
+    }
+</SCRIPT>
+ </HEAD> 
+<BODY class="{$stylename} function-view" {$bodyattrs}>{BEGIN body}
+{$header} 
+<div style="width: 98%">
+<TABLE width="100%" bordercolor="" bgcolor="#ffffff" border="0" cellspacing="2" 
+cellpadding="1">
+  <TBODY>
+  <TR>
+    <TD align="center">Subject to Hyderabad 
+    Jursidiction</TD> 
+</TR></TBODY></TABLE>
+<TABLE width="100%" border="1">
+  <TBODY>
+  <TR>
+    <TD>
+      <TABLE width="100%" align="center" bordercolor="" bgcolor="#ffffff" 
+      border="0" cellspacing="1" cellpadding="1">
+        <TBODY style="color: rgb(0, 0, 0);">
+        <TR>
+          <TD width="17%"><IMG width="171" height="122" align="top" alt="logo" src="images/small_logo.jpg" style="padding-left: 3%"></TD>
+          <TD width="45%" align="center" style="color: rgb(0, 0, 0);"><FONT 
+            size="+2" style="color: white; background-color: black;">GST 
+            INVOICE</FONT><BR><SPAN style="color: rgb(255, 0, 0); font-size: 24px; font-weight: bold;">MAHALAKSHMI ENTERPRISES</SPAN><BR><SPAN style="color: rgb(0, 0, 0); font-size: 12px;"><STRONG> 
+            Material Suppliers for: HOT COLD-THERMAL INSULATION 
+            MATERIALS</STRONG></SPAN> <BR> Mahalakshmi's Arcade, Plot 202, Navodaya Industrial park, IDA, Cherlapally, Hyderabd-500051.
+<BR>E-mail 
+            - <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3d55445913505c555c515c564e5550547d5a505c5451135e5250">[email&#160;protected]</a>; <br> MSME UDAYAM - TS-02-0001880 
+            <br>
+          Warehouse: Plot, 41, Mahalakshmi's Pride, Kuntloor, R.R. Dist. <br> Contact: +91 9948094591, 9959981589 </TD>
+          <!--<TD width="18%">
+            <TABLE width="183" align="center" frame="box">
+              <TBODY>
+              <TR>
+                <TD>GODOWN</TD></TR>
+              <TR>
+                <TD>H. No. 2-24/88/1/A,</TD></TR>
+              <TR>
+                <TD>IDA, Uppal, Hyderabad-39</TD></TR></TBODY></TABLE></TD> -->
+          <TD width="20%">GSTIN No. 36AEEPB7616K1ZI<BR>PAN No. 
+            AEEPB7616K<BR>Banker: CANARA Bank.<BR><B>C/Ac. No. 2818285000001</B> 
+            <BR><B>RTGS:CNRB0002818</B> </TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+<STYLE>
+			{$containerCss}
+		</STYLE>
+ 
+<TABLE width="100%" align="center" bordercolor="" bgcolor="#ffffff" border="1" 
+rules="all" cellspacing="1" cellpadding="1">
+  <TBODY style="color: rgb(0, 0, 0); font-size: 15px;">
+  <TR>
+    <TD style="max-width: 170px;" rowspan="3">&nbsp;To, <B>
+      {$party_name_value}</B><BR> &nbsp;
+      {$party_address_value} </TD>
+      
+    <TD style="text-align: center; max-width: 40px;">&nbsp; Party&nbsp;GSTIN 
+    No</TD>
+    <TD style="max-width: 60px;">&nbsp; Invoice No.</TD>
+    <TD class="runner-cc">
+      {$invoice_no_value}</TD>
+    <TD style="max-width: 30px;">&nbsp; Date </TD>
+    <TD>
+      {$invoice_date_value}&nbsp; </TD>
+    <TD class="runner-cc">Transporter</TD>
+    <TD class="runner-cc">
+      {$transporter_value}</TD>
+    </TR>
+  <TR>
+    <TD align="center" rowspan="2">&nbsp; 
+      {$tin_no_value}</TD>
+    <TD style="max-width: 50px;">&nbsp; Order No</TD>
+    <TD class="runner-cc">
+      {$order_no_value}</TD>
+    <TD style="max-width: 30px;">&nbsp; Date</TD>
+    <TD>&nbsp; 
+      {$order_date_value}</TD>
+    <TD class="runner-cc">Vehicle No.</TD>
+    <TD class="runner-cc">
+      {$vehicle_no_value}</TD></TR>
+  <TR>
+    <TD style="max-width: 50px;">&nbsp; DC. No</TD>
+    <TD class="runner-cc">
+      {$dc_no_value}</TD>
+    <TD style="max-width: 30px;">&nbsp; Date</TD>
+    <TD>&nbsp; 
+      {$dc_date_value}</TD>
+    <TD class="runner-cc">State Code</TD>
+    <TD class="runner-cc">{$state_code_value}</TD></TR>
+    <tr><TD style="max-width: 500%;" rowspan="3">&nbsp;Shipping Address <B>
+      </TD><td  colspan="6"> {$shipping_value}</td></tr>
+    </TBODY>
+
+    </TABLE>
+<TABLE width="100%" align="center" bordercolor="" bgcolor="#ffffff" border="1" 
+rules="all" cellspacing="1" cellpadding="1">
+  <TBODY align="center" style="color: rgb(0, 0, 0); font-size: 14px; font-weight: bold;">
+  <TR align="center" style="color: rgb(0, 0, 0); font-size: 15px; font-weight: bold;">
+    <TD>&nbsp;Name of Product</TD>
+    <TD>HSN Code&nbsp;</TD>
+    <TD>Qty&nbsp;</TD>
+    <TD class="runner-cc"></TD>
+    <TD>Rate&nbsp;</TD>
+    <TD>Amount&nbsp;</TD>
+    <TD colspan="2">CGST&nbsp;</TD>
+    
+    <TD colspan="2">SGST&nbsp;</TD>
+    
+    <TD colspan="2">IGST&nbsp;</TD>
+    
+    <TD>Total&nbsp;</TD></TR>
+  <TR>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD class="runner-cc"></TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;Rate</TD>
+    <TD>&nbsp;Amount</TD>
+    <TD>&nbsp;Rate</TD>
+    <TD>Amount&nbsp;</TD>
+    <TD>Rate&nbsp;</TD>
+    <TD>Amount&nbsp;</TD>
+    <TD>&nbsp;</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_1_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_1_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_2_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_2_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_3_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_3_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_4_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_4_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_5_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_5_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_6_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_6_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_7_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_7_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_8_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_8_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_gtotal_value}</TD></TR></TBODY></TABLE>
+<TABLE width="100%" bordercolor="" bgcolor="#ffffff" border="1" rules="all" 
+cellspacing="1" cellpadding="1">
+  <TBODY style="color: rgb(0, 0, 0); font-size: 15px; font-weight: bold;">
+  <TR>
+    <TD valign="bottom" rowspan="6">&nbsp;Total Invoice Amount in Words: 
+      {$rupees_in_words_value}</TD>
+    <TD>&nbsp;Total Amount Before Tax</TD>
+    <TD>&nbsp;
+      {$total_value}.00</TD></TR>
+  <TR>
+    <TD>&nbsp;Add: CGST</TD>
+    <TD>&nbsp; 
+      {$cgst_total_value}</TD></TR>
+  <TR>
+    <TD>&nbsp;Add:SGST</TD>
+    <TD>&nbsp; 
+      {$sgst_total_value}</TD></TR>
+  <TR>
+    <TD>&nbsp;Add: IGST</TD>
+    <TD>&nbsp; 
+      {$igst_total_value}</TD></TR>
+  <TR>
+    <TD>&nbsp;Tax Amount : GST</TD>
+    <TD>&nbsp; 
+      {$total_gst_value}</TD></TR>
+  <TR>
+    <TD>&nbsp;Total Amount After Tax</TD>
+    <TD>&nbsp; 
+      {$grand_grand_total_value}</TD></TR>
+  <TR>
+    <TD colspan="3">
+      <DIV style="color: rgb(0, 0, 0); padding-left: 25px;"><FONT size="+1" 
+      style="color: white; background-color: black;">Buyers Copy</FONT> 
+      <DIV style="text-align: right; padding-right: 190px; padding-bottom: 10px;"> 
+      For Mahalakshmi Enterprises</DIV></DIV></TD></TR></TBODY></TABLE>
+<P style="page-break-after: always;"><!-- pagebreak --></P>
+<TABLE width="100%" bordercolor="" bgcolor="#ffffff" border="0" cellspacing="2" 
+cellpadding="1">
+  <TBODY>
+  <TR>
+    <TD align="center">Subject to Hyderabad 
+    Jursidiction</TD> 
+</TR></TBODY></TABLE>
+<TABLE width="100%" border="1">
+  <TBODY>
+  <TR>
+    <TD>
+      <TABLE width="100%" align="center" bordercolor="" bgcolor="#ffffff" 
+      border="0" cellspacing="1" cellpadding="1">
+        <TBODY style="color: rgb(0, 0, 0);">
+        <TR>
+          <TD width="17%"><IMG width="171" height="122" align="top" alt="logo" src="images/small_logo.jpg" style="padding-left: 3%"></TD>
+          <TD width="45%" align="center" style="color: rgb(0, 0, 0);"><FONT 
+            size="+2" style="color: white; background-color: black;">GST 
+            INVOICE</FONT><BR><SPAN style="color: rgb(255, 0, 0); font-size: 24px; font-weight: bold;">MAHALAKSHMI 
+            ENTERPRISES</SPAN><BR><SPAN style="color: rgb(0, 0, 0); font-size: 12px;"><STRONG> 
+            Material Suppliers for: HOT COLD-THERMAL INSULATION 
+            MATERIALS</STRONG></SPAN> <BR> Mahalakshmi's Arcade, Plot 202, Navodaya Industrial park, IDA, Cherlapally, Hyderabad-500051. <BR> Phone: 040 - 27034591, 
+            Telefax: 040-27037654<BR>  E-mail 
+            - <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3951405d17545851585558524a515450795e54585055175a5654">[email&#160;protected]</a>; <br>MSME UDAYAM - TS-02-0001880  <br>
+          Warehouse: Plot, 41, Mahalakshmi's Pride, Kuntloor, R.R. Dist.  <br> Contact: +91 9948094591, 9959981589  </TD>
+         <!-- <TD width="18%">
+            <TABLE width="183" align="center" frame="box">
+              <TBODY>
+              <TR>
+                <TD>GODOWN</TD></TR>
+              <TR>
+                <TD>H. No. 2-24/88/1/A,</TD></TR>
+              <TR>
+                <TD>IDA, Uppal, Hyderabad-39</TD></TR></TBODY></TABLE></TD> -->
+          <TD width="20%">GSTIN No. 36AEEPB7616K1ZI<BR>PAN No. 
+            AEEPB7616K<BR>Banker: CANARA Bank.<BR><B>C/Ac. No. 2818285000001</B> 
+            <BR><B>RTGS:CNRB0002818</B>  </TD>
+          </TR>
+        </TBODY>
+      </TABLE>
+    </TD></TR>
+  </TBODY>
+</TABLE>
+<STYLE>
+      {$containerCss}
+    </STYLE>
+ 
+<TABLE width="100%" align="center" bordercolor="" bgcolor="#ffffff" border="1" 
+rules="all" cellspacing="1" cellpadding="1">
+  <TBODY style="color: rgb(0, 0, 0); font-size: 15px;">
+  <TR>
+    <TD style="max-width: 170px;" rowspan="3">&nbsp;To, <B>
+      {$party_name_value}</B><BR> &nbsp;
+      {$party_address_value} </TD>
+    <TD style="text-align: center; max-width: 40px;">&nbsp; Party&nbsp;GSTIN 
+    No</TD>
+    <TD style="max-width: 60px;">&nbsp; Invoice No.</TD>
+    <TD class="runner-cc">
+      {$invoice_no_value}</TD>
+    <TD style="max-width: 30px;">&nbsp; Date </TD>
+    <TD>
+      {$invoice_date_value}&nbsp; </TD>
+    <TD class="runner-cc">Transporter</TD>
+    <TD class="runner-cc">
+      {$transporter_value}</TD></TR>
+  <TR>
+    <TD align="center" rowspan="2">&nbsp; 
+      {$tin_no_value}</TD>
+    <TD style="max-width: 50px;">&nbsp; Order No</TD>
+    <TD class="runner-cc">
+      {$order_no_value}</TD>
+    <TD style="max-width: 30px;">&nbsp; Date</TD>
+    <TD>&nbsp; 
+      {$order_date_value}</TD>
+    <TD class="runner-cc">Vehicle No.</TD>
+    <TD class="runner-cc">
+      {$vehicle_no_value}</TD></TR>
+  <TR>
+    <TD style="max-width: 50px;">&nbsp; DC. No</TD>
+    <TD class="runner-cc">
+      {$dc_no_value}</TD>
+    <TD style="max-width: 30px;">&nbsp; Date</TD>
+    <TD>&nbsp; 
+      {$dc_date_value}</TD>
+    <TD class="runner-cc">State Code</TD>
+    <TD class="runner-cc">
+      {$state_code_value}</TD></TR>
+<tr><TD style="max-width: 500%;" rowspan="3">&nbsp;Shipping Address <B>
+      </TD><td  colspan="6"> {$shipping_value}</td></tr>
+    </TBODY></TABLE>
+<TABLE width="100%" align="center" bordercolor="" bgcolor="#ffffff" border="1" 
+rules="all" cellspacing="1" cellpadding="1">
+  <TBODY align="center" style="color: rgb(0, 0, 0); font-size: 14px; font-weight: bold;">
+  <TR align="center" style="color: rgb(0, 0, 0); font-size: 15px; font-weight: bold;">
+    <TD>&nbsp;Name of Product</TD>
+    <TD>HSN Code&nbsp;</TD>
+    <TD>Qty&nbsp;</TD>
+    <TD class="runner-cc"></TD>
+    <TD>Rate&nbsp;</TD>
+    <TD>Amount&nbsp;</TD>
+    <TD colspan="2">CGST&nbsp;</TD>
+    
+    <TD colspan="2">SGST&nbsp;</TD>
+    
+    <TD colspan="2">IGST&nbsp;</TD>
+    
+    <TD>Total&nbsp;</TD></TR>
+  <TR>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD class="runner-cc"></TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;Rate</TD>
+    <TD>&nbsp;Amount</TD>
+    <TD>&nbsp;Rate</TD>
+    <TD>Amount&nbsp;</TD>
+    <TD>Rate&nbsp;</TD>
+    <TD>Amount&nbsp;</TD>
+    <TD>&nbsp;</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_1_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_1_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_2_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_2_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_3_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_3_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_4_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_4_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_5_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_5_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_6_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_6_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_7_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_7_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_8_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_8_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_gtotal_value}</TD></TR></TBODY></TABLE>
+<TABLE width="100%" bordercolor="" bgcolor="#ffffff" border="1" rules="all" 
+cellspacing="1" cellpadding="1">
+  <TBODY style="color: rgb(0, 0, 0); font-size: 15px; font-weight: bold;">
+  <TR>
+    <TD valign="bottom" rowspan="6">&nbsp;Total Invoice Amount in Words: 
+      {$rupees_in_words_value}</TD>
+    <TD>&nbsp;Total Amount Before Tax</TD>
+    <TD>&nbsp;
+      {$total_value}.00</TD></TR>
+  <TR>
+    <TD>&nbsp;Add: CGST</TD>
+    <TD>&nbsp; 
+      {$cgst_total_value}</TD></TR>
+  <TR>
+    <TD>&nbsp;Add:SGST</TD>
+    <TD>&nbsp; 
+      {$sgst_total_value}</TD></TR>
+  <TR>
+    <TD>&nbsp;Add: IGST</TD>
+    <TD>&nbsp; 
+      {$igst_total_value}</TD></TR>
+  <TR>
+    <TD>&nbsp;Tax Amount : GST</TD>
+    <TD>&nbsp; 
+      {$total_gst_value}</TD></TR>
+  <TR>
+    <TD>&nbsp;Total Amount After Tax</TD>
+    <TD>&nbsp; 
+      {$grand_grand_total_value}</TD></TR>
+  <TR>
+    <TD colspan="3">
+      <DIV style="color: rgb(0, 0, 0); padding-left: 25px;"><FONT size="+1" 
+      style="color: white; background-color: black;">Transporter Copy</FONT> 
+      <DIV style="text-align: right; padding-right: 190px; padding-bottom: 10px;"> 
+      For Mahalakshmi Enterprises</DIV></DIV></TD></TR></TBODY></TABLE>
+<P style="page-break-after: always;"><!-- pagebreak --></P>
+<TABLE width="100%" bordercolor="" bgcolor="#ffffff" border="0" cellspacing="2" 
+cellpadding="1">
+  <TBODY>
+  <TR>
+    <TD align="center">Subject to Hyderabad 
+    Jursidiction</TD> 
+</TR></TBODY></TABLE>
+<TABLE width="100%" border="1">
+  <TBODY>
+  <TR>
+    <TD>
+      <TABLE width="100%" align="center" bordercolor="" bgcolor="#ffffff" 
+      border="0" cellspacing="1" cellpadding="1">
+        <TBODY style="color: rgb(0, 0, 0);">
+        <TR>
+          <TD width="17%"><IMG width="171" height="122" align="top" alt="logo" src="images/small_logo.jpg" style="padding-left: 3%"></TD>
+          <TD width="45%" align="center" style="color: rgb(0, 0, 0);"><FONT 
+            size="+2" style="color: white; background-color: black;">GST 
+            INVOICE</FONT><BR><SPAN style="color: rgb(255, 0, 0); font-size: 24px; font-weight: bold;">MAHALAKSHMI 
+            ENTERPRISES</SPAN><BR><SPAN style="color: rgb(0, 0, 0); font-size: 12px;"><STRONG> 
+            Material Suppliers for: HOT COLD-THERMAL INSULATION 
+            MATERIALS</STRONG></SPAN> <BR> Mahalakshmi's Arcade,Plot 202,Navodaya Industrial Park, IDA, 
+                                                 Cherlapally, Hyderabad - 500051. <BR> Phone: 040 - 27034591, 
+            Telefax: 040-27037654<BR>  E-mail 
+            - <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4c24352862212d242d202d273f2421250c2b212d2520622f2321">[email&#160;protected]</a>; <br> MSME UDAYAM - TS-02-0001880  <br>
+          Warehouse: Plot, 41, Mahalakshmi's Pride, Kuntloor, R.R. Dist. <br> Contact: +91 9948094591, 9959981589 </TD>
+          <!-- <TD width="18%">
+           <TABLE width="183" align="center" frame="box">
+              <TBODY>
+              <TR>
+                <TD>GODOWN</TD></TR>
+              <TR>
+                <TD>H. No. 2-24/88/1/A,</TD></TR>
+              <TR>
+                <TD>IDA, Uppal, Hyderabad-39</TD></TR></TBODY></TABLE></TD> -->
+          <TD width="20%">GSTIN No. 36AEEPB7616K1ZI<BR>PAN No. 
+            AEEPB7616K<BR>Banker: CANARA Bank.<BR><B>C/Ac. No. 2818285000001</B> 
+            <BR><B>RTGS:CNRB0002818</B>  </TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+<STYLE>
+      {$containerCss}
+    </STYLE>
+ 
+<TABLE width="100%" align="center" bordercolor="" bgcolor="#ffffff" border="1" 
+rules="all" cellspacing="1" cellpadding="1">
+  <TBODY style="color: rgb(0, 0, 0); font-size: 15px;">
+  <TR>
+    <TD style="max-width: 170px;" rowspan="3">&nbsp;To, <B>
+      {$party_name_value}</B><BR> &nbsp;
+      {$party_address_value} </TD>
+    <TD style="text-align: center; max-width: 40px;">&nbsp; Party&nbsp;GSTIN 
+    No</TD>
+    <TD style="max-width: 60px;">&nbsp; Invoice No.</TD>
+    <TD class="runner-cc">
+      {$invoice_no_value}</TD>
+    <TD style="max-width: 30px;">&nbsp; Date </TD>
+    <TD>
+      {$invoice_date_value}&nbsp; </TD>
+    <TD class="runner-cc">Transporter</TD>
+    <TD class="runner-cc">
+      {$transporter_value}</TD></TR>
+  <TR>
+    <TD align="center" rowspan="2">&nbsp; 
+      {$tin_no_value}</TD>
+    <TD style="max-width: 50px;">&nbsp; Order No</TD>
+    <TD class="runner-cc">
+      {$order_no_value}</TD>
+    <TD style="max-width: 30px;">&nbsp; Date</TD>
+    <TD>&nbsp; 
+      {$order_date_value}</TD>
+    <TD class="runner-cc">Vehicle No.</TD>
+    <TD class="runner-cc">
+      {$vehicle_no_value}</TD></TR>
+  <TR>
+    <TD style="max-width: 50px;">&nbsp; DC. No</TD>
+    <TD class="runner-cc">
+      {$dc_no_value}</TD>
+    <TD style="max-width: 30px;">&nbsp; Date</TD>
+    <TD>&nbsp; 
+      {$dc_date_value}</TD>
+    <TD class="runner-cc">State Code</TD>
+    <TD class="runner-cc">
+      {$state_code_value}</TD></TR>
+<tr><TD style="max-width: 500%;" rowspan="3">&nbsp;Shipping Address <B>
+      </TD><td  colspan="6"> {$shipping_value}</td></tr>
+    </TBODY></TABLE>
+<TABLE width="100%" align="center" bordercolor="" bgcolor="#ffffff" border="1" 
+rules="all" cellspacing="1" cellpadding="1">
+  <TBODY align="center" style="color: rgb(0, 0, 0); font-size: 14px; font-weight: bold;">
+  <TR align="center" style="color: rgb(0, 0, 0); font-size: 15px; font-weight: bold;">
+    <TD>&nbsp;Name of Product</TD>
+    <TD>HSN Code&nbsp;</TD>
+    <TD>Qty&nbsp;</TD>
+    <TD class="runner-cc"></TD>
+    <TD>Rate&nbsp;</TD>
+    <TD>Amount&nbsp;</TD>
+    <TD colspan="2">CGST&nbsp;</TD>
+   
+    <TD colspan="2">SGST&nbsp;</TD>
+    
+    <TD colspan="2">IGST&nbsp;</TD>
+    
+    <TD>Total&nbsp;</TD></TR>
+  <TR>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD class="runner-cc"></TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;Rate</TD>
+    <TD>&nbsp;Amount</TD>
+    <TD>&nbsp;Rate</TD>
+    <TD>Amount&nbsp;</TD>
+    <TD>Rate&nbsp;</TD>
+    <TD>Amount&nbsp;</TD>
+    <TD>&nbsp;</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_1_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_1_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_1_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_2_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_2_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_2_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_3_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_3_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_3_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_4_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_4_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_4_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_5_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_5_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_5_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_6_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_6_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_6_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_7_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_7_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_7_gtotal_value}</TD></TR>
+  <TR>
+    <TD>&nbsp; 
+      {$prod_8_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_hsn_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_qty_value}</TD>
+    <TD class="runner-cc">
+      {$prod_8_unit_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_rate_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_total_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_cgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_cgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_sgst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_sgst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_igst_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_igst_amt_value}</TD>
+    <TD>&nbsp; 
+      {$prod_8_gtotal_value}</TD></TR></TBODY></TABLE>
+<TABLE width="100%" bordercolor="" bgcolor="#ffffff" border="1" rules="all" 
+cellspacing="1" cellpadding="1">
+  <TBODY style="color: rgb(0, 0, 0); font-size: 15px; font-weight: bold;">
+  <TR>
+    <TD valign="bottom" rowspan="6">&nbsp;Total Invoice Amount in Words: 
+      {$rupees_in_words_value}</TD>
+    <TD>&nbsp;Total Amount Before Tax</TD>
+    <TD>&nbsp;
+      {$total_value}.00</TD></TR>
+  <TR>
+    <TD>&nbsp;Add: CGST</TD>
+    <TD>&nbsp; 
+      {$cgst_total_value}</TD></TR>
+  <TR>
+    <TD>&nbsp;Add:SGST</TD>
+    <TD>&nbsp; 
+      {$sgst_total_value}</TD></TR>
+  <TR>
+    <TD>&nbsp;Add: IGST</TD>
+    <TD>&nbsp; 
+      {$igst_total_value}</TD></TR>
+  <TR>
+    <TD>&nbsp;Tax Amount : GST</TD>
+    <TD>&nbsp; 
+      {$total_gst_value}</TD></TR>
+  <TR>
+    <TD>&nbsp;Total Amount After Tax</TD>
+    <TD>&nbsp; 
+      {$grand_grand_total_value}</TD></TR>
+  <TR>
+    <TD colspan="3">
+      <DIV style="color: rgb(0, 0, 0); padding-left: 25px;"><FONT size="+1" 
+      style="color: white; background-color: black;"></FONT> 
+      <DIV style="text-align: right; padding-right: 190px; padding-bottom: 10px;"> 
+      For Mahalakshmi Enterprises</DIV></DIV></TD></TR></TBODY></TABLE>
+<DIV style="padding-top: 40px;">
+<CENTER><INPUT class="button" id="printpagebutton" onclick="if (!window.__cfRLUnblockHandlers) return false; printpage()" type="button" value="Print" data-cf-modified-63615c8b4fc44e0e680725a2-=""> 
+</CENTER></DIV>
+<P></P>
+<DIV class="bs-top">
+{BEGIN container_viewpage}
+<DIV class="container" data-container="viewpage" data-pageid="{$pageid}" {$viewpage_chiddenattr}></DIV>{END container_viewpage}
+{BEGIN container_bottombuttons}
+<DIV class="container" data-container="bottombuttons" data-pageid="{$pageid}" {$bottombuttons_chiddenattr}>
+{BEGIN container_buttons}
+<DIV class="form-group" data-container="buttons" data-pageid="{$pageid}" {$buttons_chiddenattr}>&nbsp;</DIV>{END container_buttons}</DIV>{END container_bottombuttons}</DIV>
+<DIV class="bs-middle">
+<DIV class="bs-topmiddle"></DIV>
+<DIV class="bs-left" {$blockattr_left}></DIV>
+<DIV class="bs-center"></DIV>
+<DIV class="bs-right"></DIV></DIV>
+<DIV class="bs-bottom"></DIV>
+{$footer}{END body} <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="63615c8b4fc44e0e680725a2-|49" defer></script></BODY></HTML>

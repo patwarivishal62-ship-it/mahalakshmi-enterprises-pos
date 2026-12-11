@@ -1,0 +1,1276 @@
+<!doctype html><p align=center>
+	<head>
+		<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>{$pagetitle}</title>
+
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link REL="stylesheet" href="styles/default.css" type="text/css">
+		{BEGIN rtlCSS}
+		<link REL="stylesheet" href="styles/defaultRTL.css" type="text/css">
+		{END rtlCSS}
+		{BEGIN styleCSSFiles}
+		<link REL="stylesheet" href="{$stylepath}" type="text/css">
+		{END styleCSSFiles}
+	</head>
+
+	<body class="{$stylename} function-edit" {$bodyattrs}>
+	{BEGIN body}
+		{$header}
+		<style>
+			{$containerCss}
+		</style>
+		<DIV class="bs-top">
+        
+
+{BEGIN container_editpage}
+<div {$editpage_chiddenattr} data-pageid="{$pageid}" data-container="editpage" class="container    "> 
+
+
+
+
+{BEGIN container_header}
+<div {$header_chiddenattr} data-pageid="{$pageid}" data-container="header" class="   col-md-9 col-md-offset-3"> 
+
+{BEGIN editheader}
+	<h2 {$editheader_hiddenattr} data-pageid="{$pageid}" data-brick="editheader" >{$pagetitlelabel purchase_invoice edit}</h2>
+
+{END editheader}
+
+
+
+</div>
+{END container_header}
+
+
+
+
+
+
+
+
+{BEGIN container_message}
+<div {$message_chiddenattr} data-pageid="{$pageid}" data-container="message" class="   col-md-6 col-md-offset-3"> 
+
+{BEGIN message_block}
+<div {$message_hiddenattr} data-pageid="{$pageid}" data-brick="message" class="alert {$message_class}" role="alert">
+<h5>{$message}</h5>
+<div>
+{BEGIN back_button}
+		<button class="btn btn-sm btn-default" {$backbutton_attrs}>Back to list</button>
+{END back_button}
+{BEGIN view_page_button}
+	<button class="btn btn-sm btn-default" {$view_page_button_attrs}>View</button>
+{END view_page_button}
+</div>
+</div>
+
+{END message_block}
+
+
+
+</div>
+{END container_message}
+
+
+
+
+
+
+
+</div>
+{END container_editpage}
+
+
+
+{BEGIN container_fields}
+<div {$fields_chiddenattr} data-pageid="{$pageid}" data-container="fields" class="   col-md-12 "> 
+
+
+<div {$editfields_hiddenattr} data-pageid="{$pageid}" data-brick="editfields" class="form-horizontal" role="form">
+
+
+
+			{BEGIN seller_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_seller}" data-fieldname="seller" data-signal-error-for="seller{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_seller}">
+		{BEGIN seller_label}{$label purchase_invoice seller}{END seller_label}
+	</label>
+	<div class="col-md-6" >
+		{$seller_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="seller">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice seller}
+		</div>
+	</div>
+</div>
+</div>
+{END seller_fieldblock}
+
+			{BEGIN po_date_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_po_date}" data-fieldname="po_date" data-signal-error-for="po_date{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_po_date}">
+		{BEGIN po_date_label}{$label purchase_invoice po_date}{END po_date_label}
+	</label>
+	<div class="col-md-6" >
+		{$po_date_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="po_date">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice po_date}
+		</div>
+	</div>
+</div>
+</div>
+{END po_date_fieldblock}
+
+			{BEGIN po_no_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_po_no}" data-fieldname="po_no" data-signal-error-for="po_no{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_po_no}">
+		{BEGIN po_no_label}{$label purchase_invoice po_no}{END po_no_label}
+	</label>
+	<div class="col-md-6" >
+		{$po_no_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="po_no">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice po_no}
+		</div>
+	</div>
+</div>
+</div>
+{END po_no_fieldblock}
+
+			{BEGIN shipping_address_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_shipping_address}" data-fieldname="shipping_address" data-signal-error-for="shipping_address{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_shipping_address}">
+		{BEGIN shipping_address_label}{$label purchase_invoice shipping_address}{END shipping_address_label}
+	</label>
+	<div class="col-md-6" >
+		{$shipping_address_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="shipping_address">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice shipping_address}
+		</div>
+	</div>
+</div>
+</div>
+{END shipping_address_fieldblock}
+
+			{BEGIN s1_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_s1}" data-fieldname="s1" data-signal-error-for="s1{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_s1}">
+		{BEGIN s1_label}{$label purchase_invoice s1}{END s1_label}
+	</label>
+	<div class="col-md-6" >
+		{$s1_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="s1">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice s1}
+		</div>
+	</div>
+</div>
+</div>
+{END s1_fieldblock}
+
+			{BEGIN s2_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_s2}" data-fieldname="s2" data-signal-error-for="s2{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_s2}">
+		{BEGIN s2_label}{$label purchase_invoice s2}{END s2_label}
+	</label>
+	<div class="col-md-6" >
+		{$s2_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="s2">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice s2}
+		</div>
+	</div>
+</div>
+</div>
+{END s2_fieldblock}
+
+			{BEGIN s3_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_s3}" data-fieldname="s3" data-signal-error-for="s3{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_s3}">
+		{BEGIN s3_label}{$label purchase_invoice s3}{END s3_label}
+	</label>
+	<div class="col-md-6" >
+		{$s3_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="s3">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice s3}
+		</div>
+	</div>
+</div>
+</div>
+{END s3_fieldblock}
+
+			{BEGIN s4_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_s4}" data-fieldname="s4" data-signal-error-for="s4{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_s4}">
+		{BEGIN s4_label}{$label purchase_invoice s4}{END s4_label}
+	</label>
+	<div class="col-md-6" >
+		{$s4_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="s4">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice s4}
+		</div>
+	</div>
+</div>
+</div>
+{END s4_fieldblock}
+
+			{BEGIN s5_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_s5}" data-fieldname="s5" data-signal-error-for="s5{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_s5}">
+		{BEGIN s5_label}{$label purchase_invoice s5}{END s5_label}
+	</label>
+	<div class="col-md-6" >
+		{$s5_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="s5">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice s5}
+		</div>
+	</div>
+</div>
+</div>
+{END s5_fieldblock}
+
+			{BEGIN s6_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_s6}" data-fieldname="s6" data-signal-error-for="s6{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_s6}">
+		{BEGIN s6_label}{$label purchase_invoice s6}{END s6_label}
+	</label>
+	<div class="col-md-6" >
+		{$s6_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="s6">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice s6}
+		</div>
+	</div>
+</div>
+</div>
+{END s6_fieldblock}
+
+			{BEGIN s7_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_s7}" data-fieldname="s7" data-signal-error-for="s7{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_s7}">
+		{BEGIN s7_label}{$label purchase_invoice s7}{END s7_label}
+	</label>
+	<div class="col-md-6" >
+		{$s7_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="s7">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice s7}
+		</div>
+	</div>
+</div>
+</div>
+{END s7_fieldblock}
+
+			{BEGIN s8_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_s8}" data-fieldname="s8" data-signal-error-for="s8{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_s8}">
+		{BEGIN s8_label}{$label purchase_invoice s8}{END s8_label}
+	</label>
+	<div class="col-md-6" >
+		{$s8_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="s8">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice s8}
+		</div>
+	</div>
+</div>
+</div>
+{END s8_fieldblock}
+
+			{BEGIN prod_1_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_1}" data-fieldname="prod_1" data-signal-error-for="prod_1{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_1}">
+		{BEGIN prod_1_label}{$label purchase_invoice prod_1}{END prod_1_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_1_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_1">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_1}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_1_fieldblock}
+
+			{BEGIN prod_2_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_2}" data-fieldname="prod_2" data-signal-error-for="prod_2{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_2}">
+		{BEGIN prod_2_label}{$label purchase_invoice prod_2}{END prod_2_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_2_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_2">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_2}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_2_fieldblock}
+
+			{BEGIN prod_3_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_3}" data-fieldname="prod_3" data-signal-error-for="prod_3{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_3}">
+		{BEGIN prod_3_label}{$label purchase_invoice prod_3}{END prod_3_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_3_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_3">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_3}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_3_fieldblock}
+
+			{BEGIN prod_4_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_4}" data-fieldname="prod_4" data-signal-error-for="prod_4{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_4}">
+		{BEGIN prod_4_label}{$label purchase_invoice prod_4}{END prod_4_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_4_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_4">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_4}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_4_fieldblock}
+
+			{BEGIN prod_5_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_5}" data-fieldname="prod_5" data-signal-error-for="prod_5{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_5}">
+		{BEGIN prod_5_label}{$label purchase_invoice prod_5}{END prod_5_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_5_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_5">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_5}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_5_fieldblock}
+
+			{BEGIN prod_6_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_6}" data-fieldname="prod_6" data-signal-error-for="prod_6{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_6}">
+		{BEGIN prod_6_label}{$label purchase_invoice prod_6}{END prod_6_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_6_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_6">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_6}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_6_fieldblock}
+
+			{BEGIN prod_7_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_7}" data-fieldname="prod_7" data-signal-error-for="prod_7{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_7}">
+		{BEGIN prod_7_label}{$label purchase_invoice prod_7}{END prod_7_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_7_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_7">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_7}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_7_fieldblock}
+
+			{BEGIN prod_8_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_8}" data-fieldname="prod_8" data-signal-error-for="prod_8{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_8}">
+		{BEGIN prod_8_label}{$label purchase_invoice prod_8}{END prod_8_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_8_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_8">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_8}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_8_fieldblock}
+
+			{BEGIN prod_1_qty_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_1_qty}" data-fieldname="prod_1_qty" data-signal-error-for="prod_1_qty{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_1_qty}">
+		{BEGIN prod_1_qty_label}{$label purchase_invoice prod_1_qty}{END prod_1_qty_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_1_qty_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_1_qty">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_1_qty}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_1_qty_fieldblock}
+
+			{BEGIN prod_2_qty_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_2_qty}" data-fieldname="prod_2_qty" data-signal-error-for="prod_2_qty{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_2_qty}">
+		{BEGIN prod_2_qty_label}{$label purchase_invoice prod_2_qty}{END prod_2_qty_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_2_qty_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_2_qty">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_2_qty}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_2_qty_fieldblock}
+
+			{BEGIN prod_3_qty_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_3_qty}" data-fieldname="prod_3_qty" data-signal-error-for="prod_3_qty{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_3_qty}">
+		{BEGIN prod_3_qty_label}{$label purchase_invoice prod_3_qty}{END prod_3_qty_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_3_qty_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_3_qty">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_3_qty}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_3_qty_fieldblock}
+
+			{BEGIN prod_4_qty_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_4_qty}" data-fieldname="prod_4_qty" data-signal-error-for="prod_4_qty{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_4_qty}">
+		{BEGIN prod_4_qty_label}{$label purchase_invoice prod_4_qty}{END prod_4_qty_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_4_qty_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_4_qty">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_4_qty}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_4_qty_fieldblock}
+
+			{BEGIN prod_5_qty_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_5_qty}" data-fieldname="prod_5_qty" data-signal-error-for="prod_5_qty{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_5_qty}">
+		{BEGIN prod_5_qty_label}{$label purchase_invoice prod_5_qty}{END prod_5_qty_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_5_qty_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_5_qty">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_5_qty}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_5_qty_fieldblock}
+
+			{BEGIN prod_6_qty_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_6_qty}" data-fieldname="prod_6_qty" data-signal-error-for="prod_6_qty{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_6_qty}">
+		{BEGIN prod_6_qty_label}{$label purchase_invoice prod_6_qty}{END prod_6_qty_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_6_qty_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_6_qty">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_6_qty}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_6_qty_fieldblock}
+
+			{BEGIN prod_7_qty_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_7_qty}" data-fieldname="prod_7_qty" data-signal-error-for="prod_7_qty{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_7_qty}">
+		{BEGIN prod_7_qty_label}{$label purchase_invoice prod_7_qty}{END prod_7_qty_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_7_qty_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_7_qty">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_7_qty}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_7_qty_fieldblock}
+
+			{BEGIN prod_8_qty_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_8_qty}" data-fieldname="prod_8_qty" data-signal-error-for="prod_8_qty{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_8_qty}">
+		{BEGIN prod_8_qty_label}{$label purchase_invoice prod_8_qty}{END prod_8_qty_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_8_qty_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_8_qty">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_8_qty}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_8_qty_fieldblock}
+
+			{BEGIN prod_1_unit_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_1_unit}" data-fieldname="prod_1_unit" data-signal-error-for="prod_1_unit{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_1_unit}">
+		{BEGIN prod_1_unit_label}{$label purchase_invoice prod_1_unit}{END prod_1_unit_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_1_unit_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_1_unit">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_1_unit}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_1_unit_fieldblock}
+
+			{BEGIN prod_2_unit_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_2_unit}" data-fieldname="prod_2_unit" data-signal-error-for="prod_2_unit{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_2_unit}">
+		{BEGIN prod_2_unit_label}{$label purchase_invoice prod_2_unit}{END prod_2_unit_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_2_unit_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_2_unit">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_2_unit}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_2_unit_fieldblock}
+
+			{BEGIN prod_3_unit_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_3_unit}" data-fieldname="prod_3_unit" data-signal-error-for="prod_3_unit{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_3_unit}">
+		{BEGIN prod_3_unit_label}{$label purchase_invoice prod_3_unit}{END prod_3_unit_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_3_unit_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_3_unit">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_3_unit}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_3_unit_fieldblock}
+
+			{BEGIN prod_4_unit_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_4_unit}" data-fieldname="prod_4_unit" data-signal-error-for="prod_4_unit{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_4_unit}">
+		{BEGIN prod_4_unit_label}{$label purchase_invoice prod_4_unit}{END prod_4_unit_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_4_unit_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_4_unit">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_4_unit}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_4_unit_fieldblock}
+
+			{BEGIN prod_5_unit_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_5_unit}" data-fieldname="prod_5_unit" data-signal-error-for="prod_5_unit{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_5_unit}">
+		{BEGIN prod_5_unit_label}{$label purchase_invoice prod_5_unit}{END prod_5_unit_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_5_unit_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_5_unit">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_5_unit}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_5_unit_fieldblock}
+
+			{BEGIN prod_6_unit_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_6_unit}" data-fieldname="prod_6_unit" data-signal-error-for="prod_6_unit{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_6_unit}">
+		{BEGIN prod_6_unit_label}{$label purchase_invoice prod_6_unit}{END prod_6_unit_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_6_unit_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_6_unit">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_6_unit}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_6_unit_fieldblock}
+
+			{BEGIN prod_7_unit_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_7_unit}" data-fieldname="prod_7_unit" data-signal-error-for="prod_7_unit{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_7_unit}">
+		{BEGIN prod_7_unit_label}{$label purchase_invoice prod_7_unit}{END prod_7_unit_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_7_unit_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_7_unit">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_7_unit}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_7_unit_fieldblock}
+
+			{BEGIN prod_8_unit_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_8_unit}" data-fieldname="prod_8_unit" data-signal-error-for="prod_8_unit{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_8_unit}">
+		{BEGIN prod_8_unit_label}{$label purchase_invoice prod_8_unit}{END prod_8_unit_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_8_unit_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_8_unit">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_8_unit}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_8_unit_fieldblock}
+
+			{BEGIN prod_1_rate_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_1_rate}" data-fieldname="prod_1_rate" data-signal-error-for="prod_1_rate{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_1_rate}">
+		{BEGIN prod_1_rate_label}{$label purchase_invoice prod_1_rate}{END prod_1_rate_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_1_rate_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_1_rate">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_1_rate}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_1_rate_fieldblock}
+
+			{BEGIN prod_2_rate_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_2_rate}" data-fieldname="prod_2_rate" data-signal-error-for="prod_2_rate{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_2_rate}">
+		{BEGIN prod_2_rate_label}{$label purchase_invoice prod_2_rate}{END prod_2_rate_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_2_rate_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_2_rate">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_2_rate}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_2_rate_fieldblock}
+
+			{BEGIN prod_3_rate_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_3_rate}" data-fieldname="prod_3_rate" data-signal-error-for="prod_3_rate{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_3_rate}">
+		{BEGIN prod_3_rate_label}{$label purchase_invoice prod_3_rate}{END prod_3_rate_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_3_rate_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_3_rate">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_3_rate}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_3_rate_fieldblock}
+
+			{BEGIN prod_4_rate_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_4_rate}" data-fieldname="prod_4_rate" data-signal-error-for="prod_4_rate{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_4_rate}">
+		{BEGIN prod_4_rate_label}{$label purchase_invoice prod_4_rate}{END prod_4_rate_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_4_rate_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_4_rate">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_4_rate}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_4_rate_fieldblock}
+
+			{BEGIN prod_5_rate_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_5_rate}" data-fieldname="prod_5_rate" data-signal-error-for="prod_5_rate{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_5_rate}">
+		{BEGIN prod_5_rate_label}{$label purchase_invoice prod_5_rate}{END prod_5_rate_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_5_rate_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_5_rate">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_5_rate}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_5_rate_fieldblock}
+
+			{BEGIN prod_6_rate_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_6_rate}" data-fieldname="prod_6_rate" data-signal-error-for="prod_6_rate{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_6_rate}">
+		{BEGIN prod_6_rate_label}{$label purchase_invoice prod_6_rate}{END prod_6_rate_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_6_rate_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_6_rate">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_6_rate}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_6_rate_fieldblock}
+
+			{BEGIN prod_7_rate_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_7_rate}" data-fieldname="prod_7_rate" data-signal-error-for="prod_7_rate{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_7_rate}">
+		{BEGIN prod_7_rate_label}{$label purchase_invoice prod_7_rate}{END prod_7_rate_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_7_rate_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_7_rate">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_7_rate}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_7_rate_fieldblock}
+
+			{BEGIN prod_8_rate_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_8_rate}" data-fieldname="prod_8_rate" data-signal-error-for="prod_8_rate{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_8_rate}">
+		{BEGIN prod_8_rate_label}{$label purchase_invoice prod_8_rate}{END prod_8_rate_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_8_rate_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_8_rate">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_8_rate}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_8_rate_fieldblock}
+
+			{BEGIN prod_1_total_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_1_total}" data-fieldname="prod_1_total" data-signal-error-for="prod_1_total{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_1_total}">
+		{BEGIN prod_1_total_label}{$label purchase_invoice prod_1_total}{END prod_1_total_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_1_total_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_1_total">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_1_total}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_1_total_fieldblock}
+
+			{BEGIN prod_2_total_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_2_total}" data-fieldname="prod_2_total" data-signal-error-for="prod_2_total{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_2_total}">
+		{BEGIN prod_2_total_label}{$label purchase_invoice prod_2_total}{END prod_2_total_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_2_total_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_2_total">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_2_total}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_2_total_fieldblock}
+
+			{BEGIN prod_3_total_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_3_total}" data-fieldname="prod_3_total" data-signal-error-for="prod_3_total{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_3_total}">
+		{BEGIN prod_3_total_label}{$label purchase_invoice prod_3_total}{END prod_3_total_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_3_total_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_3_total">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_3_total}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_3_total_fieldblock}
+
+			{BEGIN prod_4_total_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_4_total}" data-fieldname="prod_4_total" data-signal-error-for="prod_4_total{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_4_total}">
+		{BEGIN prod_4_total_label}{$label purchase_invoice prod_4_total}{END prod_4_total_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_4_total_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_4_total">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_4_total}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_4_total_fieldblock}
+
+			{BEGIN prod_5_total_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_5_total}" data-fieldname="prod_5_total" data-signal-error-for="prod_5_total{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_5_total}">
+		{BEGIN prod_5_total_label}{$label purchase_invoice prod_5_total}{END prod_5_total_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_5_total_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_5_total">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_5_total}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_5_total_fieldblock}
+
+			{BEGIN prod_6_total_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_6_total}" data-fieldname="prod_6_total" data-signal-error-for="prod_6_total{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_6_total}">
+		{BEGIN prod_6_total_label}{$label purchase_invoice prod_6_total}{END prod_6_total_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_6_total_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_6_total">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_6_total}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_6_total_fieldblock}
+
+			{BEGIN prod_7_total_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_7_total}" data-fieldname="prod_7_total" data-signal-error-for="prod_7_total{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_7_total}">
+		{BEGIN prod_7_total_label}{$label purchase_invoice prod_7_total}{END prod_7_total_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_7_total_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_7_total">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_7_total}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_7_total_fieldblock}
+
+			{BEGIN prod_8_total_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_prod_8_total}" data-fieldname="prod_8_total" data-signal-error-for="prod_8_total{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_prod_8_total}">
+		{BEGIN prod_8_total_label}{$label purchase_invoice prod_8_total}{END prod_8_total_label}
+	</label>
+	<div class="col-md-6" >
+		{$prod_8_total_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="prod_8_total">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice prod_8_total}
+		</div>
+	</div>
+</div>
+</div>
+{END prod_8_total_fieldblock}
+
+			{BEGIN total_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_total}" data-fieldname="total" data-signal-error-for="total{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_total}">
+		{BEGIN total_label}{$label purchase_invoice total}{END total_label}
+	</label>
+	<div class="col-md-6" >
+		{$total_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="total">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice total}
+		</div>
+	</div>
+</div>
+</div>
+{END total_fieldblock}
+
+			{BEGIN vat_value_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_vat_value}" data-fieldname="vat_value" data-signal-error-for="vat_value{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_vat_value}">
+		{BEGIN vat_value_label}{$label purchase_invoice vat_value}{END vat_value_label}
+	</label>
+	<div class="col-md-6" >
+		{$vat_value_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="vat_value">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice vat_value}
+		</div>
+	</div>
+</div>
+</div>
+{END vat_value_fieldblock}
+
+			{BEGIN vat_amt_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_vat_amt}" data-fieldname="vat_amt" data-signal-error-for="vat_amt{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_vat_amt}">
+		{BEGIN vat_amt_label}{$label purchase_invoice vat_amt}{END vat_amt_label}
+	</label>
+	<div class="col-md-6" >
+		{$vat_amt_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="vat_amt">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice vat_amt}
+		</div>
+	</div>
+</div>
+</div>
+{END vat_amt_fieldblock}
+
+			{BEGIN shipping_chgs_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_shipping_chgs}" data-fieldname="shipping_chgs" data-signal-error-for="shipping_chgs{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_shipping_chgs}">
+		{BEGIN shipping_chgs_label}{$label purchase_invoice shipping_chgs}{END shipping_chgs_label}
+	</label>
+	<div class="col-md-6" >
+		{$shipping_chgs_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="shipping_chgs">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice shipping_chgs}
+		</div>
+	</div>
+</div>
+</div>
+{END shipping_chgs_fieldblock}
+
+			{BEGIN grand_total_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_grand_total}" data-fieldname="grand_total" data-signal-error-for="grand_total{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_grand_total}">
+		{BEGIN grand_total_label}{$label purchase_invoice grand_total}{END grand_total_label}
+	</label>
+	<div class="col-md-6" >
+		{$grand_total_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="grand_total">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice grand_total}
+		</div>
+	</div>
+</div>
+</div>
+{END grand_total_fieldblock}
+
+			{BEGIN rupees_in_words_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_rupees_in_words}" data-fieldname="rupees_in_words" data-signal-error-for="rupees_in_words{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_rupees_in_words}">
+		{BEGIN rupees_in_words_label}{$label purchase_invoice rupees_in_words}{END rupees_in_words_label}
+	</label>
+	<div class="col-md-6" >
+		{$rupees_in_words_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="rupees_in_words">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice rupees_in_words}
+		</div>
+	</div>
+</div>
+</div>
+{END rupees_in_words_fieldblock}
+
+			{BEGIN id_fieldblock}
+<div class=container>
+<div class="form-group {$fielddispclass_id}" data-fieldname="id" data-signal-error-for="id{$id}" >
+	<label class="col-md-3 control-label" for="{$labelfor_id}">
+		{BEGIN id_label}{$label purchase_invoice id}{END id_label}
+	</label>
+	<div class="col-md-6" >
+		{$id_editcontrol}
+	</div>
+	<div class="col-md-3 help-block" data-helpfor="id">
+		<div class="text-muted" >
+		{$tooltip purchase_invoice id}
+		</div>
+	</div>
+</div>
+</div>
+{END id_fieldblock}
+
+
+</div>
+
+
+
+
+</div>
+{END container_fields}
+
+
+
+{BEGIN container_bottombuttons}
+<div {$bottombuttons_chiddenattr} data-pageid="{$pageid}" data-container="bottombuttons" class="container    "> 
+
+
+
+
+{BEGIN container_buttons}
+<div {$buttons_chiddenattr} data-pageid="{$pageid}" data-container="buttons" class=" form-group   "> 
+
+
+
+
+{BEGIN container_leftbuttons}
+<div {$leftbuttons_chiddenattr} data-pageid="{$pageid}" data-container="leftbuttons" class="   col-md-3 col-md-offset-3"> 
+
+{BEGIN editbuttons}
+	{BEGIN save_button}
+	<button class="btn btn-primary" {$savebutton_attrs}>Save</button>
+	{END save_button}
+	{BEGIN back_button}
+		<button class="btn btn-default" {$backbutton_attrs}>Back to list</button>
+	{END back_button}
+	{BEGIN close_button}
+	<a href="#" class="btn btn-default" {$closebutton_attrs}>Cancel</a>
+	{END close_button}
+
+{END editbuttons}
+
+
+
+</div>
+{END container_leftbuttons}
+
+
+
+
+
+
+
+
+{BEGIN container_leftbuttons_1}
+<div {$leftbuttons_1_chiddenattr} data-pageid="{$pageid}" data-container="leftbuttons_1" class="  text-right col-md-3 "> 
+
+{BEGIN righteditbuttons}
+<div class="btn-group" role="group">
+
+	{BEGIN prev_button}
+	<button class="btn btn-default {$prevbutton_class}" {$prevbutton_attrs}><span class="glyphicon glyphicon-chevron-left"></span></button>
+	{END prev_button}
+	{BEGIN next_button}
+	<button class="btn btn-default  {$nextbutton_class}" {$nextbutton_attrs}><span class="glyphicon glyphicon-chevron-right"></span></button>
+	{END next_button}
+	<div class="btn-group dropup" role="group">
+		<button class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" ><span class="glyphicon glyphicon-menu-hamburger"></span></button>
+		<ul class="dropdown-menu dropdown-left">
+			{BEGIN reset_button}
+				<li><a href="#" {$resetbutton_attrs}>Reset</a></li>
+			{END reset_button}
+			{BEGIN view_page_button}
+				<li><a href="#" {$view_page_button_attrs}>View</a></li>
+			{END view_page_button}
+		</ul>
+	</div>
+</div>
+{END righteditbuttons}
+
+
+
+</div>
+{END container_leftbuttons_1}
+
+
+
+
+
+
+</div>
+{END container_buttons}
+
+
+
+
+
+
+</div>
+{END container_bottombuttons}
+
+
+		</div>
+		<div class="bs-middle ">
+			<div class="bs-topmiddle">
+				
+			</div>
+			<div class="bs-left" {$blockattr_left}>
+				
+			</div>
+			<div class="bs-center">
+				
+			</div>
+			<div class="bs-right">
+				
+			</div>
+		</div>
+		<DIV class="bs-bottom">
+        
+		</div>
+		{$footer}
+	{END body}
+	</body>
+</html>

@@ -1,0 +1,501 @@
+<!doctype html>
+<html  {$html_attrs}>
+	<head>
+		<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+		<title>{$pagetitle}</title>
+
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link REL="stylesheet" href="styles/default.css" type="text/css">
+		{BEGIN rtlCSS}
+		<link REL="stylesheet" href="styles/defaultRTL.css" type="text/css">
+		{END rtlCSS}
+		{BEGIN styleCSSFiles}
+		<link REL="stylesheet" href="{$stylepath}" type="text/css">
+		{END styleCSSFiles}
+		{BEGIN pageCSSFiles}
+		<link REL="stylesheet" href="{$pagestylepath}" type="text/css">
+		{END pageCSSFiles}
+	</head>
+	
+	<body class="{$stylename} function-add" {$bodyattrs}>
+	{BEGIN body}
+		{$header}
+	<div class="rnr-page">
+		<div class="rnr-top {$blockclass_top}">
+			
+
+{BEGIN container_all}
+<div class="rnr-c rnr-cv rnr-c-all">
+
+
+<div  class="rnr-brickcontents style1 rnr-b-wrapper {$wrapperclass_add} rnr-wrapper rnr-cbw-add">
+
+{BEGIN container_add}
+<div class="rnr-c rnr-cv rnr-c-add">
+
+{BEGIN addheader}
+<div  class="rnr-brickcontents style2 rnr-b-addheader {$brickclass_addheader}"><span>	<h1>{$pagetitlelabel dc add}</h1>
+</span></div>{END addheader}
+
+
+{BEGIN message_block}
+<div  class="rnr-brickcontents style1 rnr-b-message {$brickclass_message}"><div class="rnr-message">{$message}</div></div>{END message_block}
+
+
+
+<div  class="rnr-brickcontents style1 rnr-b-wrapper {$wrapperclass_fields} rnr-wrapper rnr-cbw-fields">
+
+{BEGIN container_fields}
+<div class="rnr-c rnr-cv rnr-c-fields">
+
+
+<div  class="rnr-brickcontents style1 rnr-b-addfields {$brickclass_addfields}"><table class="fieldGrid">
+	{BEGIN dc_no_fieldblock}
+<tr class="{$fielddispclass_dc_no}" data-fieldname="dc_no">
+	<td class="rnr-label">
+		{BEGIN dc_no_label}{$label dc dc_no}{END dc_no_label}
+	</td>
+	<td class="rnr-control style3">
+		{$dc_no_editcontrol}&nbsp;
+	</td>
+</tr>
+{END dc_no_fieldblock}
+	{BEGIN date_fieldblock}
+<tr class="{$fielddispclass_date}" data-fieldname="date">
+	<td class="rnr-label">
+		{BEGIN date_label}{$label dc date}{END date_label}
+	</td>
+	<td class="rnr-control style3">
+		{$date_editcontrol}&nbsp;
+	</td>
+</tr>
+{END date_fieldblock}
+	{BEGIN party_name_fieldblock}
+<tr class="{$fielddispclass_party_name}" data-fieldname="party_name">
+	<td class="rnr-label">
+		{BEGIN party_name_label}{$label dc party_name}{END party_name_label}
+	</td>
+	<td class="rnr-control style3">
+		{$party_name_editcontrol}&nbsp;
+	</td>
+</tr>
+{END party_name_fieldblock}
+	{BEGIN party_address_fieldblock}
+<tr class="{$fielddispclass_party_address}" data-fieldname="party_address">
+	<td class="rnr-label">
+		{BEGIN party_address_label}{$label dc party_address}{END party_address_label}
+	</td>
+	<td class="rnr-control style3">
+		{$party_address_editcontrol}&nbsp;
+	</td>
+</tr>
+{END party_address_fieldblock}
+	{BEGIN your_order_no_fieldblock}
+<tr class="{$fielddispclass_your_order_no}" data-fieldname="your_order_no">
+	<td class="rnr-label">
+		{BEGIN your_order_no_label}{$label dc your_order_no}{END your_order_no_label}
+	</td>
+	<td class="rnr-control style3">
+		{$your_order_no_editcontrol}&nbsp;
+	</td>
+</tr>
+{END your_order_no_fieldblock}
+	{BEGIN order_date_fieldblock}
+<tr class="{$fielddispclass_order_date}" data-fieldname="order_date">
+	<td class="rnr-label">
+		{BEGIN order_date_label}{$label dc order_date}{END order_date_label}
+	</td>
+	<td class="rnr-control style3">
+		{$order_date_editcontrol}&nbsp;
+	</td>
+</tr>
+{END order_date_fieldblock}
+	{BEGIN prod_1_fieldblock}
+<tr class="{$fielddispclass_prod_1}" data-fieldname="prod_1">
+	<td class="rnr-label">
+		{BEGIN prod_1_label}{$label dc prod_1}{END prod_1_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_1_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_1_fieldblock}
+	{BEGIN prod_2_fieldblock}
+<tr class="{$fielddispclass_prod_2}" data-fieldname="prod_2">
+	<td class="rnr-label">
+		{BEGIN prod_2_label}{$label dc prod_2}{END prod_2_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_2_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_2_fieldblock}
+	{BEGIN prod_3_fieldblock}
+<tr class="{$fielddispclass_prod_3}" data-fieldname="prod_3">
+	<td class="rnr-label">
+		{BEGIN prod_3_label}{$label dc prod_3}{END prod_3_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_3_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_3_fieldblock}
+	{BEGIN prod_4_fieldblock}
+<tr class="{$fielddispclass_prod_4}" data-fieldname="prod_4">
+	<td class="rnr-label">
+		{BEGIN prod_4_label}{$label dc prod_4}{END prod_4_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_4_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_4_fieldblock}
+	{BEGIN prod_5_fieldblock}
+<tr class="{$fielddispclass_prod_5}" data-fieldname="prod_5">
+	<td class="rnr-label">
+		{BEGIN prod_5_label}{$label dc prod_5}{END prod_5_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_5_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_5_fieldblock}
+	{BEGIN prod_6_fieldblock}
+<tr class="{$fielddispclass_prod_6}" data-fieldname="prod_6">
+	<td class="rnr-label">
+		{BEGIN prod_6_label}{$label dc prod_6}{END prod_6_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_6_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_6_fieldblock}
+	{BEGIN prod_7_fieldblock}
+<tr class="{$fielddispclass_prod_7}" data-fieldname="prod_7">
+	<td class="rnr-label">
+		{BEGIN prod_7_label}{$label dc prod_7}{END prod_7_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_7_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_7_fieldblock}
+	{BEGIN prod_8_fieldblock}
+<tr class="{$fielddispclass_prod_8}" data-fieldname="prod_8">
+	<td class="rnr-label">
+		{BEGIN prod_8_label}{$label dc prod_8}{END prod_8_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_8_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_8_fieldblock}
+	{BEGIN prod_9_fieldblock}
+<tr class="{$fielddispclass_prod_9}" data-fieldname="prod_9">
+	<td class="rnr-label">
+		{BEGIN prod_9_label}{$label dc prod_9}{END prod_9_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_9_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_9_fieldblock}
+	{BEGIN prod_10_fieldblock}
+<tr class="{$fielddispclass_prod_10}" data-fieldname="prod_10">
+	<td class="rnr-label">
+		{BEGIN prod_10_label}{$label dc prod_10}{END prod_10_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_10_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_10_fieldblock}
+	{BEGIN prod_1_qty_fieldblock}
+<tr class="{$fielddispclass_prod_1_qty}" data-fieldname="prod_1_qty">
+	<td class="rnr-label">
+		{BEGIN prod_1_qty_label}{$label dc prod_1_qty}{END prod_1_qty_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_1_qty_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_1_qty_fieldblock}
+	{BEGIN prod_2_qty_fieldblock}
+<tr class="{$fielddispclass_prod_2_qty}" data-fieldname="prod_2_qty">
+	<td class="rnr-label">
+		{BEGIN prod_2_qty_label}{$label dc prod_2_qty}{END prod_2_qty_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_2_qty_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_2_qty_fieldblock}
+	{BEGIN prod_3_qty_fieldblock}
+<tr class="{$fielddispclass_prod_3_qty}" data-fieldname="prod_3_qty">
+	<td class="rnr-label">
+		{BEGIN prod_3_qty_label}{$label dc prod_3_qty}{END prod_3_qty_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_3_qty_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_3_qty_fieldblock}
+	{BEGIN prod_4_qty_fieldblock}
+<tr class="{$fielddispclass_prod_4_qty}" data-fieldname="prod_4_qty">
+	<td class="rnr-label">
+		{BEGIN prod_4_qty_label}{$label dc prod_4_qty}{END prod_4_qty_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_4_qty_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_4_qty_fieldblock}
+	{BEGIN prod_5_qty_fieldblock}
+<tr class="{$fielddispclass_prod_5_qty}" data-fieldname="prod_5_qty">
+	<td class="rnr-label">
+		{BEGIN prod_5_qty_label}{$label dc prod_5_qty}{END prod_5_qty_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_5_qty_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_5_qty_fieldblock}
+	{BEGIN prod_6_qty_fieldblock}
+<tr class="{$fielddispclass_prod_6_qty}" data-fieldname="prod_6_qty">
+	<td class="rnr-label">
+		{BEGIN prod_6_qty_label}{$label dc prod_6_qty}{END prod_6_qty_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_6_qty_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_6_qty_fieldblock}
+	{BEGIN prod_7_qty_fieldblock}
+<tr class="{$fielddispclass_prod_7_qty}" data-fieldname="prod_7_qty">
+	<td class="rnr-label">
+		{BEGIN prod_7_qty_label}{$label dc prod_7_qty}{END prod_7_qty_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_7_qty_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_7_qty_fieldblock}
+	{BEGIN prod_8_qty_fieldblock}
+<tr class="{$fielddispclass_prod_8_qty}" data-fieldname="prod_8_qty">
+	<td class="rnr-label">
+		{BEGIN prod_8_qty_label}{$label dc prod_8_qty}{END prod_8_qty_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_8_qty_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_8_qty_fieldblock}
+	{BEGIN prod_9_qty_fieldblock}
+<tr class="{$fielddispclass_prod_9_qty}" data-fieldname="prod_9_qty">
+	<td class="rnr-label">
+		{BEGIN prod_9_qty_label}{$label dc prod_9_qty}{END prod_9_qty_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_9_qty_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_9_qty_fieldblock}
+	{BEGIN prod_10_qty_fieldblock}
+<tr class="{$fielddispclass_prod_10_qty}" data-fieldname="prod_10_qty">
+	<td class="rnr-label">
+		{BEGIN prod_10_qty_label}{$label dc prod_10_qty}{END prod_10_qty_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_10_qty_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_10_qty_fieldblock}
+	{BEGIN prod_1_utp_fieldblock}
+<tr class="{$fielddispclass_prod_1_utp}" data-fieldname="prod_1_utp">
+	<td class="rnr-label">
+		{BEGIN prod_1_utp_label}{$label dc prod_1_utp}{END prod_1_utp_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_1_utp_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_1_utp_fieldblock}
+	{BEGIN prod_2_utp_fieldblock}
+<tr class="{$fielddispclass_prod_2_utp}" data-fieldname="prod_2_utp">
+	<td class="rnr-label">
+		{BEGIN prod_2_utp_label}{$label dc prod_2_utp}{END prod_2_utp_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_2_utp_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_2_utp_fieldblock}
+	{BEGIN prod_3_utp_fieldblock}
+<tr class="{$fielddispclass_prod_3_utp}" data-fieldname="prod_3_utp">
+	<td class="rnr-label">
+		{BEGIN prod_3_utp_label}{$label dc prod_3_utp}{END prod_3_utp_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_3_utp_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_3_utp_fieldblock}
+	{BEGIN prod_4_utp_fieldblock}
+<tr class="{$fielddispclass_prod_4_utp}" data-fieldname="prod_4_utp">
+	<td class="rnr-label">
+		{BEGIN prod_4_utp_label}{$label dc prod_4_utp}{END prod_4_utp_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_4_utp_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_4_utp_fieldblock}
+	{BEGIN prod_5_utp_fieldblock}
+<tr class="{$fielddispclass_prod_5_utp}" data-fieldname="prod_5_utp">
+	<td class="rnr-label">
+		{BEGIN prod_5_utp_label}{$label dc prod_5_utp}{END prod_5_utp_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_5_utp_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_5_utp_fieldblock}
+	{BEGIN prod_6_utp_fieldblock}
+<tr class="{$fielddispclass_prod_6_utp}" data-fieldname="prod_6_utp">
+	<td class="rnr-label">
+		{BEGIN prod_6_utp_label}{$label dc prod_6_utp}{END prod_6_utp_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_6_utp_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_6_utp_fieldblock}
+	{BEGIN prod_7_utp_fieldblock}
+<tr class="{$fielddispclass_prod_7_utp}" data-fieldname="prod_7_utp">
+	<td class="rnr-label">
+		{BEGIN prod_7_utp_label}{$label dc prod_7_utp}{END prod_7_utp_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_7_utp_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_7_utp_fieldblock}
+	{BEGIN prod_8_utp_fieldblock}
+<tr class="{$fielddispclass_prod_8_utp}" data-fieldname="prod_8_utp">
+	<td class="rnr-label">
+		{BEGIN prod_8_utp_label}{$label dc prod_8_utp}{END prod_8_utp_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_8_utp_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_8_utp_fieldblock}
+	{BEGIN prod_9_utp_fieldblock}
+<tr class="{$fielddispclass_prod_9_utp}" data-fieldname="prod_9_utp">
+	<td class="rnr-label">
+		{BEGIN prod_9_utp_label}{$label dc prod_9_utp}{END prod_9_utp_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_9_utp_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_9_utp_fieldblock}
+	{BEGIN prod_10_utp_fieldblock}
+<tr class="{$fielddispclass_prod_10_utp}" data-fieldname="prod_10_utp">
+	<td class="rnr-label">
+		{BEGIN prod_10_utp_label}{$label dc prod_10_utp}{END prod_10_utp_label}
+	</td>
+	<td class="rnr-control style3">
+		{$prod_10_utp_editcontrol}&nbsp;
+	</td>
+</tr>
+{END prod_10_utp_fieldblock}
+	{BEGIN Site_fieldblock}
+<tr class="{$fielddispclass_Site}" data-fieldname="Site">
+	<td class="rnr-label">
+		{BEGIN Site_label}{$label dc Site}{END Site_label}
+	</td>
+	<td class="rnr-control style3">
+		{$Site_editcontrol}&nbsp;
+	</td>
+</tr>
+{END Site_fieldblock}
+	{BEGIN gstin_no_fieldblock}
+<tr class="{$fielddispclass_gstin_no}" data-fieldname="gstin_no">
+	<td class="rnr-label">
+		{BEGIN gstin_no_label}{$label dc gstin_no}{END gstin_no_label}
+	</td>
+	<td class="rnr-control style3">
+		{$gstin_no_editcontrol}&nbsp;
+	</td>
+</tr>
+{END gstin_no_fieldblock}
+	{BEGIN transporter_fieldblock}
+<tr class="{$fielddispclass_transporter}" data-fieldname="transporter">
+	<td class="rnr-label">
+		{BEGIN transporter_label}{$label dc transporter}{END transporter_label}
+	</td>
+	<td class="rnr-control style3">
+		{$transporter_editcontrol}&nbsp;
+	</td>
+</tr>
+{END transporter_fieldblock}
+</table></div>
+
+
+{BEGIN addbuttons}
+<div  class="rnr-brickcontents style2 rnr-b-addbuttons {$brickclass_addbuttons}">{BEGIN save_button}
+<a href="#" class="rnr-button main" id="saveButton{$id}">Save</a>
+{END save_button}
+{BEGIN reset_button}
+<a href="#" class="rnr-button" id="resetButton{$id}">Reset</a>
+{END reset_button}
+{BEGIN cancel_button}
+<a href="#" class="rnr-button" id="cancelButton{$id}">Cancel</a>
+{END cancel_button}
+{BEGIN back_button}
+<a href="#" class="rnr-button" id="backButton{$id}">Back to list</a>
+{END back_button}
+{BEGIN backToMenu_button}
+<a href="#" class="rnr-button" id="backToMenuButton{$id}">Back to menu</a>
+{END backToMenu_button}</div>{END addbuttons}
+
+
+</div>
+{END container_fields}
+
+</div>
+
+
+</div>
+{END container_add}
+
+</div>
+
+
+
+</div>
+{END container_all}
+
+
+		</div>
+		<div class="rnr-middle">
+			<div class="rnr-left {$blockclass_left}">
+				
+			</div>
+			<div class="rnr-center {$blockclass_center}">
+				
+			</div>
+			<div class="rnr-right {$blockclass_right}">
+				
+			</div>
+		</div>
+		<div class="rnr-bottom {$blockclass_bottom}">
+			<!--%%bottom%%-->
+		</div>
+	</div>
+		
+		{$footer}
+	{END body}
+	</body>
+</html>
