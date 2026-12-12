@@ -249,7 +249,8 @@ $sys32 = Join-Path $env:SystemRoot "System32"
 $mysqlBin = Join-Path $mysqlDir "bin"
 $needDlls = @(
     @{ dll = "vcruntime140.dll";   to = $phpDir },
-    @{ dll = "vcruntime140_1.dll"; to = $phpDir }
+    @{ dll = "vcruntime140_1.dll"; to = $phpDir },
+    @{ dll = "msvcp140.dll";       to = $mysqlBin }
 )
 if (-not $GotMySql8) {
     $needDlls += @{ dll = "vcruntime120.dll"; to = $mysqlBin }

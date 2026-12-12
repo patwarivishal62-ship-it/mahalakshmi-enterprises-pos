@@ -3,8 +3,8 @@
 ' Pre-checks the Visual C++ runtime PHP+MySQL need: if php.exe cannot start,
 ' there is no PHP code left to show an error, so this script handles it.
 Option Explicit
-Dim fso, sh, here, root, php, launcher, sys, needNew, need2013, answer
-Dim ranNew, ran13, stillNew, still13
+Dim fso, sh, here, root, php, launcher, sys, needNew, answer
+Dim ranNew, stillNew
 Set fso = CreateObject("Scripting.FileSystemObject")
 Set sh = CreateObject("WScript.Shell")
 here = fso.GetParentFolderName(WScript.ScriptFullName)
@@ -22,19 +22,15 @@ End If
 sys = fso.GetSpecialFolder(1).Path ' System32
 ' DLLs may be in System32 OR shipped inside the install (app-local: runtime\php,
 ' runtime\mysql\bin) - either location works for the exes in this folder.
-Dim phpDir, mysqlBin, have140, have1401, have120
+Dim phpDir, have140, have1401
 phpDir = root & "\runtime\php"
-mysqlBin = root & "\runtime\mysql\bin"
 have140 = fso.FileExists(fso.BuildPath(sys, "vcruntime140.dll")) Or fso.FileExists(fso.BuildPath(phpDir, "vcruntime140.dll"))
 have1401 = fso.FileExists(fso.BuildPath(sys, "vcruntime140_1.dll")) Or fso.FileExists(fso.BuildPath(phpDir, "vcruntime140_1.dll"))
-have120 = fso.FileExists(fso.BuildPath(sys, "vcruntime120.dll")) Or fso.FileExists(fso.BuildPath(mysqlBin, "vcruntime120.dll"))
 needNew = False
-need2013 = False
 If Not have140 Then needNew = True
 If Not have1401 Then needNew = True
-If Not have120 Then need2013 = True
 
-If needNew Or need2013 Then
+If needNew Then
   answer = MsgBox("Mahalakshmi POS needs a Windows component that is missing" & vbCrLf & _
                   "and cannot start until it is installed." & vbCrLf & vbCrLf & _
                   "Click Yes to install it now (Windows will ask permission)," & vbCrLf & _
@@ -42,28 +38,21 @@ If needNew Or need2013 Then
                   52, "Mahalakshmi POS")
   If answer = 6 Then
     ranNew = False
-    ran13 = False
     On Error Resume Next
-    If needNew And fso.FileExists(root & "\runtime\redist\vc_redist.x64.exe") Then
+    If fso.FileExists(root & "\runtime\redist\vc_redist.x64.exe") Then
       sh.Run """" & root & "\runtime\redist\vc_redist.x64.exe"" /install /quiet /norestart", 1, True
       If Err.Number = 0 Then ranNew = True
       Err.Clear
     End If
-    If need2013 And fso.FileExists(root & "\runtime\redist\vcredist_x64_2013.exe") Then
-      sh.Run """" & root & "\runtime\redist\vcredist_x64_2013.exe"" /install /quiet /norestart", 1, True
-      If Err.Number = 0 Then ran13 = True
-      Err.Clear
-    End If
     On Error GoTo 0
 
-    stillNew = Not (have140 Or fso.FileExists(fso.BuildPath(sys, "vcruntime140.dll")) Or fso.FileExists(fso.BuildPath(phpDir, "vcruntime140.dll")))
-    stillNew = stillNew Or Not (have1401 Or fso.FileExists(fso.BuildPath(sys, "vcruntime140_1.dll")) Or fso.FileExists(fso.BuildPath(phpDir, "vcruntime140_1.dll")))
-    still13 = Not (have120 Or fso.FileExists(fso.BuildPath(sys, "vcruntime120.dll")) Or fso.FileExists(fso.BuildPath(mysqlBin, "vcruntime120.dll")))
+    stillNew = Not (fso.FileExists(fso.BuildPath(sys, "vcruntime140.dll")) Or fso.FileExists(fso.BuildPath(phpDir, "vcruntime140.dll")))
+    stillNew = stillNew Or Not (fso.FileExists(fso.BuildPath(sys, "vcruntime140_1.dll")) Or fso.FileExists(fso.BuildPath(phpDir, "vcruntime140_1.dll")))
 
-    If Not stillNew And Not still13 Then
+    If Not stillNew Then
       MsgBox "Installation finished." & vbCrLf & vbCrLf & _
              "Now click the Mahalakshmi POS icon again.", 64, "Mahalakshmi POS"
-    ElseIf Not ranNew And Not ran13 Then
+    ElseIf Not ranNew Then
       MsgBox "The repair files in this installation appear damaged." & vbCrLf & vbCrLf & _
              "Re-download MahalakshmiPOS-Setup from GitHub Releases," & vbCrLf & _
              "run it once, then click the icon again.", 48, "Mahalakshmi POS"
