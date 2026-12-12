@@ -1,0 +1,290 @@
+<#
+ Mahalakshmi POS - Windows build script (run on any Windows PC with internet).
+
+   powershell -ExecutionPolicy Bypass -File packaging\build.ps1
+   powershell -ExecutionPolicy Bypass -File packaging\build.ps1 -PortableOnly
+   powershell -ExecutionPolicy Bypass -File packaging\build.ps1 -Version 1.1.0
+
+ What it does:
+   1. downloads portable PHP 8.3 (NTS x64) + MySQL 5.7 (winx64) + VC++ runtimes
+   2. stages the app + runtimes + launcher into build\stage\MahalakshmiPOS
+   3. compiles MahalakshmiPOS-Setup-<version>.exe with Inno Setup (if present)
+      and/or a portable zip
+
+ Output: packaging\build\dist\
+#>
+param(
+    [string]$Version = "1.0.0",
+    [switch]$PortableOnly,
+    [switch]$SkipDownloads,
+    [string]$PhpUrl = "",
+    [string]$MysqlUrl = ""
+)
+
+$ErrorActionPreference = "Stop"
+
+# Surface failures as GitHub Actions annotations (readable via API) so CI
+# errors do not live only in the raw log stream.
+trap {
+    Write-Host ("::error::BUILD FAILED: " + ($_.Exception.Message -replace "\s+", " "))
+    Write-Host "::error::At: $($_.InvocationInfo.PositionMessage -replace "\s+", " ")"
+    exit 1
+}
+$pkg  = $PSScriptRoot
+$repo = Split-Path -Parent $pkg
+$build = Join-Path $pkg "build"
+$cache = Join-Path $build "cache"
+$stage = Join-Path $build "stage\MahalakshmiPOS"
+$dist  = Join-Path $build "dist"
+
+New-Item -ItemType Directory -Force -Path $cache, $stage, $dist | Out-Null
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+function Say([string]$m) { Write-Host "==> $m" -ForegroundColor Cyan; Write-Host "::notice::STAGE: $m" }
+function Warn([string]$m) {
+    Write-Host "    WARNING: $m" -ForegroundColor Yellow
+    Write-Host ("::warning::" + ($m -replace "\s+", " "))
+}
+
+function Fetch([string]$url, [string]$dest) {
+    if ((Test-Path $dest) -and $SkipDownloads) { Write-Host "    cached: $(Split-Path $dest -Leaf)"; return }
+    Write-Host "    downloading $url"
+    $tmp = "$dest.download"
+    Invoke-WebRequest -Uri $url -OutFile $tmp -UseBasicParsing -MaximumRedirection 8
+    Move-Item -Force $tmp $dest
+}
+
+function FetchFirst([string[]]$urls, [string]$dest) {
+    foreach ($u in $urls) {
+        try { Fetch $u $dest; return } catch { Warn "failed: $u ($($_.Exception.Message))" }
+    }
+    throw "Could not download any of:`n  $($urls -join "`n  ")`nUse -PhpUrl/-MysqlUrl to supply a working URL."
+}
+
+# ---------------------------------------------------------------- PHP -------
+Say "PHP runtime"
+$phpZip = Join-Path $cache "php-win-x64-nts.zip"
+if (-not $SkipDownloads -or -not (Test-Path $phpZip)) {
+    if ($PhpUrl -ne "") {
+        Fetch $PhpUrl $phpZip
+    } else {
+        $names = @()
+        foreach ($srcUrl in @(
+            "https://windows.php.net/downloads/releases/releases.json",
+            "https://windows.php.net/download/",
+            "https://windows.php.net/downloads/releases/"
+        )) {
+            try {
+                $r = Invoke-WebRequest $srcUrl -UseBasicParsing -MaximumRedirection 8
+                $body = [string]$r.Content
+                $found = @()
+                foreach ($m in [regex]::Matches($body, 'php-[\d.]+-Win32[^"<>\s]*\.zip')) { $found += $m.Value }
+                $names += $found
+                $preview = ($body -replace '\s+', ' ')
+                if ($preview.Length -gt 260) { $preview = $preview.Substring(0, 260) }
+                Write-Host "::notice::INDEX $srcUrl status=$($r.StatusCode) zips=$($found.Count) head=$preview"
+                if ($names.Count -gt 0) { break }
+            } catch { Warn "PHP index $srcUrl : $($_.Exception.Message)" }
+        }
+        $names = @($names | Sort-Object -Unique | Sort-Object -Descending {
+            [version]([regex]::Match($_, 'php-(\d+\.\d+\.\d+)').Groups[1].Value)
+        })
+        $candidates = @()
+        if ($names.Count -gt 0) {
+            $candidates += "https://windows.php.net/downloads/releases/" + $names[0]
+            Write-Host "    latest PHP found: $($names[0])"
+        }
+        $candidates += @(
+            "https://windows.php.net/downloads/releases/archives/php-8.3.16-Win32-vs16-x64-NTS.zip",
+            "https://windows.php.net/downloads/releases/archives/php-8.2.28-Win32-vs16-x64-NTS.zip",
+            "https://windows.php.net/downloads/releases/php-8.3.16-Win32-vs16-x64-NTS.zip",
+            "https://windows.php.net/downloads/releases/php-8.2.28-Win32-vs16-x64-NTS.zip"
+        )
+        $candidates = @($candidates | Sort-Object -Unique)
+        FetchFirst $candidates $phpZip
+    }
+}
+$phpDir = Join-Path $stage "runtime\php"
+if (Test-Path $phpDir) { Remove-Item $phpDir -Recurse -Force }
+Expand-Archive -Path $phpZip -DestinationPath $phpDir -Force
+if (-not (Test-Path (Join-Path $phpDir "php.exe"))) { throw "php.exe missing after extraction" }
+
+# php.ini: the app needs mysqli + masked deprecations (same as the original XAMPP setup)
+$ini = @"
+extension_dir = "ext"
+extension = mysqli
+extension = pdo_mysql
+error_reporting = E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED
+display_errors = Off
+log_errors = On
+output_buffering = 4096
+date.timezone = Asia/Kolkata
+memory_limit = 256M
+max_execution_time = 120
+"@
+Set-Content -Path (Join-Path $phpDir "php.ini") -Value $ini -Encoding ASCII
+Write-Host "    php.ini written (mysqli enabled)"
+
+# --------------------------------------------------------------- MySQL ------
+Say "MySQL 5.7 database"
+$mysqlZip = Join-Path $cache "mysql-5.7-winx64.zip"
+if (-not $SkipDownloads -or -not (Test-Path $mysqlZip)) {
+    if ($MysqlUrl -ne "") {
+        Fetch $MysqlUrl $mysqlZip
+    } else {
+        FetchFirst @(
+            "https://downloads.mysql.com/archives/get/p/23/file/mysql-5.7.44-winx64.zip",
+            "https://cdn.mysql.com/Downloads/MySQL-5.7/mysql-5.7.44-winx64.zip",
+            "https://downloads.mysql.com/get/mysql-5.7.44-winx64.zip"
+        ) $mysqlZip
+    }
+}
+$mysqlTmp = Join-Path $build "mysql-extract"
+if (Test-Path $mysqlTmp) { Remove-Item $mysqlTmp -Recurse -Force }
+Expand-Archive -Path $mysqlZip -DestinationPath $mysqlTmp -Force
+$inner = Get-ChildItem $mysqlTmp -Directory | Select-Object -First 1
+if (-not $inner) { $inner = Get-Item $mysqlTmp }
+$mysqlDir = Join-Path $stage "runtime\mysql"
+if (Test-Path $mysqlDir) { Remove-Item $mysqlDir -Recurse -Force }
+New-Item -ItemType Directory -Force -Path $mysqlDir | Out-Null
+Get-ChildItem $inner.FullName | Move-Item -Destination $mysqlDir -Force
+Remove-Item $mysqlTmp -Recurse -Force
+if (-not (Test-Path (Join-Path $mysqlDir "bin\mysqld.exe"))) { throw "mysqld.exe missing after extraction" }
+Write-Host "    MySQL staged"
+
+# ----------------------------------------------------- VC++ runtimes (nice) --
+Say "VC++ runtime installers (validated)"
+$redistDir = Join-Path $stage "runtime\redist"
+New-Item -ItemType Directory -Force -Path $redistDir | Out-Null
+
+function Test-ExeFile([string]$path) {
+    if (-not (Test-Path $path)) { return $false }
+    $fs = [System.IO.File]::OpenRead($path)
+    try {
+        $b0 = $fs.ReadByte(); $b1 = $fs.ReadByte()
+        $len = $fs.Length
+    } finally { $fs.Close() }
+    # MZ header + plausible size (an HTML error page saved as .exe has no MZ)
+    return ($b0 -eq 0x4D -and $b1 -eq 0x5A -and $len -gt 500KB)
+}
+
+function FetchExeFirst([string[]]$urls, [string]$dest, [string]$label) {
+    foreach ($u in $urls) {
+        try {
+            Fetch $u $dest
+            if (Test-ExeFile $dest) {
+                Write-Host "::notice::$label OK from $u size=$((Get-Item $dest).Length) bytes"
+                return $true
+            }
+            Remove-Item $dest -Force
+            Warn "$label downloaded file is not a valid exe (probably an HTML page): $u"
+        } catch { Warn "$label failed: $u ($($_.Exception.Message))" }
+    }
+    Warn "$label: no valid download source worked"
+    return $false
+}
+
+$uNew = @("https://aka.ms/vs/17/release/vc_redist.x64.exe")
+$okNew = FetchExeFirst $uNew (Join-Path $redistDir "vc_redist.x64.exe") "VC2015-2022 redist"
+$u13 = @(
+    "https://download.microsoft.com/download/C/6/D/C6D0FD4B-0383-437D-8A2E-6E1B5E5CD4C8/vcredist_x64.exe",
+    "https://download.microsoft.com/download/6/A/A/6AA4EDFF-645B-48C5-81CD-186E52372FDE/vcredist_x64.exe",
+    "https://aka.ms/vs/12/release/vc_redist.x64.exe"
+)
+$ok13 = FetchExeFirst $u13 (Join-Path $redistDir "vcredist_x64_2013.exe") "VC2013 redist"
+
+# ----------------------------------------------------------- app payload ----
+Say "Staging application files (from git working tree)"
+$exDirs = @(".git", "packaging", "docs", "build", "node_modules", ".github")
+$argList = @($repo, $stage, "/E", "/R:2", "/W:2", "/NFL", "/NDL", "/NJH", "/NJS", "/NP")
+foreach ($d in $exDirs) { $argList += "/XD"; $argList += $d }
+robocopy @argList | Out-Null
+if ($LASTEXITCODE -ge 8) { throw "robocopy failed with code $LASTEXITCODE" }
+Write-Host "    app files staged"
+
+# launcher scripts -> bin\
+$binDir = Join-Path $stage "bin"
+New-Item -ItemType Directory -Force -Path $binDir | Out-Null
+Copy-Item (Join-Path $pkg "runtime-scripts\*") $binDir -Force
+Write-Host "    launcher staged (bin\)"
+
+# hard check: the installer must contain the main application files
+Say "Verifying package contents"
+$required = @(
+    "index.htm", "menu.php", "customers_list.php", "stock_list.php",
+    "dc_list.php", "tax_invoice_list.php", "purchase_invoice_list.php",
+    "tax_invoice\index.php", "purchase_invoice\index.php",
+    "runtime\schema.sql", "runtime\schema_maha.sql", "runtime\php85_compat.php", "runtime\router.php",
+    "bin\launcher.php", "bin\start.bat", "bin\stop.bat", "bin\start-hidden.vbs",
+    "include\dbcommon.php", "connections\ConnectionManager.php", "images"
+)
+$missingPkg = @()
+foreach ($f in $required) {
+    if (-not (Test-Path (Join-Path $stage $f))) { $missingPkg += $f }
+}
+if ($missingPkg.Count -gt 0) { throw "Package is missing required files: $($missingPkg -join ', ')" }
+Write-Host "::notice::Package verified - main application files present (entry: index.htm -> menu.php)"
+
+# fresh data/log dirs are created on first run; leave empty placeholders out
+foreach ($d in @("data", "logs")) {
+    $p = Join-Path $stage $d
+    if (-not (Test-Path $p)) { New-Item -ItemType Directory -Path $p | Out-Null }
+    Set-Content -Path (Join-Path $p ".keep") -Value "" -Encoding ASCII
+}
+
+# ------------------------------------------------------------- portable ------
+Say "Portable zip"
+$portableZip = Join-Path $dist "MahalakshmiPOS-Portable-Win64-$Version.zip"
+if (Test-Path $portableZip) { Remove-Item $portableZip -Force }
+Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $portableZip
+Write-Host "    $portableZip"
+
+# ----------------------------------------------------------- installer -------
+if ($PortableOnly) {
+    Say "Done (portable only). Output: $dist"
+    exit 0
+}
+
+Say "Looking for Inno Setup (ISCC.exe)"
+$iscc = $null
+foreach ($c in @(
+    (Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"),
+    (Join-Path $env:ProgramFiles "Inno Setup 6\ISCC.exe"),
+    (Join-Path ${env:ProgramFiles(x86)} "Inno Setup 5\ISCC.exe")
+)) {
+    if ($c -and (Test-Path $c)) { $iscc = $c; break }
+}
+if (-not $iscc) {
+    $reg = Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*" -ErrorAction SilentlyContinue |
+           Where-Object { $_.DisplayName -like "*Inno Setup*" } |
+           ForEach-Object { Join-Path $_.InstallLocation "ISCC.exe" } |
+           Where-Object { Test-Path $_ } | Select-Object -First 1
+    if ($reg) { $iscc = $reg }
+}
+if (-not $iscc) {
+    Warn "Inno Setup not found."
+    if ($env:CI -or $env:GITHUB_ACTIONS) {
+        Write-Host "    CI environment: installing Inno Setup 6 silently ..." -ForegroundColor Cyan
+        $answer = "y"
+    } else {
+        $answer = Read-Host "Download + install Inno Setup 6 automatically? [y/N]"
+    }
+    if ($answer -eq "y" -or $answer -eq "Y") {
+        $isSetup = Join-Path $cache "innosetup.exe"
+        Fetch "https://jrsoftware.org/download.php/is.exe" $isSetup
+        Start-Process -FilePath $isSetup -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-" -Wait
+        foreach ($c in @(
+            (Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"),
+            (Join-Path $env:ProgramFiles "Inno Setup 6\ISCC.exe")
+        )) { if ($c -and (Test-Path $c)) { $iscc = $c; break } }
+    }
+}
+if ($iscc) {
+    Say "Compiling installer"
+    & $iscc "/DMyAppVersion=$Version" (Join-Path $pkg "installer\MahalakshmiPOS.iss")
+    if ($LASTEXITCODE -ne 0) { throw "ISCC failed with code $LASTEXITCODE" }
+    Say "Done. Installer + portable zip are in: $dist"
+} else {
+    Warn "Installer skipped (Inno Setup missing). Portable zip is in: $dist"
+    Warn "Install Inno Setup 6 (https://jrsoftware.org/) and re-run this script to get Setup.exe."
+}
