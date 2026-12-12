@@ -1,9 +1,10 @@
-' Mahalakshmi POS - silent start (used by Start Menu / Desktop / Startup icons).
+' Mahalakshmi POS - silent start (Start Menu / Desktop / Startup icons).
 ' Starts the POS hidden and opens it in the default browser.
-' Pre-checks the Visual C++ runtime PHP needs, because if php.exe cannot
-' start there is no PHP code left to show an error.
+' Pre-checks the Visual C++ runtime PHP+MySQL need: if php.exe cannot start,
+' there is no PHP code left to show an error, so this script handles it.
 Option Explicit
 Dim fso, sh, here, root, php, launcher, sys, needNew, need2013, answer
+Dim ranNew, ran13, stillNew, still13
 Set fso = CreateObject("Scripting.FileSystemObject")
 Set sh = CreateObject("WScript.Shell")
 here = fso.GetParentFolderName(WScript.ScriptFullName)
@@ -18,7 +19,6 @@ If Not fso.FileExists(php) Then
   WScript.Quit 1
 End If
 
-' --- Visual C++ runtime check (php.exe / mysqld.exe need these DLLs) ---
 sys = fso.GetSpecialFolder(1).Path ' System32
 needNew = False
 need2013 = False
@@ -31,24 +31,47 @@ If needNew Or need2013 Then
                   "and cannot start until it is installed." & vbCrLf & vbCrLf & _
                   "Click Yes to install it now (Windows will ask permission)," & vbCrLf & _
                   "then click the Mahalakshmi POS icon again.", _
-                  52, "Mahalakshmi POS") ' vbYesNo + vbExclamation
+                  52, "Mahalakshmi POS")
   If answer = 6 Then
+    ranNew = False
+    ran13 = False
+    On Error Resume Next
     If needNew And fso.FileExists(root & "\runtime\redist\vc_redist.x64.exe") Then
       sh.Run """" & root & "\runtime\redist\vc_redist.x64.exe"" /install /quiet /norestart", 1, True
+      If Err.Number = 0 Then ranNew = True
+      Err.Clear
     End If
     If need2013 And fso.FileExists(root & "\runtime\redist\vcredist_x64_2013.exe") Then
       sh.Run """" & root & "\runtime\redist\vcredist_x64_2013.exe"" /install /quiet /norestart", 1, True
+      If Err.Number = 0 Then ran13 = True
+      Err.Clear
     End If
-    MsgBox "Installation finished." & vbCrLf & vbCrLf & _
-           "Now click the Mahalakshmi POS icon again.", 64, "Mahalakshmi POS"
+    On Error GoTo 0
+
+    stillNew = False
+    still13 = False
+    If Not fso.FileExists(fso.BuildPath(sys, "vcruntime140.dll")) Then stillNew = True
+    If Not fso.FileExists(fso.BuildPath(sys, "vcruntime140_1.dll")) Then stillNew = True
+    If Not fso.FileExists(fso.BuildPath(sys, "vcruntime120.dll")) Then still13 = True
+
+    If Not stillNew And Not still13 Then
+      MsgBox "Installation finished." & vbCrLf & vbCrLf & _
+             "Now click the Mahalakshmi POS icon again.", 64, "Mahalakshmi POS"
+    ElseIf Not ranNew And Not ran13 Then
+      MsgBox "The repair files in this installation appear damaged." & vbCrLf & vbCrLf & _
+             "Re-download MahalakshmiPOS-Setup from GitHub Releases," & vbCrLf & _
+             "run it once, then click the icon again.", 48, "Mahalakshmi POS"
+    Else
+      MsgBox "Some components are still missing after the install." & vbCrLf & vbCrLf & _
+             "Open the program folder, run bin\start.bat," & vbCrLf & _
+             "and send the message it shows.", 48, "Mahalakshmi POS"
+    End If
   Else
     MsgBox "Without this component the POS cannot run." & vbCrLf & _
-           "Install it later from the program folder:" & vbCrLf & _
-           "runtime\redist\", 48, "Mahalakshmi POS"
+           "You can install it later from the program folder: runtime\redist\", 48, "Mahalakshmi POS"
   End If
   WScript.Quit 1
 End If
 
-' window style 0 = hidden, False = return immediately (launcher exits after
-' starting the background services and opening the browser)
+' window style 0 = hidden, False = return immediately
 sh.Run """" & php & """ """ & launcher & """ start", 0, False

@@ -153,17 +153,44 @@ if (-not (Test-Path (Join-Path $mysqlDir "bin\mysqld.exe"))) { throw "mysqld.exe
 Write-Host "    MySQL staged"
 
 # ----------------------------------------------------- VC++ runtimes (nice) --
-Say "VC++ runtime installers (best effort)"
+Say "VC++ runtime installers (validated)"
 $redistDir = Join-Path $stage "runtime\redist"
 New-Item -ItemType Directory -Force -Path $redistDir | Out-Null
-try { Fetch "https://aka.ms/vs/17/release/vc_redist.x64.exe" (Join-Path $redistDir "vc_redist.x64.exe") }
-catch { Warn "VC++ 2015-2022 runtime download failed: $($_.Exception.Message)" }
-try {
-    FetchFirst @(
-        "https://download.microsoft.com/download/6/A/A/6AA4EDFF-645B-48C5-81CD-186E52372FDE/vcredist_x64.exe",
-        "https://aka.ms/vs/12/release/vc_redist.x64.exe"
-    ) (Join-Path $redistDir "vcredist_x64_2013.exe")
-} catch { Warn "VC++ 2013 runtime download failed (needed by MySQL 5.7): $($_.Exception.Message)" }
+
+function Test-ExeFile([string]$path) {
+    if (-not (Test-Path $path)) { return $false }
+    $fs = [System.IO.File]::OpenRead($path)
+    try {
+        $b0 = $fs.ReadByte(); $b1 = $fs.ReadByte()
+        $len = $fs.Length
+    } finally { $fs.Close() }
+    # MZ header + plausible size (an HTML error page saved as .exe has no MZ)
+    return ($b0 -eq 0x4D -and $b1 -eq 0x5A -and $len -gt 500KB)
+}
+
+function FetchExeFirst([string[]]$urls, [string]$dest, [string]$label) {
+    foreach ($u in $urls) {
+        try {
+            Fetch $u $dest
+            if (Test-ExeFile $dest) {
+                Write-Host "::notice::$label OK from $u size=$((Get-Item $dest).Length) bytes"
+                return $true
+            }
+            Remove-Item $dest -Force
+            Warn "$label downloaded file is not a valid exe (probably an HTML page): $u"
+        } catch { Warn "$label failed: $u ($($_.Exception.Message))" }
+    }
+    Warn "$label: no valid download source worked"
+    return $false
+}
+
+$okNew = FetchExeFirst @("https://aka.ms/vs/17/release/vc_redist.x64.exe") `
+    (Join-Path $redistDir "vc_redist.x64.exe") "VC2015-2022 redist"
+$ok13 = FetchExeFirst @(
+    "https://download.microsoft.com/download/C/6/D/C6D0FD4B-0383-437D-8A2E-6E1B5E5CD4C8/vcredist_x64.exe",
+    "https://download.microsoft.com/download/6/A/A/6AA4EDFF-645B-48C5-81CD-186E52372FDE/vcredist_x64.exe",
+    "https://aka.ms/vs/12/release/vc_redist.x64.exe"
+) (Join-Path $redistDir "vcredist_x64_2013.exe") "VC2013 redist"
 
 # ----------------------------------------------------------- app payload ----
 Say "Staging application files (from git working tree)"
