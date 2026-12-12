@@ -10,8 +10,8 @@ if not exist "%ROOT%\runtime\php\php.exe" (
   pause
   exit /b 1
 )
-if not exist "%SystemRoot%\System32\vcruntime140.dll" goto :missingdll
-if not exist "%SystemRoot%\System32\vcruntime120.dll" goto :missingdll
+if not exist "%SystemRoot%\System32\vcruntime140.dll" if not exist "%ROOT%\runtime\php\vcruntime140.dll" goto :missingdll
+if not exist "%SystemRoot%\System32\vcruntime120.dll" if not exist "%ROOT%\runtime\mysql\bin\vcruntime120.dll" goto :missingdll
 "%ROOT%\runtime\php\php.exe" "%~dp0launcher.php" start %*
 set "RC=%errorlevel%"
 if not "%RC%"=="0" (

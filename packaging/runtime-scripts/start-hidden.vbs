@@ -20,11 +20,19 @@ If Not fso.FileExists(php) Then
 End If
 
 sys = fso.GetSpecialFolder(1).Path ' System32
+' DLLs may be in System32 OR shipped inside the install (app-local: runtime\php,
+' runtime\mysql\bin) - either location works for the exes in this folder.
+Dim phpDir, mysqlBin, have140, have1401, have120
+phpDir = root & "\runtime\php"
+mysqlBin = root & "\runtime\mysql\bin"
+have140 = fso.FileExists(fso.BuildPath(sys, "vcruntime140.dll")) Or fso.FileExists(fso.BuildPath(phpDir, "vcruntime140.dll"))
+have1401 = fso.FileExists(fso.BuildPath(sys, "vcruntime140_1.dll")) Or fso.FileExists(fso.BuildPath(phpDir, "vcruntime140_1.dll"))
+have120 = fso.FileExists(fso.BuildPath(sys, "vcruntime120.dll")) Or fso.FileExists(fso.BuildPath(mysqlBin, "vcruntime120.dll"))
 needNew = False
 need2013 = False
-If Not fso.FileExists(fso.BuildPath(sys, "vcruntime140.dll")) Then needNew = True
-If Not fso.FileExists(fso.BuildPath(sys, "vcruntime140_1.dll")) Then needNew = True
-If Not fso.FileExists(fso.BuildPath(sys, "vcruntime120.dll")) Then need2013 = True
+If Not have140 Then needNew = True
+If Not have1401 Then needNew = True
+If Not have120 Then need2013 = True
 
 If needNew Or need2013 Then
   answer = MsgBox("Mahalakshmi POS needs a Windows component that is missing" & vbCrLf & _
@@ -48,11 +56,9 @@ If needNew Or need2013 Then
     End If
     On Error GoTo 0
 
-    stillNew = False
-    still13 = False
-    If Not fso.FileExists(fso.BuildPath(sys, "vcruntime140.dll")) Then stillNew = True
-    If Not fso.FileExists(fso.BuildPath(sys, "vcruntime140_1.dll")) Then stillNew = True
-    If Not fso.FileExists(fso.BuildPath(sys, "vcruntime120.dll")) Then still13 = True
+    stillNew = Not (have140 Or fso.FileExists(fso.BuildPath(sys, "vcruntime140.dll")) Or fso.FileExists(fso.BuildPath(phpDir, "vcruntime140.dll")))
+    stillNew = stillNew Or Not (have1401 Or fso.FileExists(fso.BuildPath(sys, "vcruntime140_1.dll")) Or fso.FileExists(fso.BuildPath(phpDir, "vcruntime140_1.dll")))
+    still13 = Not (have120 Or fso.FileExists(fso.BuildPath(sys, "vcruntime120.dll")) Or fso.FileExists(fso.BuildPath(mysqlBin, "vcruntime120.dll")))
 
     If Not stillNew And Not still13 Then
       MsgBox "Installation finished." & vbCrLf & vbCrLf & _

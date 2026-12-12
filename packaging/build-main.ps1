@@ -193,6 +193,38 @@ $u13 = @(
 )
 $ok13 = FetchExeFirst $u13 (Join-Path $redistDir "vcredist_x64_2013.exe") "VC2013 redist"
 
+# --- app-local VC++ runtime DLLs ---------------------------------------------
+# PHP needs vcruntime140.dll(+_1); MySQL 5.7 needs vcruntime120.dll+msvcp120.dll.
+# All official VS2013 installer URLs are dead now, so ship the DLLs next to the
+# exes (standard app-local deployment): no system install, no popup, no drama.
+Say "App-local VC++ runtime DLLs"
+$sys32 = Join-Path $env:SystemRoot "System32"
+$mysqlBin = Join-Path $mysqlDir "bin"
+$needDlls = @(
+    @{ dll = "vcruntime140.dll";   to = $phpDir },
+    @{ dll = "vcruntime140_1.dll"; to = $phpDir },
+    @{ dll = "vcruntime120.dll";   to = $mysqlBin },
+    @{ dll = "msvcp120.dll";       to = $mysqlBin }
+)
+$missingLocal = @()
+foreach ($item in $needDlls) {
+    $destDll = Join-Path $item.to $item.dll
+    if (Test-Path $destDll) { continue }
+    $srcDll = Join-Path $sys32 $item.dll
+    if (Test-Path $srcDll) {
+        Copy-Item $srcDll $destDll -Force
+        Write-Host "::notice::app-local $($item.dll) copied from runner System32"
+    } else {
+        $missingLocal += $item.dll
+        Warn "cannot provide app-local $($item.dll) - not present on runner either"
+    }
+}
+if ($missingLocal.Count -gt 0) {
+    Warn "missing app-local DLLs: $($missingLocal -join ', ') - launcher will show guidance"
+} else {
+    Write-Host "::notice::all app-local runtime DLLs in place - no system install needed"
+}
+
 # ----------------------------------------------------------- app payload ----
 Say "Staging application files (from git working tree)"
 $exDirs = @(".git", "packaging", "docs", "build", "node_modules", ".github")
