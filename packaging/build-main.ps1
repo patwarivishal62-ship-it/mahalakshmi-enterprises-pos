@@ -168,6 +168,14 @@ function Test-ExeFile([string]$path) {
     return ($b0 -eq 0x4D -and $b1 -eq 0x5A -and $len -gt 500KB)
 }
 
+function Test-MicrosoftSigned([string]$path) {
+    try {
+        $sig = Get-AuthenticodeSignature $path
+        if ($sig.Status -ne "Valid") { return $false }
+        return ($sig.SignerCertificate.Subject -like "*Microsoft*")
+    } catch { return $false }
+}
+
 function FetchExeFirst([string[]]$urls, [string]$dest, [string]$label) {
     foreach ($u in $urls) {
         try {
@@ -219,6 +227,57 @@ foreach ($item in $needDlls) {
         Warn "cannot provide app-local $($item.dll) - not present on runner either"
     }
 }
+# --- vcruntime120 hunt (MySQL 5.7): WinSxS, then package feeds --------------
+$local120 = Join-Path $mysqlBin "vcruntime120.dll"
+if (-not (Test-Path $local120)) {
+    $winsxs = Join-Path $env:SystemRoot "WinSxS"
+    $cand = Get-ChildItem -Path $winsxs -Directory -Filter "amd64_microsoft.vcruntime120*" -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($cand) {
+        $dllPath = Join-Path $cand.FullName "vcruntime120.dll"
+        if (Test-Path $dllPath) {
+            Copy-Item $dllPath $local120 -Force
+            Write-Host "::notice::app-local vcruntime120.dll copied from WinSxS"
+        }
+    }
+}
+if (-not (Test-Path $local120)) {
+    $feeds = @(
+        "https://community.chocolatey.org/api/v2/package/vcredist120",
+        "https://community.chocolatey.org/api/v2/package/vcredist2013",
+        "https://www.nuget.org/api/v2/package/vcredist120",
+        "https://www.nuget.org/api/v2/package/vcredist2013"
+    )
+    $pkgDir = Join-Path $build "vcredist120-pkg"
+    foreach ($feed in $feeds) {
+        $pkg = Join-Path $build "vcredist120.nupkg"
+        try { Fetch $feed $pkg } catch { Warn "120 feed failed: $feed ($($_.Exception.Message))"; continue }
+        if (Test-Path $pkgDir) { Remove-Item $pkgDir -Recurse -Force }
+        New-Item -ItemType Directory -Force -Path $pkgDir | Out-Null
+        $zipCopy = Join-Path $build "vcredist120.zip"
+        Copy-Item $pkg $zipCopy -Force
+        try { Expand-Archive -Path $zipCopy -DestinationPath $pkgDir -Force } catch { Warn "cannot unzip $feed"; continue }
+        $d1 = Get-ChildItem $pkgDir -Recurse -Filter "vcruntime120.dll" -ErrorAction SilentlyContinue | Select-Object -First 1
+        $xe = Get-ChildItem $pkgDir -Recurse -Filter "*redist*x64*.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($d1) {
+            if (Test-MicrosoftSigned $d1.FullName) {
+                Copy-Item $d1.FullName $local120 -Force
+                Write-Host "::notice::app-local vcruntime120.dll from $feed (Microsoft-signed)"
+                break
+            } else { Warn "vcruntime120.dll from $feed is not Microsoft-signed - discarded" }
+        } elseif ($xe) {
+            if ((Test-ExeFile $xe.FullName) -and (Test-MicrosoftSigned $xe.FullName)) {
+                Copy-Item $xe.FullName (Join-Path $redistDir "vcredist_x64_2013.exe") -Force
+                Write-Host "::notice::VS2013 installer obtained from $feed (validated)"
+                break
+            } else { Warn "installer from $feed failed validation - discarded" }
+        } else { Warn "no DLL or installer inside $feed" }
+    }
+}
+# a system installer in redist/ also satisfies the requirement (launcher runs it)
+if (-not (Test-Path $local120) -and (Test-Path (Join-Path $redistDir "vcredist_x64_2013.exe"))) {
+    $missingLocal = @($missingLocal | Where-Object { $_ -ne "vcruntime120.dll" })
+}
+
 if ($missingLocal.Count -gt 0) {
     Warn "missing app-local DLLs: $($missingLocal -join ', ') - launcher will show guidance"
 } else {
