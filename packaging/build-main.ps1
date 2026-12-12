@@ -379,13 +379,13 @@ $mysqlCli = Join-Path $mysqlDir "bin\mysql.exe"
 foreach ($smSf in @("runtime\schema.sql", "runtime\schema_maha.sql")) {
     $smSql = Join-Path $stage $smSf
     if (-not (Test-Path $smSql)) { $smSql = Join-Path (Split-Path $PSScriptRoot -Parent) $smSf }
-    $smOut = & $mysqlCli -uroot -h127.0.0.1 "-P$smPort" -e "source $($smSql -replace '\\','/')" 2>&1 | Out-String
+    $smOut = & $mysqlCli "-uroot" "-h127.0.0.1" "-P$smPort" -e "source $($smSql -replace '\\','/')" 2>&1 | Out-String
     if ($LASTEXITCODE -ne 0) {
         Write-Host "::error::SCHEMA SMOKE FAILED ($smSf): $($smOut.Trim())"
         $smFail = $true
     }
 }
-$smCounts = (& $mysqlCli -uroot -h127.0.0.1 "-P$smPort" -N -e "SELECT table_schema, COUNT(*) FROM information_schema.tables WHERE table_schema IN ('cardio','maha') GROUP BY table_schema" 2>&1 | Out-String) -replace '\s+', ' '
+$smCounts = (& $mysqlCli "-uroot" "-h127.0.0.1" "-P$smPort" -N -e "SELECT table_schema, COUNT(*) FROM information_schema.tables WHERE table_schema IN ('cardio','maha') GROUP BY table_schema" 2>&1 | Out-String) -replace '\s+', ' '
 Write-Host "    table counts:$smCounts"
 if ($smCounts -notmatch 'cardio 7' -or $smCounts -notmatch 'maha 6') {
     Write-Host "::error::SCHEMA SMOKE FAILED: expected cardio=7 maha=6, got:$smCounts"
