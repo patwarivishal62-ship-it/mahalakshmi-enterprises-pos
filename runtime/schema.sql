@@ -1,9 +1,9 @@
-CREATE DATABASE IF NOT EXISTS cardio; USE cardio;
-CREATE TABLE customers (id INT AUTO_INCREMENT PRIMARY KEY, customer_name VARCHAR(255), customer_address TEXT);
-CREATE TABLE stock (id INT AUTO_INCREMENT PRIMARY KEY, products VARCHAR(255), qty INT);
-CREATE TABLE units (id INT AUTO_INCREMENT PRIMARY KEY, units VARCHAR(255));
-CREATE TABLE vat (id INT AUTO_INCREMENT PRIMARY KEY, vat VARCHAR(255));
-CREATE TABLE dc (
+CREATE DATABASE IF NOT EXISTS cardio DEFAULT CHARSET utf8; USE cardio;
+CREATE TABLE IF NOT EXISTS customers (id INT AUTO_INCREMENT PRIMARY KEY, customer_name VARCHAR(255), customer_address TEXT);
+CREATE TABLE IF NOT EXISTS stock (id INT AUTO_INCREMENT PRIMARY KEY, products VARCHAR(255), qty INT);
+CREATE TABLE IF NOT EXISTS units (id INT AUTO_INCREMENT PRIMARY KEY, units VARCHAR(255));
+CREATE TABLE IF NOT EXISTS vat (id INT AUTO_INCREMENT PRIMARY KEY, vat VARCHAR(255));
+CREATE TABLE IF NOT EXISTS dc (
  id INT AUTO_INCREMENT PRIMARY KEY,
  dc_no VARCHAR(255), `date` VARCHAR(255), party_name VARCHAR(255), party_address TEXT,
  your_order_no VARCHAR(255), order_date VARCHAR(255), dcshiping VARCHAR(255),
@@ -14,7 +14,7 @@ CREATE TABLE dc (
  prod_1_utp VARCHAR(255), prod_2_utp VARCHAR(255), prod_3_utp VARCHAR(255), prod_4_utp VARCHAR(255), prod_5_utp VARCHAR(255),
  prod_6_utp VARCHAR(255), prod_7_utp VARCHAR(255), prod_8_utp VARCHAR(255), prod_9_utp VARCHAR(255), prod_10_utp VARCHAR(255),
  Site VARCHAR(255), gstin_no VARCHAR(255), transporter VARCHAR(255));
-CREATE TABLE purchase_invoice (
+CREATE TABLE IF NOT EXISTS purchase_invoice (
  id INT AUTO_INCREMENT PRIMARY KEY,
  seller VARCHAR(255), po_date VARCHAR(255), po_no VARCHAR(255), shipping_address TEXT,
  s1 VARCHAR(255), s2 VARCHAR(255), s3 VARCHAR(255), s4 VARCHAR(255), s5 VARCHAR(255), s6 VARCHAR(255), s7 VARCHAR(255), s8 VARCHAR(255),
@@ -24,7 +24,7 @@ CREATE TABLE purchase_invoice (
  prod_1_rate VARCHAR(255), prod_2_rate VARCHAR(255), prod_3_rate VARCHAR(255), prod_4_rate VARCHAR(255), prod_5_rate VARCHAR(255), prod_6_rate VARCHAR(255), prod_7_rate VARCHAR(255), prod_8_rate VARCHAR(255),
  prod_1_total VARCHAR(255), prod_2_total VARCHAR(255), prod_3_total VARCHAR(255), prod_4_total VARCHAR(255), prod_5_total VARCHAR(255), prod_6_total VARCHAR(255), prod_7_total VARCHAR(255), prod_8_total VARCHAR(255),
  total VARCHAR(255), vat_value VARCHAR(255), vat_amt VARCHAR(255), shipping_chgs VARCHAR(255), grand_total VARCHAR(255), rupees_in_words TEXT);
-CREATE TABLE tax_invoice (
+CREATE TABLE IF NOT EXISTS tax_invoice (
  id INT AUTO_INCREMENT PRIMARY KEY,
  party_name VARCHAR(255), party_address TEXT, invoice_no VARCHAR(255), invoice_date VARCHAR(255),
  dc_no VARCHAR(255), dc_date VARCHAR(255), order_no VARCHAR(255), order_date VARCHAR(255),

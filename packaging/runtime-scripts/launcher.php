@@ -344,7 +344,8 @@ function db_load_schema($port, $dbs)
         'maha' => 'runtime/schema_maha.sql',
     );
     $m = db_connect($port);
-    if (!$m) { return false; }
+    if (!$m) { return 'cannot connect to database'; }
+    $firstErr = '';
     $rels = array();
     foreach ($dbs as $db) { if (isset($files[$db])) { $rels[] = $files[$db]; } }
     foreach ($rels as $rel) {
@@ -358,20 +359,25 @@ function db_load_schema($port, $dbs)
             $stmt = trim($stmt);
             if ($stmt === '' || substr($stmt, 0, 2) === '--') { continue; }
             $ok = @mysqli_query($m, $stmt);
-            if (!$ok) { pos_log('schema statement failed (' . $rel . '): ' . mysqli_error($m)); }
+            if (!$ok) {
+                $err = mysqli_error($m);
+                pos_log('schema statement failed (' . $rel . '): ' . $err);
+                if ($firstErr === '') { $firstErr = $err; }
+            }
         }
     }
     mysqli_close($m);
     $state = db_state($port);
-    if (!$state) { return false; }
-    $ok = true;
+    if (!$state) { return 'cannot re-read database state after load'; }
     foreach ($state as $db => $s) {
         if (count($s['missing']) > 0) {
-            pos_log('after load, ' . $db . ' missing: ' . implode(', ', $s['missing']));
-            $ok = false;
+            $detail = $db . ' missing: ' . implode(', ', $s['missing']);
+            pos_log('after load, ' . $detail);
+            if ($firstErr !== '') { return $firstErr . ' [' . $detail . ']'; }
+            return $detail;
         }
     }
-    return $ok;
+    return '';
 }
 
 // -------------------------------------------------------- command builders --
@@ -541,17 +547,20 @@ function ensure_schema($port)
         if ($have === 0 && $miss > 0) {
             $toLoad[] = $db;                       // database empty/absent -> create structure only
         } elseif ($miss > 0) {
+            // missing tables are structure-only gaps (our files are CREATE-only,
+            // never destructive) -> repair them instead of refusing to start
             $partial[] = $db . ': ' . implode(', ', $s['missing']);
+            $toLoad[] = $db;
         }
     }
     if ($partial) {
-        fail('Database is in a partial state (' . implode('; ', $partial) . '). '
-           . 'Delete the data folder to re-initialize, or restore a backup.');
+        out('Repairing missing tables (' . implode('; ', $partial) . ') ...');
     }
     if ($toLoad) {
         out('Creating tables (empty — data appears only as you enter it) ...');
-        if (!db_load_schema($port, $toLoad)) {
-            fail('Schema load failed. See logs/launcher.log.');
+        $err = db_load_schema($port, $toLoad);
+        if ($err !== '') {
+            fail('Schema load failed: ' . $err);
         }
         out('  done (' . implode(', ', $toLoad) . ')');
     } else {

@@ -334,6 +334,69 @@ if ($missingLocal.Count -gt 0) {
     Write-Host "::notice::all app-local runtime DLLs in place - no system install needed"
 }
 
+# ------------------------------------------- schema smoke test (CI truth) ---
+# Load the shipped schema files into the shipped MySQL build (8.0 compatibility)
+# so any DDL problem surfaces here as an annotation instead of on the user's PC.
+Write-Host "==> MySQL schema smoke test"
+$smData = Join-Path $build "smoke-data"
+if (Test-Path $smData) { Remove-Item $smData -Recurse -Force }
+$smInitOut = Join-Path $build "smoke-init.out"
+$smInitErr = Join-Path $build "smoke-init.err"
+$smInit = Start-Process -FilePath $mysqldExe -ArgumentList @("--initialize-insecure", "--datadir=$smData", "--basedir=$mysqlDir") -Wait -PassThru -WindowStyle Hidden -RedirectStandardOutput $smInitOut -RedirectStandardError $smInitErr
+if ($smInit.ExitCode -ne 0) {
+    $smTail = ""
+    if (Test-Path $smInitErr) { $smTail = ((Get-Content $smInitErr -Tail 5) -join " | ") }
+    throw "smoke: mysqld --initialize failed (exit $($smInit.ExitCode)): $smTail"
+}
+$smPort = 3399
+$smServer = Start-Process -FilePath $mysqldExe -ArgumentList @(
+    "--datadir=$smData", "--basedir=$mysqlDir", "--port=$smPort",
+    "--bind-address=127.0.0.1", "--socket=$(Join-Path $build 'smoke.sock')",
+    "--pid-file=$(Join-Path $build 'smoke.pid')",
+    "--log-error=$(Join-Path $build 'smoke.err')",
+    "--sql-mode=NO_ENGINE_SUBSTITUTION", "--secure-file-priv="
+) -PassThru -WindowStyle Hidden
+$smUp = $false
+for ($smI = 0; $smI -lt 60; $smI++) {
+    Start-Sleep -Seconds 1
+    try {
+        $smTc = New-Object Net.Sockets.TcpClient
+        $smTc.Connect("127.0.0.1", $smPort)
+        $smTc.Close()
+        $smUp = $true
+        break
+    } catch { }
+}
+if (-not $smUp) {
+    $smTail = ""
+    $smErrLog = Join-Path $build "smoke.err"
+    if (Test-Path $smErrLog) { $smTail = ((Get-Content $smErrLog -Tail 5) -join " | ") }
+    try { Stop-Process -Id $smServer.Id -Force -ErrorAction SilentlyContinue } catch { }
+    throw "smoke: mysqld did not open port $smPort: $smTail"
+}
+$smFail = $false
+$mysqlCli = Join-Path $mysqlDir "bin\mysql.exe"
+foreach ($smSf in @("runtime\schema.sql", "runtime\schema_maha.sql")) {
+    $smSql = Join-Path $stage $smSf
+    if (-not (Test-Path $smSql)) { $smSql = Join-Path (Split-Path $PSScriptRoot -Parent) $smSf }
+    $smOut = & $mysqlCli -uroot -h127.0.0.1 -P$smPort -e "source $($smSql -replace '\\','/')" 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "::error::SCHEMA SMOKE FAILED ($smSf): $($smOut.Trim())"
+        $smFail = $true
+    }
+}
+$smCounts = (& $mysqlCli -uroot -h127.0.0.1 -P$smPort -N -e "SELECT table_schema, COUNT(*) FROM information_schema.tables WHERE table_schema IN ('cardio','maha') GROUP BY table_schema" 2>&1 | Out-String) -replace '\s+', ' '
+Write-Host "    table counts:$smCounts"
+if ($smCounts -notmatch 'cardio 7' -or $smCounts -notmatch 'maha 6') {
+    Write-Host "::error::SCHEMA SMOKE FAILED: expected cardio=7 maha=6, got:$smCounts"
+    $smFail = $true
+}
+try { Stop-Process -Id $smServer.Id -Force -ErrorAction SilentlyContinue } catch { }
+Start-Sleep -Seconds 2
+if (Test-Path $smData) { Remove-Item $smData -Recurse -Force -ErrorAction SilentlyContinue }
+if ($smFail) { throw "schema smoke test failed - see SCHEMA SMOKE annotations" }
+Write-Host "    schema smoke OK: shipped schema loads on shipped MySQL (cardio 7 / maha 6)"
+
 # ----------------------------------------------------------- app payload ----
 Say "Staging application files (from git working tree)"
 $exDirs = @(".git", "packaging", "docs", "build", "node_modules", ".github")
