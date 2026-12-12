@@ -377,6 +377,7 @@ function mysqld_cmd($cfg, $forInit = false)
         '--pid-file=' . POS_ROOT . '/data/mysqld.pid',
         '--log-error=' . POS_ROOT . '/logs/mysql.log',
         '--secure-file-priv=',
+        '--sql-mode=NO_ENGINE_SUBSTITUTION',
     );
     $parts = array_merge($parts, mysqlx_args($cfg));
     if ($forInit) { $parts[] = '--initialize-insecure'; }

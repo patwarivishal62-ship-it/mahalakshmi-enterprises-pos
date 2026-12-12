@@ -55,9 +55,15 @@ function Fetch([string]$url, [string]$dest) {
 }
 
 function FetchFirst([string[]]$urls, [string]$dest) {
+    $fails = @()
     foreach ($u in $urls) {
-        try { Fetch $u $dest; return } catch { Warn "failed: $u ($($_.Exception.Message))" }
+        try {
+            Fetch $u $dest
+            if ($fails.Count -gt 0) { Warn "skipped $($fails.Count) dead URL(s) before success: $($fails -join ' | ')" }
+            return
+        } catch { $fails += $u }
     }
+    Warn "all $($urls.Count) URLs failed: $($fails -join ' | ')"
     throw "Could not download any of:`n  $($urls -join "`n  ")`nUse -PhpUrl/-MysqlUrl to supply a working URL."
 }
 
@@ -82,7 +88,7 @@ if (-not $SkipDownloads -or -not (Test-Path $phpZip)) {
                 $names += $found
                 $preview = ($body -replace '\s+', ' ')
                 if ($preview.Length -gt 260) { $preview = $preview.Substring(0, 260) }
-                Write-Host "::notice::INDEX $srcUrl status=$($r.StatusCode) zips=$($found.Count) head=$preview"
+                Write-Host "    INDEX $srcUrl status=$($r.StatusCode) zips=$($found.Count) head=$preview"
                 if ($names.Count -gt 0) { break }
             } catch { Warn "PHP index $srcUrl : $($_.Exception.Message)" }
         }
@@ -126,17 +132,43 @@ Set-Content -Path (Join-Path $phpDir "php.ini") -Value $ini -Encoding ASCII
 Write-Host "    php.ini written (mysqli enabled)"
 
 # --------------------------------------------------------------- MySQL ------
-Say "MySQL 5.7 database"
-$mysqlZip = Join-Path $cache "mysql-5.7-winx64.zip"
+Say "MySQL database"
+$mysqlZip = Join-Path $cache "mysql-winx64.zip"
 if (-not $SkipDownloads -or -not (Test-Path $mysqlZip)) {
     if ($MysqlUrl -ne "") {
         Fetch $MysqlUrl $mysqlZip
     } else {
-        FetchFirst @(
+        # MySQL 8.0 first: needs only the VC++140 DLLs already staged next to PHP
+        # (all official VS2013 installers are dead, so 5.7 cannot be repaired).
+        $mUrls = @()
+        foreach ($v in @(60,59,58,57,56,55,54,53,52,51,50,49,48,47,46,45,44,43,42,41,40,39,38,37,36,35)) {
+            $mUrls += "https://cdn.mysql.com/Downloads/MySQL-8.0/mysql-8.0.$v-winx64.zip"
+        }
+        $mUrls += @(
             "https://downloads.mysql.com/archives/get/p/23/file/mysql-5.7.44-winx64.zip",
             "https://cdn.mysql.com/Downloads/MySQL-5.7/mysql-5.7.44-winx64.zip",
             "https://downloads.mysql.com/get/mysql-5.7.44-winx64.zip"
-        ) $mysqlZip
+        )
+        $mFails = @()
+        $gotMysql = $false
+        foreach ($u in $mUrls) {
+            try {
+                Fetch $u $mysqlZip
+                $zlen = (Get-Item $mysqlZip).Length
+                if ($zlen -lt 50MB) {
+                    Remove-Item $mysqlZip -Force
+                    $mFails += "$u (only $zlen bytes)"
+                    continue
+                }
+                $gotMysql = $true
+                if ($mFails.Count -gt 0) { Warn "skipped $($mFails.Count) dead MySQL URL(s) before success" }
+                break
+            } catch { $mFails += $u }
+        }
+        if (-not $gotMysql) {
+            Warn "MySQL download failed for all $($mUrls.Count) URLs"
+            throw "Could not download MySQL from any of the $($mUrls.Count) configured URLs"
+        }
     }
 }
 $mysqlTmp = Join-Path $build "mysql-extract"
@@ -149,7 +181,14 @@ if (Test-Path $mysqlDir) { Remove-Item $mysqlDir -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $mysqlDir | Out-Null
 Get-ChildItem $inner.FullName | Move-Item -Destination $mysqlDir -Force
 Remove-Item $mysqlTmp -Recurse -Force
-if (-not (Test-Path (Join-Path $mysqlDir "bin\mysqld.exe"))) { throw "mysqld.exe missing after extraction" }
+$mysqldExe = Join-Path $mysqlDir "bin\mysqld.exe"
+if (-not (Test-Path $mysqldExe)) { throw "mysqld.exe missing after extraction" }
+$GotMySql8 = $false
+$verOut = ""
+try { $verOut = (& $mysqldExe --version 2>&1 | Out-String) } catch { $verOut = "" }
+if ($verOut -match "8\.0\.") { $GotMySql8 = $true }
+Write-Host "    mysqld: $((($verOut -replace '\s+', ' ').Trim()))"
+if ($GotMySql8) { Write-Host "    MySQL 8.0 selected - no VC++2013 runtime required" }
 Write-Host "    MySQL staged"
 
 # ----------------------------------------------------- VC++ runtimes (nice) --
@@ -210,26 +249,30 @@ $sys32 = Join-Path $env:SystemRoot "System32"
 $mysqlBin = Join-Path $mysqlDir "bin"
 $needDlls = @(
     @{ dll = "vcruntime140.dll";   to = $phpDir },
-    @{ dll = "vcruntime140_1.dll"; to = $phpDir },
-    @{ dll = "vcruntime120.dll";   to = $mysqlBin },
-    @{ dll = "msvcp120.dll";       to = $mysqlBin }
+    @{ dll = "vcruntime140_1.dll"; to = $phpDir }
 )
+if (-not $GotMySql8) {
+    $needDlls += @{ dll = "vcruntime120.dll"; to = $mysqlBin }
+    $needDlls += @{ dll = "msvcp120.dll";     to = $mysqlBin }
+}
 $missingLocal = @()
+$copiedDlls = @()
 foreach ($item in $needDlls) {
     $destDll = Join-Path $item.to $item.dll
     if (Test-Path $destDll) { continue }
     $srcDll = Join-Path $sys32 $item.dll
     if (Test-Path $srcDll) {
         Copy-Item $srcDll $destDll -Force
-        Write-Host "::notice::app-local $($item.dll) copied from runner System32"
+        $copiedDlls += $item.dll
     } else {
         $missingLocal += $item.dll
         Warn "cannot provide app-local $($item.dll) - not present on runner either"
     }
 }
+if ($copiedDlls.Count -gt 0) { Write-Host "::notice::app-local DLLs staged from System32: $($copiedDlls -join ', ')" }
 # --- vcruntime120 hunt (MySQL 5.7): WinSxS, then package feeds --------------
 $hLocal120 = Join-Path $mysqlBin "vcruntime120.dll"
-if (-not (Test-Path $hLocal120)) {
+if ((-not $GotMySql8) -and (-not (Test-Path $hLocal120))) {
     $hWinSxS = Join-Path $env:SystemRoot "WinSxS"
     $hCand = Get-ChildItem -Path $hWinSxS -Directory -Filter "amd64_microsoft.vcruntime120*" -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($hCand) {
@@ -240,7 +283,7 @@ if (-not (Test-Path $hLocal120)) {
         }
     }
 }
-if (-not (Test-Path $hLocal120)) {
+if ((-not $GotMySql8) -and (-not (Test-Path $hLocal120))) {
     $hFeeds = @(
         "https://community.chocolatey.org/api/v2/package/vcredist120",
         "https://community.chocolatey.org/api/v2/package/vcredist2013",
@@ -314,7 +357,7 @@ foreach ($f in $required) {
     if (-not (Test-Path (Join-Path $stage $f))) { $missingPkg += $f }
 }
 if ($missingPkg.Count -gt 0) { throw "Package is missing required files: $($missingPkg -join ', ')" }
-Write-Host "::notice::Package verified - main application files present (entry: index.htm -> menu.php)"
+Write-Host "    Package verified - main application files present (entry: index.htm -> menu.php)"
 
 # fresh data/log dirs are created on first run; leave empty placeholders out
 foreach ($d in @("data", "logs")) {

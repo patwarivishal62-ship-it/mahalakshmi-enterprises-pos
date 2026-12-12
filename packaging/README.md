@@ -32,7 +32,7 @@ What the build downloads (official sources):
 
 - **PHP 8.3 NTS x64** — windows.php.net (the app runs on PHP 8.x with the
   bundled `runtime\php85_compat.php` shim, verified in this repo)
-- **MySQL 5.7 winx64** — mysql.com (same major version as the original system)
+- **MySQL 8.0 winx64** (auto-detected at build; 5.7 as last-resort fallback) — mysql.com; runs with a permissive `sql_mode=NO_ENGINE_SUBSTITUTION` for legacy-query fidelity
 - **VC++ runtime installers** — bundled so the launcher can offer a one-click
   fix if Windows is missing them (they are the only typical Windows prerequisite)
 
