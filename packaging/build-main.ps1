@@ -129,6 +129,10 @@ memory_limit = 256M
 max_execution_time = 120
 "@
 Set-Content -Path (Join-Path $phpDir "php.ini") -Value $ini -Encoding ASCII
+if (Test-Path (Join-Path $phpDir "ext\php_com_dotnet.dll")) {
+    Add-Content -Path (Join-Path $phpDir "php.ini") -Value "extension = com_dotnet" -Encoding ASCII
+    Write-Host "    php.ini: com_dotnet enabled (COM available for hidden spawns)"
+}
 Write-Host "    php.ini written (mysqli enabled)"
 
 # --------------------------------------------------------------- MySQL ------
@@ -250,7 +254,9 @@ $mysqlBin = Join-Path $mysqlDir "bin"
 $needDlls = @(
     @{ dll = "vcruntime140.dll";   to = $phpDir },
     @{ dll = "vcruntime140_1.dll"; to = $phpDir },
-    @{ dll = "msvcp140.dll";       to = $mysqlBin }
+    @{ dll = "msvcp140.dll";       to = $mysqlBin },
+    @{ dll = "vcruntime140.dll";   to = $mysqlBin },
+    @{ dll = "vcruntime140_1.dll"; to = $mysqlBin }
 )
 if (-not $GotMySql8) {
     $needDlls += @{ dll = "vcruntime120.dll"; to = $mysqlBin }
@@ -270,7 +276,7 @@ foreach ($item in $needDlls) {
         Warn "cannot provide app-local $($item.dll) - not present on runner either"
     }
 }
-if ($copiedDlls.Count -gt 0) { Write-Host "::notice::app-local DLLs staged from System32: $($copiedDlls -join ', ')" }
+if ($copiedDlls.Count -gt 0) { Write-Host "::notice::app-local DLLs staged from System32: (($copiedDlls | Sort-Object -Unique) -join ', ')" }
 # --- vcruntime120 hunt (MySQL 5.7): WinSxS, then package feeds --------------
 $hLocal120 = Join-Path $mysqlBin "vcruntime120.dll"
 if ((-not $GotMySql8) -and (-not (Test-Path $hLocal120))) {
@@ -351,7 +357,8 @@ $required = @(
     "tax_invoice\index.php", "purchase_invoice\index.php",
     "runtime\schema.sql", "runtime\schema_maha.sql", "runtime\php85_compat.php", "runtime\router.php",
     "bin\launcher.php", "bin\start.bat", "bin\stop.bat", "bin\start-hidden.vbs",
-    "include\dbcommon.php", "connections\ConnectionManager.php", "images"
+    "include\dbcommon.php", "connections\ConnectionManager.php", "images",
+    "runtime\php\php.exe", "runtime\mysql\bin\mysqld.exe"
 )
 $missingPkg = @()
 foreach ($f in $required) {

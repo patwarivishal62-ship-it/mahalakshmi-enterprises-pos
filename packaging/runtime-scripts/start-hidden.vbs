@@ -5,6 +5,7 @@
 Option Explicit
 Dim fso, sh, here, root, php, launcher, sys, needNew, answer
 Dim ranNew, stillNew
+Dim rc, last, lp, tf, txt, cmd
 Set fso = CreateObject("Scripting.FileSystemObject")
 Set sh = CreateObject("WScript.Shell")
 here = fso.GetParentFolderName(WScript.ScriptFullName)
@@ -68,5 +69,23 @@ If needNew Then
   WScript.Quit 1
 End If
 
-' window style 0 = hidden, False = return immediately
-sh.Run """" & php & """ """ & launcher & """ start", 0, False
+' window style 0 = hidden, True = wait for the launcher to finish
+cmd = """" & php & """" & " " & """" & launcher & """" & " start"
+rc = sh.Run(cmd, 0, True)
+If rc <> 0 Then
+  last = ""
+  lp = root & "\logs\launcher.log"
+  If fso.FileExists(lp) Then
+    On Error Resume Next
+    Set tf = fso.OpenTextFile(lp, 1)
+    txt = tf.ReadAll
+    tf.Close
+    On Error GoTo 0
+    If Err.Number = 0 Then
+      If Len(txt) > 400 Then last = Right(txt, 400) Else last = txt
+    End If
+    Err.Clear
+  End If
+  MsgBox "Mahalakshmi POS could not start." & vbCrLf & vbCrLf & last & vbCrLf & vbCrLf & _
+         "Run bin\start.bat in the program folder for the full message.", 48, "Mahalakshmi POS"
+End If

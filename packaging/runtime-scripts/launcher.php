@@ -45,6 +45,7 @@ function out($msg)
 function fail($msg, $code = 1)
 {
     out('ERROR: ' . $msg);
+    pos_log('ERROR: ' . $msg);
     exit($code);
 }
 
@@ -241,11 +242,39 @@ function detach($cmd, $cwd)
 {
     if (is_win()) {
         if (class_exists('COM')) {
-            $w = new COM('WScript.Shell');
-            $w->CurrentDirectory = $cwd;
-            $w->Run($cmd, 0, false); // 0 = hidden, false = do not wait
+            try {
+                $w = new COM('WScript.Shell');
+                $w->CurrentDirectory = $cwd;
+                $w->Run($cmd, 0, false); // 0 = hidden, false = do not wait
+                return true;
+            } catch (Exception $e) {
+                pos_log('COM spawn failed: ' . $e->getMessage());
+            }
+        }
+        // PHP built without the COM extension: hand the command to cscript,
+        // which drives WScript.Shell itself - same hidden, detached behaviour.
+        $dir = POS_ROOT . '/logs';
+        if (!is_dir($dir)) { @mkdir($dir, 0777, true); }
+        @file_put_contents($dir . '/spawn-cmd.txt', $cmd);
+        $vbs = "Set fso = CreateObject(\"Scripting.FileSystemObject\")\r\n"
+             . "path = fso.BuildPath(fso.GetParentFolderName(WScript.ScriptFullName), \"spawn-cmd.txt\")\r\n"
+             . "Set f = fso.OpenTextFile(path, 1)\r\n"
+             . "cmd = Replace(Replace(f.ReadAll, vbCrLf, \"\"), vbCr, \"\")\r\n"
+             . "f.Close\r\n"
+             . "CreateObject(\"WScript.Shell\").Run cmd, 0, False\r\n";
+        @file_put_contents($dir . '/spawn.vbs', $vbs);
+        $spec = array(
+            0 => array('file', 'NUL', 'r'),
+            1 => array('file', 'NUL', 'w'),
+            2 => array('file', 'NUL', 'w'),
+        );
+        $pipes = array();
+        $proc = @proc_open('cscript.exe //B //Nologo ' . q($dir . '/spawn.vbs'), $spec, $pipes, $cwd);
+        if (is_resource($proc)) {
+            proc_close($proc); // cscript returns once Run(wait=false) has fired
             return true;
         }
+        pos_log('spawn failed (no COM, cscript unavailable): ' . $cmd);
         return false;
     }
     $line = is_array($cmd) ? cmd_join($cmd) : $cmd;
