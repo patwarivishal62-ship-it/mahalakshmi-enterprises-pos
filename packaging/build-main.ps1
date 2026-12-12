@@ -180,7 +180,7 @@ function FetchExeFirst([string[]]$urls, [string]$dest, [string]$label) {
             Warn "$label downloaded file is not a valid exe (probably an HTML page): $u"
         } catch { Warn "$label failed: $u ($($_.Exception.Message))" }
     }
-    Warn "$label: no valid download source worked"
+    Warn "$($label): no valid download source worked"
     return $false
 }
 
