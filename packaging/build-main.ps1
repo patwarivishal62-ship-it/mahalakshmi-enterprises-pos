@@ -372,7 +372,7 @@ if (-not $smUp) {
     $smErrLog = Join-Path $build "smoke.err"
     if (Test-Path $smErrLog) { $smTail = ((Get-Content $smErrLog -Tail 5) -join " | ") }
     try { Stop-Process -Id $smServer.Id -Force -ErrorAction SilentlyContinue } catch { }
-    throw "smoke: mysqld did not open port $smPort: $smTail"
+    throw "smoke: mysqld did not open port $($smPort): $smTail"
 }
 $smFail = $false
 $mysqlCli = Join-Path $mysqlDir "bin\mysql.exe"
