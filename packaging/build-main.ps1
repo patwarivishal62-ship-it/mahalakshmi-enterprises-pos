@@ -228,53 +228,53 @@ foreach ($item in $needDlls) {
     }
 }
 # --- vcruntime120 hunt (MySQL 5.7): WinSxS, then package feeds --------------
-$local120 = Join-Path $mysqlBin "vcruntime120.dll"
-if (-not (Test-Path $local120)) {
-    $winsxs = Join-Path $env:SystemRoot "WinSxS"
-    $cand = Get-ChildItem -Path $winsxs -Directory -Filter "amd64_microsoft.vcruntime120*" -ErrorAction SilentlyContinue | Select-Object -First 1
-    if ($cand) {
-        $dllPath = Join-Path $cand.FullName "vcruntime120.dll"
-        if (Test-Path $dllPath) {
-            Copy-Item $dllPath $local120 -Force
+$hLocal120 = Join-Path $mysqlBin "vcruntime120.dll"
+if (-not (Test-Path $hLocal120)) {
+    $hWinSxS = Join-Path $env:SystemRoot "WinSxS"
+    $hCand = Get-ChildItem -Path $hWinSxS -Directory -Filter "amd64_microsoft.vcruntime120*" -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($hCand) {
+        $hDllPath = Join-Path $hCand.FullName "vcruntime120.dll"
+        if (Test-Path $hDllPath) {
+            Copy-Item $hDllPath $hLocal120 -Force
             Write-Host "::notice::app-local vcruntime120.dll copied from WinSxS"
         }
     }
 }
-if (-not (Test-Path $local120)) {
-    $feeds = @(
+if (-not (Test-Path $hLocal120)) {
+    $hFeeds = @(
         "https://community.chocolatey.org/api/v2/package/vcredist120",
         "https://community.chocolatey.org/api/v2/package/vcredist2013",
         "https://www.nuget.org/api/v2/package/vcredist120",
         "https://www.nuget.org/api/v2/package/vcredist2013"
     )
-    $pkgDir = Join-Path $build "vcredist120-pkg"
-    foreach ($feed in $feeds) {
-        $pkg = Join-Path $build "vcredist120.nupkg"
-        try { Fetch $feed $pkg } catch { Warn "120 feed failed: $feed ($($_.Exception.Message))"; continue }
-        if (Test-Path $pkgDir) { Remove-Item $pkgDir -Recurse -Force }
-        New-Item -ItemType Directory -Force -Path $pkgDir | Out-Null
-        $zipCopy = Join-Path $build "vcredist120.zip"
-        Copy-Item $pkg $zipCopy -Force
-        try { Expand-Archive -Path $zipCopy -DestinationPath $pkgDir -Force } catch { Warn "cannot unzip $feed"; continue }
-        $d1 = Get-ChildItem $pkgDir -Recurse -Filter "vcruntime120.dll" -ErrorAction SilentlyContinue | Select-Object -First 1
-        $xe = Get-ChildItem $pkgDir -Recurse -Filter "*redist*x64*.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+    $hDir = Join-Path $build "vcredist120-pkg"
+    foreach ($hFeed in $hFeeds) {
+        $hPkg = Join-Path $build "vcredist120.nupkg"
+        try { Fetch $hFeed $hPkg } catch { Warn "120 feed failed: $hFeed ($($_.Exception.Message))"; continue }
+        if (Test-Path $hDir) { Remove-Item $hDir -Recurse -Force }
+        New-Item -ItemType Directory -Force -Path $hDir | Out-Null
+        $hZip = Join-Path $build "vcredist120.zip"
+        Copy-Item $hPkg $hZip -Force
+        try { Expand-Archive -Path $hZip -DestinationPath $hDir -Force } catch { Warn "cannot unzip $hFeed"; continue }
+        $d1 = Get-ChildItem $hDir -Recurse -Filter "vcruntime120.dll" -ErrorAction SilentlyContinue | Select-Object -First 1
+        $xe = Get-ChildItem $hDir -Recurse -Filter "*redist*x64*.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
         if ($d1) {
             if (Test-MicrosoftSigned $d1.FullName) {
-                Copy-Item $d1.FullName $local120 -Force
-                Write-Host "::notice::app-local vcruntime120.dll from $feed (Microsoft-signed)"
+                Copy-Item $d1.FullName $hLocal120 -Force
+                Write-Host "::notice::app-local vcruntime120.dll from $hFeed (Microsoft-signed)"
                 break
-            } else { Warn "vcruntime120.dll from $feed is not Microsoft-signed - discarded" }
+            } else { Warn "vcruntime120.dll from $hFeed is not Microsoft-signed - discarded" }
         } elseif ($xe) {
             if ((Test-ExeFile $xe.FullName) -and (Test-MicrosoftSigned $xe.FullName)) {
                 Copy-Item $xe.FullName (Join-Path $redistDir "vcredist_x64_2013.exe") -Force
-                Write-Host "::notice::VS2013 installer obtained from $feed (validated)"
+                Write-Host "::notice::VS2013 installer obtained from $hFeed (validated)"
                 break
-            } else { Warn "installer from $feed failed validation - discarded" }
-        } else { Warn "no DLL or installer inside $feed" }
+            } else { Warn "installer from $hFeed failed validation - discarded" }
+        } else { Warn "no DLL or installer inside $hFeed" }
     }
 }
 # a system installer in redist/ also satisfies the requirement (launcher runs it)
-if (-not (Test-Path $local120) -and (Test-Path (Join-Path $redistDir "vcredist_x64_2013.exe"))) {
+if (-not (Test-Path $hLocal120) -and (Test-Path (Join-Path $redistDir "vcredist_x64_2013.exe"))) {
     $missingLocal = @($missingLocal | Where-Object { $_ -ne "vcruntime120.dll" })
 }
 
