@@ -180,6 +180,23 @@ New-Item -ItemType Directory -Force -Path $binDir | Out-Null
 Copy-Item (Join-Path $pkg "runtime-scripts\*") $binDir -Force
 Write-Host "    launcher staged (bin\)"
 
+# hard check: the installer must contain the main application files
+Say "Verifying package contents"
+$required = @(
+    "index.htm", "menu.php", "customers_list.php", "stock_list.php",
+    "dc_list.php", "tax_invoice_list.php", "purchase_invoice_list.php",
+    "tax_invoice\index.php", "purchase_invoice\index.php",
+    "runtime\schema.sql", "runtime\schema_maha.sql", "runtime\php85_compat.php", "runtime\router.php",
+    "bin\launcher.php", "bin\start.bat", "bin\stop.bat", "bin\start-hidden.vbs",
+    "include\dbcommon.php", "connections\ConnectionManager.php", "images"
+)
+$missingPkg = @()
+foreach ($f in $required) {
+    if (-not (Test-Path (Join-Path $stage $f))) { $missingPkg += $f }
+}
+if ($missingPkg.Count -gt 0) { throw "Package is missing required files: $($missingPkg -join ', ')" }
+Write-Host "::notice::Package verified - main application files present (entry: index.htm -> menu.php)"
+
 # fresh data/log dirs are created on first run; leave empty placeholders out
 foreach ($d in @("data", "logs")) {
     $p = Join-Path $stage $d
