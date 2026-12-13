@@ -86,22 +86,26 @@ class MySQLiConnection extends Connection
 			return null;
 		}
 		
-		if( !mysqli_select_db($this->conn, $this->sys_dbname) ) 
+		if( !mysqli_select_db($this->conn, $this->sys_dbname) ) {
+			@error_log("MySQL select_db failed: " . mysqli_error($this->conn));
 			$this->triggerError( mysqli_error($this->conn) );
+		}
 		
 		if( $cMySQLNames != "" )
 			@mysqli_query($this->conn, "set names ".$cMySQLNames);
 		
 		$this->mysqlVersion = "4";
 		$res = @mysqli_query($this->conn, "SHOW VARIABLES LIKE 'version'");
-		if( $row = @mysqli_fetch_array($res, MYSQLI_ASSOC) )
+		if( $res === false ) @error_log("MySQL query failed (SHOW VARIABLES): " . mysqli_error($this->conn) . " [host=" . $h . ":" . $this->port . "]");
+		if( $res && ($row = @mysqli_fetch_array($res, MYSQLI_ASSOC)) )
 			$this->mysqlVersion = $row["Value"];
 		
 		if( preg_match("/^[0-4]\./", $this->mysqlVersion, $matches) && strpos($this->mysqlVersion, "MariaDB") === FALSE ) //#10818 2		
 			$this->subqueriesSupported = false;
 		
 		$res = @mysqli_query($this->conn, "SELECT @@SESSION.sql_mode as mode");
-		if( $row = @mysqli_fetch_array($res, MYSQL_ASSOC) ){
+		if( $res === false ) @error_log("MySQL query failed (sql_mode): " . mysqli_error($this->conn));
+		if( $res && ($row = @mysqli_fetch_array($res, MYSQL_ASSOC)) ){
 			$sql_mode = $row["mode"];
 			$arr = array();
 			$arr = explode(",",$sql_mode);

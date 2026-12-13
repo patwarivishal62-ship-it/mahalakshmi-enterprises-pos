@@ -92,14 +92,19 @@ if (-not $SkipDownloads -or -not (Test-Path $phpZip)) {
                 if ($names.Count -gt 0) { break }
             } catch { Warn "PHP index $srcUrl : $($_.Exception.Message)" }
         }
-        $names = @($names | Sort-Object -Unique | Sort-Object -Descending {
-            [version]([regex]::Match($_, 'php-(\d+\.\d+\.\d+)').Groups[1].Value)
-        })
-        $candidates = @()
-        if ($names.Count -gt 0) {
-            $candidates += "https://windows.php.net/downloads/releases/" + $names[0]
-            Write-Host "    latest PHP found: $($names[0])"
-        }
+                $names = @($names | Sort-Object -Unique)
+        # php/php-src#24609: x86/ILP32 PHP builds reject OK packets (SET NAMES etc.)
+        # -> every later query fails "commands out of sync" -> app-wide HTTP 500.
+        # Only ever ship x64; prefer NTS. Fail loudly rather than ship x86.
+        $good = @($names | Where-Object { $_ -match '(?i)-x64-nts\.zip$' })
+        $anyX64 = @($names | Where-Object { $_ -match '(?i)-x64' })
+        $pick = @()
+        if ($good.Count -gt 0) { $pick = $good }
+        elseif ($anyX64.Count -gt 0) { $pick = $anyX64; Warn "PHP: no x64-NTS zip found, falling back to x64 TS: $($anyX64[0])" }
+        else { throw "PHP discovery found NO x64 zip (candidates: $($names -join ', ')). Refusing to ship x86 PHP: 32-bit mysqlnd breaks all queries (php-src#24609)." }
+        $pick = @($pick | Sort-Object -Descending { [version]([regex]::Match($_, 'php-(\d+\.\d+\.\d+)').Groups[1].Value) })
+        $candidates = @("https://windows.php.net/downloads/releases/" + $pick[0])
+        Write-Host "    latest PHP found (x64): $($pick[0])"
         $candidates += @(
             "https://windows.php.net/downloads/releases/archives/php-8.3.16-Win32-vs16-x64-NTS.zip",
             "https://windows.php.net/downloads/releases/archives/php-8.2.28-Win32-vs16-x64-NTS.zip",

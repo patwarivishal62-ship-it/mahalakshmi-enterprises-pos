@@ -194,3 +194,24 @@ if (!function_exists('get_magic_quotes_runtime')) {
 		return 0;
 	}
 }
+
+/**
+ * Safety net: on PHP 8, fetching from a failed query result throws TypeError
+ * (mysqli_fetch_*(): Argument #1 must be mysqli_result, false given) which would
+ * surface as a blank HTTP 500. Convert uncaught mysqli TypeErrors into a logged,
+ * visible message instead - never silent: full detail goes to logs/php-error.log.
+ */
+set_exception_handler(function ($e) {
+    if ($e instanceof TypeError && strpos($e->getMessage(), 'mysqli_') !== false) {
+        error_log('Uncaught mysqli TypeError: ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
+        if (!headers_sent()) {
+            http_response_code(500);
+            header('Content-Type: text/plain; charset=utf-8');
+        }
+        echo "Database error: " . $e->getMessage() . PHP_EOL
+             . "Full details: logs" . DIRECTORY_SEPARATOR . "php-error.log" . PHP_EOL;
+        exit;
+    }
+    restore_exception_handler();
+    throw $e;
+});
