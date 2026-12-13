@@ -623,6 +623,19 @@ function cmd_start($argv)
 
     check_vc_runtime($cfg);
 
+    // Missing engines (antivirus quarantine / partial extraction) must fail
+    // loudly with instructions instead of a generic port timeout later.
+    if (is_win() && $cfg['PHP_BIN'] === '' && !is_file(POS_ROOT . '/runtime/php/php.exe')) {
+        fail("PHP engine missing: runtime\\php\\php.exe\n"
+           . "Windows Security or antivirus often removes files from downloaded zips.\n"
+           . "Re-extract the zip (right-click -> Extract All), then allow this folder in Windows Security.");
+    }
+    if (is_win() && $cfg['MYSQL_BIN'] === '' && !is_file(POS_ROOT . '/runtime/mysql/bin/mysqld.exe')) {
+        fail("Database engine missing: runtime\\mysql\\bin\\mysqld.exe\n"
+           . "Windows Security or antivirus often removes files from downloaded zips.\n"
+           . "Re-extract the zip (right-click -> Extract All), then allow this folder in Windows Security.");
+    }
+
     // --- database ---
     if (!port_open('127.0.0.1', $cfg['DB_PORT'])) {
         $datadir = POS_ROOT . '/data/mysql';
@@ -665,7 +678,9 @@ function cmd_start($argv)
             fail('Could not start the web server process.');
         }
         if (!wait_for_port('127.0.0.1', $cfg['WEB_PORT'], 30)) {
-            fail("Web server did not start. See logs/php-error.log.\n" . log_tail(POS_ROOT . '/logs/php-error.log'));
+            fail("Web server did not start.\n"
+                . "php-error.log: " . log_tail(POS_ROOT . '/logs/php-error.log', 4) . "\n"
+                . "php-server.log: " . log_tail(POS_ROOT . '/logs/php-server.log', 8));
         }
         out('  web server is up');
     }

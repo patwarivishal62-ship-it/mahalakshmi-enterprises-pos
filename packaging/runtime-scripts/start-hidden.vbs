@@ -82,10 +82,15 @@ If rc <> 0 Then
     tf.Close
     On Error GoTo 0
     If Err.Number = 0 Then
-      If Len(txt) > 400 Then last = Right(txt, 400) Else last = txt
+      If Len(txt) > 1400 Then last = Right(txt, 1400) Else last = txt
     End If
     Err.Clear
   End If
   MsgBox "Mahalakshmi POS could not start." & vbCrLf & vbCrLf & last & vbCrLf & vbCrLf & _
          "Run bin\start.bat in the program folder for the full message.", 48, "Mahalakshmi POS"
+  If fso.FileExists(lp) Then
+    If MsgBox("Open the full log now? A screenshot of it lets me fix the exact error.", vbYesNo + vbQuestion, "Mahalakshmi POS") = vbYes Then
+      CreateObject("WScript.Shell").Run "notepad.exe """ & lp & """", 1, False
+    End If
+  End If
 End If
