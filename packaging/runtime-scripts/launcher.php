@@ -241,6 +241,33 @@ function capture($cmd, $stdin = null, $cwd = null, $timeout = 300)
 function detach($cmd, $cwd)
 {
     if (is_win()) {
+        // PRIMARY for argv arrays: proc_open builds the Windows command line
+        // itself (correct quoting for paths with spaces/parens like "My Dir (1)"),
+        // starts the process directly - no shell, no WScript tokenising. The
+        // `php -v` startup probe uses this exact mechanism and works. Stderr is
+        // captured to logs/php-server.log so startup failures (e.g. "Address
+        // already in use", bad router path) are never lost to a blank screen.
+        if (is_array($cmd) && function_exists('proc_open')) {
+            $dir = POS_ROOT . '/logs';
+            if (!is_dir($dir)) { @mkdir($dir, 0777, true); }
+            @file_put_contents($dir . '/spawn-cmd.txt', cmd_join($cmd));
+            $spec = array(
+                0 => array('file', 'NUL', 'r'),
+                1 => array('file', 'NUL', 'w'),
+                2 => array('file', $dir . '/php-server.log', 'w'),
+            );
+            $pipes = array();
+            $p = @proc_open($cmd, $spec, $pipes, $cwd);
+            if (is_resource($p)) {
+                // Deliberately no proc_close(): the server must outlive the
+                // launcher; releasing our handle does not terminate the child.
+                return true;
+            }
+            $err = error_get_last();
+            pos_log('proc_open spawn failed: ' . ($err ? $err['message'] : 'unknown'));
+        }
+        // Fallback (and the path for string cmds like mysqld): WScript.Shell.
+        $cmd = is_array($cmd) ? cmd_join($cmd) : $cmd;
         if (class_exists('COM')) {
             try {
                 $w = new COM('WScript.Shell');
@@ -634,7 +661,7 @@ function cmd_start($argv)
                 fail('PHP failed to run. See logs/launcher.log.');
             }
         }
-        if (!detach(cmd_join(php_server_cmd($cfg)), php_cwd($cfg))) {
+        if (!detach(php_server_cmd($cfg), php_cwd($cfg))) {
             fail('Could not start the web server process.');
         }
         if (!wait_for_port('127.0.0.1', $cfg['WEB_PORT'], 30)) {
