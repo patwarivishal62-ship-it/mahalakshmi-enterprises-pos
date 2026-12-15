@@ -544,9 +544,9 @@ if (-not $fsUp2) {
         $wr2 = Invoke-WebRequest -Uri "http://127.0.0.1:$fsPhpPort/menu.php" -UseBasicParsing -TimeoutSec 25 -WebSession $fsSess
         if ([string]$wr2.Content -match "Fatal error|Maximum call stack") { $fsBad += "session pass -> fatal in body"; $fsFail = $true }
     } catch { $fsBad += "session pass -> $($_.Exception.Message)"; $fsFail = $true }
-    # include-chain ladder: cumulative requires in dbcommon's own order, then
-    # the real bootstrap and menu's pre-RunnerPage part - pins the file whose
-    # inclusion recurses on Windows ("Maximum call stack ... Unknown on line 0")
+    # include-chain ladder: cumulative requires (DOCUMENT_ROOT-based paths),
+    # environment dump probe, real bootstrap and menu's pre-RunnerPage part.
+    # Every probe body is captured so the annotation shows the ACTUAL error.
     $fsProbeDir = Join-Path $stage "_smoke_probes"
     New-Item -ItemType Directory -Force -Path $fsProbeDir | Out-Null
     $fsChain = @(
@@ -558,30 +558,31 @@ if (-not $fsUp2) {
         @("p06_appsettings", "include/appsettings.php"),
         @("p07_json", "classes/json.php")
     )
+    $fsSrc0 = '<?php echo "PROBE_OK p00 cwd=" . getcwd() . " docroot=" . ($_SERVER["DOCUMENT_ROOT"] ?? "-") . " ip=" . ini_get("include_path") . " stackmax=" . ini_get("zend.max_allowed_stack_size") . " php=" . PHP_VERSION;'
+    Set-Content -Path (Join-Path $fsProbeDir "p00_diag.php") -Value $fsSrc0 -Encoding ASCII
     $fsIncList = @()
     foreach ($fsC in $fsChain) {
         $fsIncList += $fsC[1]
-        $fsReq = ($fsIncList | ForEach-Object { "require_once dirname(__DIR__) . '$_';" }) -join "`r`n"
-        $fsSrc = "<?php`r`n" + $fsReq + "`r`necho 'PROBE_OK $($fsC[0])';"
+        $fsReq = ($fsIncList | ForEach-Object { 'require_once $_SERVER["DOCUMENT_ROOT"] . "/' + $_ + '";' }) -join "`r`n"
+        $fsSrc = '<?php' + "`r`n" + $fsReq + "`r`n" + 'echo "PROBE_OK $($fsC[0])";'
         Set-Content -Path (Join-Path $fsProbeDir "$($fsC[0]).php") -Value $fsSrc -Encoding ASCII
     }
-    $fsSrc8 = "<?php`r`nrequire_once dirname(__DIR__) . '\include\dbcommon.php';`r`necho 'PROBE_OK p08_dbcommon';"
+    $fsSrc8 = '<?php' + "`r`n" + 'require_once $_SERVER["DOCUMENT_ROOT"] . "/include/dbcommon.php";' + "`r`n" + 'echo "PROBE_OK p08_dbcommon";'
     Set-Content -Path (Join-Path $fsProbeDir "p08_dbcommon.php") -Value $fsSrc8 -Encoding ASCII
-    $fsSrc9 = "<?php`r`nrequire_once dirname(__DIR__) . '\include\dbcommon.php';`r`nrequire_once dirname(__DIR__) . '\include\xtempl.php';`r`nrequire_once dirname(__DIR__) . '\classes\cipherer.php';`r`nrequire_once dirname(__DIR__) . '\include\tax_invoice_events.php';`r`n$layout = new TLayout('menu_bootstrap1', 'OfficeOffice', 'MobileOffice');`r`n$layout->version = 3;`r`necho 'PROBE_OK p09_menuparts';"
+    $fsSrc9 = '<?php' + "`r`n" + 'require_once $_SERVER["DOCUMENT_ROOT"] . "/include/dbcommon.php";' + "`r`n" + 'require_once $_SERVER["DOCUMENT_ROOT"] . "/include/xtempl.php";' + "`r`n" + 'require_once $_SERVER["DOCUMENT_ROOT"] . "/classes/cipherer.php";' + "`r`n" + 'require_once $_SERVER["DOCUMENT_ROOT"] . "/include/tax_invoice_events.php";' + "`r`n" + '$layout = new TLayout("menu_bootstrap1", "OfficeOffice", "MobileOffice");' + "`r`n" + '$layout->version = 3;' + "`r`n" + 'echo "PROBE_OK p09_menuparts";'
     Set-Content -Path (Join-Path $fsProbeDir "p09_menuparts.php") -Value $fsSrc9 -Encoding ASCII
-    $fsProbeNames = @("p01_phpfunctions", "p02_locale", "p03_events", "p04_common", "p05_dal", "p06_appsettings", "p07_json", "p08_dbcommon", "p09_menuparts")
+    $fsProbeNames = @("p00_diag", "p01_phpfunctions", "p02_locale", "p03_events", "p04_common", "p05_dal", "p06_appsettings", "p07_json", "p08_dbcommon", "p09_menuparts")
+    $fsPass = @()
     foreach ($fsP in $fsProbeNames) {
         try {
             $wr = Invoke-WebRequest -Uri "http://127.0.0.1:$fsPhpPort/_smoke_probes/$fsP.php" -UseBasicParsing -TimeoutSec 25
-            $pb = [string]$wr.Content
-            if ($pb -match "Maximum call stack") {
-                $pm = [regex]::Match($pb, "Maximum call stack.{0,120}")
-                $fsBad += "PROBE $fsP -> STACK RECURSION: $(($pm.Value -replace '\s+',' '))"; $fsFail = $true
-            } elseif ($pb -notmatch "PROBE_OK") {
-                $fsBad += "PROBE $fsP -> unexpected: $(($pb -replace '\s+',' ').Substring(0, [Math]::Min(200, ($pb -replace '\s+',' ').Length)))"; $fsFail = $true
-            }
-        } catch { $fsBad += "PROBE $fsP -> $($_.Exception.Message)"; $fsFail = $true }
+            $pb = ([string]$wr.Content) -replace '\s+', ' '
+            if ($pb -match 'PROBE_OK') { $fsPass += $fsP }
+            elseif ($pb -match 'Maximum call stack') { $fsBad += "PROBE $fsP STACK: " + $pb.Substring(0, [Math]::Min(320, $pb.Length)); $fsFail = $true }
+            else { $fsBad += "PROBE $fsP BODY: " + $pb.Substring(0, [Math]::Min(320, $pb.Length)); $fsFail = $true }
+        } catch { $fsBad += "PROBE $fsP EX: $($_.Exception.Message)"; $fsFail = $true }
     }
+    if ($fsPass.Count -gt 0) { Write-Host "    probes passed: $($fsPass -join ', ')" }
 }
 if (Test-Path (Join-Path $stage "_smoke_probes")) { Remove-Item (Join-Path $stage "_smoke_probes") -Recurse -Force -ErrorAction SilentlyContinue }
 try { Stop-Process -Id $fsPhp.Id -Force -ErrorAction SilentlyContinue } catch { }
