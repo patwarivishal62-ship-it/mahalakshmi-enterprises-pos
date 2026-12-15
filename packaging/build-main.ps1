@@ -507,21 +507,23 @@ $env:POS_DB_PORT = "$fsMyPort"
 $fsPhp = Start-Process -FilePath (Join-Path $stage "runtime\php\php.exe") -ArgumentList @(
     "-S", "127.0.0.1:$fsPhpPort", "-t", $stage,
     "-d", "auto_prepend_file=$(Join-Path $stage 'runtime\php85_compat.php')",
-    "-d", "error_reporting=E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED",
     "-d", "display_errors=0",
     "-d", "output_buffering=4096",
     "-d", "log_errors=1",
     "-d", "error_log=$(Join-Path $stage 'logs\php-error.log')",
     "-d", "session.save_path=$(Join-Path $stage 'data\sessions')",
     (Join-Path $stage "runtime\router.php")
-) -PassThru -WindowStyle Hidden
+) -PassThru -WindowStyle Hidden -RedirectStandardOutput (Join-Path $build "fs-php.out") -RedirectStandardError (Join-Path $build "fs-php.err")
 Remove-Item Env:\POS_DB_PORT -ErrorAction SilentlyContinue
 $fsUp2 = $false
 for ($i = 0; $i -lt 40; $i++) {
     try { $wr = Invoke-WebRequest -Uri "http://127.0.0.1:$fsPhpPort/menu.php" -UseBasicParsing -TimeoutSec 5; $fsUp2 = $true; break } catch { Start-Sleep -Milliseconds 500 }
 }
 if (-not $fsUp2) {
-    $fsBad += "php -S never answered on port $fsPhpPort"; $fsFail = $true
+    $fsWhy = ""
+    if (Test-Path (Join-Path $build "fs-php.err")) { $fsWhy = ((Get-Content (Join-Path $build "fs-php.err") -Tail 6) -join " | ") }
+    if (Test-Path (Join-Path $build "fs-php.out")) { $fsWhy += " || out: " + ((Get-Content (Join-Path $build "fs-php.out") -Tail 6) -join " | ") }
+    $fsBad += "php -S never answered on port $fsPhpPort :: $fsWhy"; $fsFail = $true
 } else {
     foreach ($fsPage in @("menu.php", "customers_list.php", "stock_list.php", "dc_list.php", "tax_invoice_list.php", "purchase_invoice_list.php")) {
         try {
