@@ -215,3 +215,38 @@ set_exception_handler(function ($e) {
     restore_exception_handler();
     throw $e;
 });
+
+
+// ---- fatal-context logger (permanent diagnostics: never silent, spec 9/10) ----
+// Some failures carry no file/line (e.g. "Maximum call stack ... in Unknown on
+// line 0"). Capture whatever IS available when they happen - message, type,
+// PHP version, session id and a type-map of $_SESSION keys (an object hiding
+// in the session would explain a serialize recursion at shutdown) - into
+// logs/fatal-context.log so one screenshot of that file identifies the cause.
+register_shutdown_function(function () {
+	$err = error_get_last();
+	if (!$err || !in_array($err["type"], array(E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR))) {
+		return;
+	}
+	$root = dirname(__DIR__);
+	$sessMap = "-";
+	if (isset($_SESSION) && is_array($_SESSION)) {
+		$parts = array();
+		foreach ($_SESSION as $k => $v) {
+			$t = is_object($v) ? ("obj:" . get_class($v)) : (is_array($v) ? ("arr" . count($v)) : gettype($v));
+			$parts[] = $k . "=" . $t;
+			if (count($parts) >= 24) {
+				break;
+			}
+		}
+		$sessMap = implode(",", $parts);
+	}
+	$line = date("Y-m-d H:i:s")
+		. " type=" . $err["type"]
+		. " msg=" . str_replace(array("\r", "\n"), " ", substr($err["message"], 0, 500))
+		. " at " . $err["file"] . ":" . $err["line"]
+		. " php=" . PHP_VERSION
+		. " sid=" . (function_exists("session_id") ? (string)@session_id() : "-")
+		. " sess=[" . $sessMap . "]\n";
+	@file_put_contents($root . "/logs/fatal-context.log", $line, FILE_APPEND);
+});

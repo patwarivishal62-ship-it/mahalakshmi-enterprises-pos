@@ -461,6 +461,7 @@ function php_server_cmd($cfg)
         '-d', 'log_errors=1',
         '-d', 'error_log=' . POS_ROOT . '/logs/php-error.log',
         '-d', 'display_errors=0',
+        '-d', 'session.save_path=' . POS_ROOT . '/data/sessions',
         POS_ROOT . '/runtime/router.php',
     );
     $parts = array_merge($parts, extra_args($cfg['PHP_EXTRA_ARGS']));
@@ -622,6 +623,7 @@ function cmd_start($argv)
     if (!is_dir(POS_ROOT)) { fail('POS root not found: ' . POS_ROOT); }
     if (!is_dir(POS_ROOT . '/logs')) { @mkdir(POS_ROOT . '/logs', 0777, true); }
     if (!is_dir(POS_ROOT . '/data')) { @mkdir(POS_ROOT . '/data', 0777, true); }
+    if (!is_dir(POS_ROOT . '/data/sessions')) { @mkdir(POS_ROOT . '/data/sessions', 0777, true); }
 
     $firstRun = !is_file(POS_INI);
     $cfg = cfg_load();

@@ -150,6 +150,8 @@ display_errors = Off
 log_errors = On
 output_buffering = 4096
 date.timezone = Asia/Kolkata
+session.save_path = data/sessions
+session.use_strict_mode = 1
 memory_limit = 256M
 max_execution_time = 120
 "@
@@ -460,6 +462,96 @@ foreach ($f in $required) {
 }
 if ($missingPkg.Count -gt 0) { throw "Package is missing required files: $($missingPkg -join ', ')" }
 Write-Host "    Package verified - main application files present (entry: index.htm -> menu.php)"
+
+# --------------- full-stack web smoke (staged app + shipped MySQL + PHP) ----
+# Serve the staged application with the shipped PHP against the shipped MySQL
+# (the exact Windows stack the user runs) and fail CI on any fatal error in a
+# page response - recursion/stack failures must surface HERE, never on the PC.
+Write-Host "==> Full-stack web smoke (staged app + shipped MySQL + shipped PHP)"
+$fsFail = $false
+$fsBad = @()
+$fsData = Join-Path $build "fs-smoke-data"
+if (Test-Path $fsData) { Remove-Item $fsData -Recurse -Force }
+$fsInit = Start-Process -FilePath $mysqldExe -ArgumentList @("--initialize-insecure", "--datadir=$fsData", "--basedir=$mysqlDir") -Wait -PassThru -WindowStyle Hidden -RedirectStandardOutput (Join-Path $build "fs-init.out") -RedirectStandardError (Join-Path $build "fs-init.err")
+if ($fsInit.ExitCode -ne 0) {
+    $fsTail = ""
+    if (Test-Path (Join-Path $build "fs-init.err")) { $fsTail = ((Get-Content (Join-Path $build "fs-init.err") -Tail 5) -join " | ") }
+    throw "fs-smoke: mysqld --initialize failed (exit $($fsInit.ExitCode)): $fsTail"
+}
+$fsMyPort = 3401
+$fsPhpPort = 3402
+$fsServer = Start-Process -FilePath $mysqldExe -ArgumentList @(
+    "--datadir=$fsData", "--basedir=$mysqlDir", "--port=$fsMyPort",
+    "--bind-address=127.0.0.1", "--socket=$(Join-Path $build 'fs-smoke.sock')",
+    "--pid-file=$(Join-Path $build 'fs-smoke.pid')",
+    "--log-error=$(Join-Path $build 'fs-smoke.err')",
+    "--sql-mode=NO_ENGINE_SUBSTITUTION", "--secure-file-priv="
+) -PassThru -WindowStyle Hidden
+$fsUp = $false
+for ($i = 0; $i -lt 60; $i++) {
+    try { $tc = New-Object Net.Sockets.TcpClient; $tc.Connect("127.0.0.1", $fsMyPort); $tc.Close(); $fsUp = $true; break } catch { Start-Sleep -Milliseconds 500 }
+}
+if (-not $fsUp) {
+    try { Stop-Process -Id $fsServer.Id -Force -ErrorAction SilentlyContinue } catch { }
+    throw "fs-smoke: mysqld did not come up on port $fsMyPort"
+}
+$ErrorActionPreference = "Continue"
+foreach ($fsSf in @("runtime\schema.sql", "runtime\schema_maha.sql")) {
+    $fsSql = Join-Path $stage $fsSf
+    $fsOut = & (Join-Path $mysqlDir "bin\mysql.exe") "-uroot" "-h127.0.0.1" "-P$fsMyPort" -e "source $($fsSql -replace '\\','/')" 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0) { $fsBad += "schema $fsSf: $($fsOut.Trim())"; $fsFail = $true }
+}
+$ErrorActionPreference = "Stop"
+New-Item -ItemType Directory -Force -Path (Join-Path $stage "logs"), (Join-Path $stage "data\sessions") | Out-Null
+$env:POS_DB_PORT = "$fsMyPort"
+$fsPhp = Start-Process -FilePath (Join-Path $stage "runtime\php\php.exe") -ArgumentList @(
+    "-S", "127.0.0.1:$fsPhpPort", "-t", $stage,
+    "-d", "auto_prepend_file=$(Join-Path $stage 'runtime\php85_compat.php')",
+    "-d", "error_reporting=E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED",
+    "-d", "display_errors=0",
+    "-d", "output_buffering=4096",
+    "-d", "log_errors=1",
+    "-d", "error_log=$(Join-Path $stage 'logs\php-error.log')",
+    "-d", "session.save_path=$(Join-Path $stage 'data\sessions')",
+    (Join-Path $stage "runtime\router.php")
+) -PassThru -WindowStyle Hidden
+Remove-Item Env:\POS_DB_PORT -ErrorAction SilentlyContinue
+$fsUp2 = $false
+for ($i = 0; $i -lt 40; $i++) {
+    try { $wr = Invoke-WebRequest -Uri "http://127.0.0.1:$fsPhpPort/menu.php" -UseBasicParsing -TimeoutSec 5; $fsUp2 = $true; break } catch { Start-Sleep -Milliseconds 500 }
+}
+if (-not $fsUp2) {
+    $fsBad += "php -S never answered on port $fsPhpPort"; $fsFail = $true
+} else {
+    foreach ($fsPage in @("menu.php", "customers_list.php", "stock_list.php", "dc_list.php", "tax_invoice_list.php", "purchase_invoice_list.php")) {
+        try {
+            $wr = Invoke-WebRequest -Uri "http://127.0.0.1:$fsPhpPort/$fsPage" -UseBasicParsing -TimeoutSec 25
+            $fsBody = [string]$wr.Content
+            if ($wr.StatusCode -ne 200) { $fsBad += "$fsPage -> HTTP $($wr.StatusCode)"; $fsFail = $true }
+            elseif ($fsBody -match "Fatal error|Maximum call stack|Parse error|Uncaught ") {
+                $fsM = [regex]::Match($fsBody, "(Fatal error|Maximum call stack|Parse error|Uncaught ).{0,220}")
+                $fsBad += "$fsPage -> $(($fsM.Value -replace '\s+',' '))"; $fsFail = $true
+            }
+            elseif ($fsBody.Length -lt 500) { $fsBad += "$fsPage -> body only $($fsBody.Length) B"; $fsFail = $true }
+        } catch { $fsBad += "$fsPage -> $($_.Exception.Message)"; $fsFail = $true }
+    }
+    # second pass WITH a session cookie: exercises session write/read + shutdown
+    try {
+        $fsSess = New-Object Microsoft.PowerShell.Commands.WebRequestSession
+        $null = Invoke-WebRequest -Uri "http://127.0.0.1:$fsPhpPort/menu.php" -UseBasicParsing -TimeoutSec 25 -WebSession $fsSess
+        $wr2 = Invoke-WebRequest -Uri "http://127.0.0.1:$fsPhpPort/menu.php" -UseBasicParsing -TimeoutSec 25 -WebSession $fsSess
+        if ([string]$wr2.Content -match "Fatal error|Maximum call stack") { $fsBad += "session pass -> fatal in body"; $fsFail = $true }
+    } catch { $fsBad += "session pass -> $($_.Exception.Message)"; $fsFail = $true }
+}
+try { Stop-Process -Id $fsPhp.Id -Force -ErrorAction SilentlyContinue } catch { }
+try { Stop-Process -Id $fsServer.Id -Force -ErrorAction SilentlyContinue } catch { }
+Start-Sleep -Seconds 2
+if (Test-Path $fsData) { Remove-Item $fsData -Recurse -Force -ErrorAction SilentlyContinue }
+if ($fsFail) {
+    Write-Host "::error::FULL-STACK WEB SMOKE FAILED: $($fsBad -join ' ;; ')"
+    throw "full-stack web smoke failed - see FULL-STACK WEB SMOKE annotation"
+}
+Write-Host "    full-stack web smoke OK: 6 pages + session pass, no fatals (staged app on shipped MySQL/PHP)"
 
 # fresh data/log dirs are created on first run; leave empty placeholders out
 foreach ($d in @("data", "logs")) {
