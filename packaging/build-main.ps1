@@ -571,7 +571,26 @@ if (-not $fsUp2) {
     Set-Content -Path (Join-Path $fsProbeDir "p08_dbcommon.php") -Value $fsSrc8 -Encoding ASCII
     $fsSrc9 = '<?php' + "`r`n" + 'require_once $_SERVER["DOCUMENT_ROOT"] . "/include/dbcommon.php";' + "`r`n" + 'require_once $_SERVER["DOCUMENT_ROOT"] . "/include/xtempl.php";' + "`r`n" + 'require_once $_SERVER["DOCUMENT_ROOT"] . "/classes/cipherer.php";' + "`r`n" + 'require_once $_SERVER["DOCUMENT_ROOT"] . "/include/tax_invoice_events.php";' + "`r`n" + '$layout = new TLayout("menu_bootstrap1", "OfficeOffice", "MobileOffice");' + "`r`n" + '$layout->version = 3;' + "`r`n" + 'echo "PROBE_OK p09_menuparts";'
     Set-Content -Path (Join-Path $fsProbeDir "p09_menuparts.php") -Value $fsSrc9 -Encoding ASCII
-    $fsProbeNames = @("p00_diag", "p01_phpfunctions", "p02_locale", "p03_events", "p04_common", "p05_dal", "p06_appsettings", "p07_json", "p08_dbcommon", "p09_menuparts")
+    # line-based bisect of customers_list.php: cut BEFORE each stage statement
+    $fsClPath = Join-Path $stage "customers_list.php"
+    $fsCl = @(Get-Content $fsClPath)
+    $fsCutMarks = @(
+        @("p10_prext", '$xt = new Xtempl'),
+        @("p11_precreate", 'createListPage'),
+        @("p12_preprep", 'prepareForBuildPage'),
+        @("p13_preshow", '$pageObject->showPage')
+    )
+    foreach ($fsK in $fsCutMarks) {
+        $fsLn = -1
+        for ($fsI = 0; $fsI -lt $fsCl.Count; $fsI++) {
+            if ($fsCl[$fsI].Contains($fsK[1])) { $fsLn = $fsI; break }
+        }
+        if ($fsLn -lt 1) { $fsBad += "PROBE gen: marker '$($fsK[1])' not found in customers_list.php"; $fsFail = $true; continue }
+        $fsPart = ($fsCl[0..($fsLn - 1)]) -join "`r`n"
+        $fsSrcN = $fsPart + "`r`n" + 'echo "PROBE_OK $($fsK[0])";'
+        Set-Content -Path (Join-Path $fsProbeDir "$($fsK[0]).php") -Value $fsSrcN -Encoding ASCII
+    }
+    $fsProbeNames = @("p00_diag", "p01_phpfunctions", "p02_locale", "p03_events", "p04_common", "p05_dal", "p06_appsettings", "p07_json", "p08_dbcommon", "p09_menuparts", "p10_prext", "p11_precreate", "p12_preprep", "p13_preshow")
     $fsPass = @()
     foreach ($fsP in $fsProbeNames) {
         try {
@@ -583,6 +602,13 @@ if (-not $fsUp2) {
         } catch { $fsBad += "PROBE $fsP EX: $($_.Exception.Message)"; $fsFail = $true }
     }
     if ($fsPass.Count -gt 0) { Write-Host "    probes passed: $($fsPass -join ', ')" }
+    # breadcrumbs: fatal-context.log (file:line + session map) + php-error.log tail
+    if ($fsFail) {
+        $fsFcLog = Join-Path $stage "logs\fatal-context.log"
+        if (Test-Path $fsFcLog) { $fsBad += "fatal-context: " + ((Get-Content $fsFcLog -Tail 2) -join " || ") }
+        $fsPeLog = Join-Path $stage "logs\php-error.log"
+        if (Test-Path $fsPeLog) { $fsBad += "php-error tail: " + ((Get-Content $fsPeLog -Tail 8) -join " | ") }
+    }
 }
 if (Test-Path (Join-Path $stage "_smoke_probes")) { Remove-Item (Join-Path $stage "_smoke_probes") -Recurse -Force -ErrorAction SilentlyContinue }
 try { Stop-Process -Id $fsPhp.Id -Force -ErrorAction SilentlyContinue } catch { }
