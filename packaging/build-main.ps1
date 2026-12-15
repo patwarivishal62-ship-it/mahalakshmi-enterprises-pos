@@ -499,7 +499,7 @@ $ErrorActionPreference = "Continue"
 foreach ($fsSf in @("runtime\schema.sql", "runtime\schema_maha.sql")) {
     $fsSql = Join-Path $stage $fsSf
     $fsOut = & (Join-Path $mysqlDir "bin\mysql.exe") "-uroot" "-h127.0.0.1" "-P$fsMyPort" -e "source $($fsSql -replace '\\','/')" 2>&1 | Out-String
-    if ($LASTEXITCODE -ne 0) { $fsBad += "schema $fsSf: $($fsOut.Trim())"; $fsFail = $true }
+    if ($LASTEXITCODE -ne 0) { $fsBad += "schema ${fsSf}: $($fsOut.Trim())"; $fsFail = $true }
 }
 $ErrorActionPreference = "Stop"
 New-Item -ItemType Directory -Force -Path (Join-Path $stage "logs"), (Join-Path $stage "data\sessions") | Out-Null
