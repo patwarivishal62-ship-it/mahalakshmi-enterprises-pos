@@ -86,7 +86,7 @@ if (-not $SkipDownloads -or -not (Test-Path $phpZip)) {
                 $r = Invoke-WebRequest $srcUrl -UseBasicParsing -MaximumRedirection 8
                 $body = [string]$r.Content
                 $found = @()
-                foreach ($m in [regex]::Matches($body, 'php-[\d.]+-Win32[^"<>\s]*\.zip')) { $found += $m.Value }
+                foreach ($m in [regex]::Matches($body, '(?i)php-[\d.]+-[^"<>\s]*x64[^"<>\s]*\.zip')) { $found += $m.Value }
                 $prefix = if ($srcUrl -match 'archives') { "https://windows.php.net/downloads/releases/archives/" } else { "https://windows.php.net/downloads/releases/" }
                 foreach ($n in ($found | Select-Object -Unique)) {
                     if (-not $nameUrl.ContainsKey($n)) { $nameUrl[$n] = $prefix + $n; $names += $n }
@@ -98,6 +98,7 @@ if (-not $SkipDownloads -or -not (Test-Path $phpZip)) {
             } catch { Warn "PHP index $srcUrl : $($_.Exception.Message)" }
         }
         $names = @($names | Sort-Object -Unique)
+        Write-Host "::notice::PHP index discovery ($($nameUrl.Count) unique zips): $($names -join ', ')"
         # php/php-src#24609: x86/ILP32 PHP builds reject OK packets (SET NAMES etc.)
         # -> every later query fails "commands out of sync" -> app-wide HTTP 500.
         # Only ever ship x64 NTS. Fail loudly rather than ship x86.
