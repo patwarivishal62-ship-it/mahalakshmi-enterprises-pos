@@ -75,43 +75,63 @@ if (-not $SkipDownloads -or -not (Test-Path $phpZip)) {
         Fetch $PhpUrl $phpZip
     } else {
         $names = @()
+        $nameUrl = @{}
         foreach ($srcUrl in @(
             "https://windows.php.net/downloads/releases/releases.json",
             "https://windows.php.net/download/",
-            "https://windows.php.net/downloads/releases/"
+            "https://windows.php.net/downloads/releases/",
+            "https://windows.php.net/downloads/releases/archives/"
         )) {
             try {
                 $r = Invoke-WebRequest $srcUrl -UseBasicParsing -MaximumRedirection 8
                 $body = [string]$r.Content
                 $found = @()
                 foreach ($m in [regex]::Matches($body, 'php-[\d.]+-Win32[^"<>\s]*\.zip')) { $found += $m.Value }
-                $names += $found
+                $prefix = if ($srcUrl -match 'archives') { "https://windows.php.net/downloads/releases/archives/" } else { "https://windows.php.net/downloads/releases/" }
+                foreach ($n in ($found | Select-Object -Unique)) {
+                    if (-not $nameUrl.ContainsKey($n)) { $nameUrl[$n] = $prefix + $n; $names += $n }
+                }
                 $preview = ($body -replace '\s+', ' ')
                 if ($preview.Length -gt 260) { $preview = $preview.Substring(0, 260) }
                 Write-Host "    INDEX $srcUrl status=$($r.StatusCode) zips=$($found.Count) head=$preview"
-                if ($names.Count -gt 0) { break }
+                # no break: the union of all sources is needed so the 8.5 pin can see archives
             } catch { Warn "PHP index $srcUrl : $($_.Exception.Message)" }
         }
-                $names = @($names | Sort-Object -Unique)
+        $names = @($names | Sort-Object -Unique)
         # php/php-src#24609: x86/ILP32 PHP builds reject OK packets (SET NAMES etc.)
         # -> every later query fails "commands out of sync" -> app-wide HTTP 500.
-        # Only ever ship x64; prefer NTS. Fail loudly rather than ship x86.
+        # Only ever ship x64 NTS. Fail loudly rather than ship x86.
+        # PIN to the 8.5.x family: every app/launcher validation in this project
+        # ran on PHP 8.5.13 - never ship an untested newer major to users.
         $good = @($names | Where-Object { $_ -match '(?i)-x64-nts\.zip$' })
+        $pinned = @($good | Where-Object { $_ -match '(?i)^php-8\.5\.\d+-Win32' })
         $anyX64 = @($names | Where-Object { $_ -match '(?i)-x64' })
-        $pick = @()
-        if ($good.Count -gt 0) { $pick = $good }
-        elseif ($anyX64.Count -gt 0) { $pick = $anyX64; Warn "PHP: no x64-NTS zip found, falling back to x64 TS: $($anyX64[0])" }
+        $candidates = @()
+        if ($pinned.Count -gt 0) {
+            $pinned = @($pinned | Sort-Object -Descending { [version]([regex]::Match($_, 'php-(\d+\.\d+\.\d+)').Groups[1].Value) })
+            $candidates += $nameUrl[$pinned[0]]
+            Write-Host "    PHP pin: $($pinned[0]) (validated 8.5.x x64-nts family)"
+        } else {
+            # Live index has no 8.5.x (superseded): fetch the exact validated build from archives first.
+            $candidates += "https://windows.php.net/downloads/releases/archives/php-8.5.13-Win32-vs16-x64-nts.zip"
+            Warn "PHP: live index has no 8.5.x; pinning archives/php-8.5.13 (validated build) before any newer version"
+        }
+        if ($good.Count -gt 0) {
+            $good = @($good | Sort-Object -Descending { [version]([regex]::Match($_, 'php-(\d+\.\d+\.\d+)').Groups[1].Value) })
+            foreach ($g in $good) { if ($nameUrl.ContainsKey($g)) { $candidates += $nameUrl[$g] } }
+        }
+        elseif ($anyX64.Count -gt 0) {
+            $anyX64 = @($anyX64 | Sort-Object -Descending { [version]([regex]::Match($_, 'php-(\d+\.\d+\.\d+)').Groups[1].Value) })
+            foreach ($g in $anyX64) { if ($nameUrl.ContainsKey($g)) { $candidates += $nameUrl[$g] } }
+            Warn "PHP: no x64-NTS zip found, falling back to x64 TS"
+        }
         else { throw "PHP discovery found NO x64 zip (candidates: $($names -join ', ')). Refusing to ship x86 PHP: 32-bit mysqlnd breaks all queries (php-src#24609)." }
-        $pick = @($pick | Sort-Object -Descending { [version]([regex]::Match($_, 'php-(\d+\.\d+\.\d+)').Groups[1].Value) })
-        $candidates = @("https://windows.php.net/downloads/releases/" + $pick[0])
-        Write-Host "    latest PHP found (x64): $($pick[0])"
         $candidates += @(
             "https://windows.php.net/downloads/releases/archives/php-8.3.16-Win32-vs16-x64-NTS.zip",
-            "https://windows.php.net/downloads/releases/archives/php-8.2.28-Win32-vs16-x64-NTS.zip",
-            "https://windows.php.net/downloads/releases/php-8.3.16-Win32-vs16-x64-NTS.zip",
-            "https://windows.php.net/downloads/releases/php-8.2.28-Win32-vs16-x64-NTS.zip"
+            "https://windows.php.net/downloads/releases/archives/php-8.2.28-Win32-vs16-x64-NTS.zip"
         )
-        $candidates = @($candidates | Sort-Object -Unique)
+        # keep first-seen order (the pin must be tried first) while removing dupes
+        $candidates = @($candidates | Where-Object { $_ } | Select-Object -Unique)
         FetchFirst $candidates $phpZip
     }
 }

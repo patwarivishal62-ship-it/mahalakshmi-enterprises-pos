@@ -595,6 +595,25 @@ function ensure_schema($port)
     }
 }
 
+function http_body($host, $port, $timeout = 2)
+{
+    // Best-effort GET / body (first 8 KB) - used to recognise our own server
+    // on an already-open port (index.htm meta-refresh to menu.php).
+    $fp = @fsockopen($host, (int)$port, $errno, $errstr, $timeout);
+    if (!$fp) { return ''; }
+    stream_set_timeout($fp, $timeout);
+    @fwrite($fp, "GET / HTTP/1.0\r\nHost: " . $host . "\r\nConnection: close\r\n\r\n");
+    $body = '';
+    while (!feof($fp)) {
+        $chunk = @fread($fp, 8192);
+        if ($chunk === false || $chunk === '') { break; }
+        $body .= $chunk;
+        if (strlen($body) >= 8192) { break; }
+    }
+    @fclose($fp);
+    return $body;
+}
+
 function cmd_start($argv)
 {
     $lan = in_array('--lan', $argv);
@@ -662,6 +681,34 @@ function cmd_start($argv)
     ensure_schema($cfg['DB_PORT']);
 
     // --- web server ---
+    // An already-open port must be verified before it is trusted: it may be a
+    // stale POS instance (spawned with an outdated DB port env) or a foreign
+    // program (its PHP would answer with its own display_errors settings).
+    // Recycle ours; move the POS to another port when a foreign app owns it.
+    if (port_open('127.0.0.1', $cfg['WEB_PORT'])) {
+        $probeBody = http_body('127.0.0.1', $cfg['WEB_PORT']);
+        $isOurs = (strpos($probeBody, 'http-equiv=refresh') !== false && strpos($probeBody, 'menu.php') !== false);
+        if ($isOurs) {
+            out('Recycling POS web server already running on port ' . $cfg['WEB_PORT'] . ' ...');
+            $oldPid = listening_pid($cfg['WEB_PORT']);
+            if ($oldPid) {
+                if (is_win()) { @exec('taskkill /PID ' . (int)$oldPid . ' /F 2>nul'); }
+                else { @exec('kill ' . (int)$oldPid . ' 2>/dev/null'); }
+            }
+            wait_for_port_close('127.0.0.1', $cfg['WEB_PORT'], 10);
+            if (port_open('127.0.0.1', $cfg['WEB_PORT'])) {
+                fail('Port ' . $cfg['WEB_PORT'] . ' is still busy after recycling the old POS instance. Close other POS windows and retry.');
+            }
+        } else {
+            $altPort = find_free_port((int)$cfg['WEB_PORT'] + 1, 8120);
+            if (!$altPort && (int)$cfg['WEB_PORT'] > 8080) { $altPort = find_free_port(8080, (int)$cfg['WEB_PORT'] - 1); }
+            if ($altPort) {
+                out('Port ' . $cfg['WEB_PORT'] . ' is used by another program; switching the POS to port ' . $altPort . ' ...');
+                $cfg['WEB_PORT'] = (string)$altPort;
+                cfg_save($cfg);
+            }
+        }
+    }
     if (!port_open('127.0.0.1', $cfg['WEB_PORT'])) {
         putenv('POS_DB_PORT=' . $cfg['DB_PORT']); // inherited by the server + all requests
         pos_log('POS_DB_PORT set to ' . $cfg['DB_PORT']);
