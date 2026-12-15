@@ -116,23 +116,22 @@ if (-not $SkipDownloads -or -not (Test-Path $phpZip)) {
             $candidates += "https://windows.php.net/downloads/releases/archives/php-8.5.13-Win32-vs16-x64-nts.zip"
             Warn "PHP: live index has no 8.5.x; pinning archives/php-8.5.13 (validated build) before any newer version"
         }
-        if ($good.Count -gt 0) {
-            $good = @($good | Sort-Object -Descending { [version]([regex]::Match($_, 'php-(\d+\.\d+\.\d+)').Groups[1].Value) })
-            foreach ($g in $good) { if ($nameUrl.ContainsKey($g)) { $candidates += $nameUrl[$g] } }
+        if ($good.Count -eq 0 -and $anyX64.Count -eq 0) {
+            throw "PHP discovery found NO x64 zip (candidates: $($names -join ', ')). Refusing to ship x86 PHP: 32-bit mysqlnd breaks all queries (php-src#24609)."
         }
-        elseif ($anyX64.Count -gt 0) {
-            $anyX64 = @($anyX64 | Sort-Object -Descending { [version]([regex]::Match($_, 'php-(\d+\.\d+\.\d+)').Groups[1].Value) })
-            foreach ($g in $anyX64) { if ($nameUrl.ContainsKey($g)) { $candidates += $nameUrl[$g] } }
-            Warn "PHP: no x64-NTS zip found, falling back to x64 TS"
-        }
-        else { throw "PHP discovery found NO x64 zip (candidates: $($names -join ', ')). Refusing to ship x86 PHP: 32-bit mysqlnd breaks all queries (php-src#24609)." }
-        $candidates += @(
-            "https://windows.php.net/downloads/releases/archives/php-8.3.16-Win32-vs16-x64-NTS.zip",
-            "https://windows.php.net/downloads/releases/archives/php-8.2.28-Win32-vs16-x64-NTS.zip"
-        )
-        # keep first-seen order (the pin must be tried first) while removing dupes
+        # STRICT: 8.5.x ONLY. Never append newer/older builds as fallbacks -
+        # a silent fallback shipped PHP 8.6.0 once and broke every list page
+        # with a stack-limit fatal on Windows. If 8.5.x cannot be downloaded,
+        # fail the build instead of shipping an unvalidated runtime.
         $candidates = @($candidates | Where-Object { $_ } | Select-Object -Unique)
-        FetchFirst $candidates $phpZip
+        $phpChosen = $null
+        foreach ($pu in $candidates) {
+            try { Fetch $pu $phpZip; $phpChosen = $pu; break } catch { Warn "PHP pin fetch failed: $pu ($($_.Exception.Message))" }
+        }
+        if (-not $phpChosen -or $phpChosen -notmatch '(?i)php-8\.5\.') {
+            throw "PHP 8.5.x pin could not be downloaded (tried: $($candidates -join ', ')). Refusing to fall back to any other PHP version."
+        }
+        Write-Host "    PHP downloaded (strict pin): $phpChosen"
     }
 }
 $phpDir = Join-Path $stage "runtime\php"
@@ -547,7 +546,7 @@ if (-not $fsUp2) {
     # include-chain ladder: cumulative requires (DOCUMENT_ROOT-based paths),
     # environment dump probe, real bootstrap and menu's pre-RunnerPage part.
     # Every probe body is captured so the annotation shows the ACTUAL error.
-    $fsProbeDir = Join-Path $stage "_smoke_probes"
+    $fsProbeDir = $stage
     New-Item -ItemType Directory -Force -Path $fsProbeDir | Out-Null
     $fsChain = @(
         @("p01_phpfunctions", "include/phpfunctions.php"),
@@ -559,18 +558,18 @@ if (-not $fsUp2) {
         @("p07_json", "classes/json.php")
     )
     $fsSrc0 = '<?php echo "PROBE_OK p00 cwd=" . getcwd() . " docroot=" . ($_SERVER["DOCUMENT_ROOT"] ?? "-") . " ip=" . ini_get("include_path") . " stackmax=" . ini_get("zend.max_allowed_stack_size") . " php=" . PHP_VERSION;'
-    Set-Content -Path (Join-Path $fsProbeDir "p00_diag.php") -Value $fsSrc0 -Encoding ASCII
+    Set-Content -Path (Join-Path $fsProbeDir "smoke_p00_diag.php") -Value $fsSrc0 -Encoding ASCII
     $fsIncList = @()
     foreach ($fsC in $fsChain) {
         $fsIncList += $fsC[1]
         $fsReq = ($fsIncList | ForEach-Object { 'require_once $_SERVER["DOCUMENT_ROOT"] . "/' + $_ + '";' }) -join "`r`n"
         $fsSrc = '<?php' + "`r`n" + $fsReq + "`r`n" + 'echo "PROBE_OK $($fsC[0])";'
-        Set-Content -Path (Join-Path $fsProbeDir "$($fsC[0]).php") -Value $fsSrc -Encoding ASCII
+        Set-Content -Path (Join-Path $fsProbeDir "smoke_$($fsC[0]).php") -Value $fsSrc -Encoding ASCII
     }
     $fsSrc8 = '<?php' + "`r`n" + 'require_once $_SERVER["DOCUMENT_ROOT"] . "/include/dbcommon.php";' + "`r`n" + 'echo "PROBE_OK p08_dbcommon";'
-    Set-Content -Path (Join-Path $fsProbeDir "p08_dbcommon.php") -Value $fsSrc8 -Encoding ASCII
+    Set-Content -Path (Join-Path $fsProbeDir "smoke_p08_dbcommon.php") -Value $fsSrc8 -Encoding ASCII
     $fsSrc9 = '<?php' + "`r`n" + 'require_once $_SERVER["DOCUMENT_ROOT"] . "/include/dbcommon.php";' + "`r`n" + 'require_once $_SERVER["DOCUMENT_ROOT"] . "/include/xtempl.php";' + "`r`n" + 'require_once $_SERVER["DOCUMENT_ROOT"] . "/classes/cipherer.php";' + "`r`n" + 'require_once $_SERVER["DOCUMENT_ROOT"] . "/include/tax_invoice_events.php";' + "`r`n" + '$layout = new TLayout("menu_bootstrap1", "OfficeOffice", "MobileOffice");' + "`r`n" + '$layout->version = 3;' + "`r`n" + 'echo "PROBE_OK p09_menuparts";'
-    Set-Content -Path (Join-Path $fsProbeDir "p09_menuparts.php") -Value $fsSrc9 -Encoding ASCII
+    Set-Content -Path (Join-Path $fsProbeDir "smoke_p09_menuparts.php") -Value $fsSrc9 -Encoding ASCII
     # line-based bisect of customers_list.php: cut BEFORE each stage statement
     $fsClPath = Join-Path $stage "customers_list.php"
     $fsCl = @(Get-Content $fsClPath)
@@ -588,15 +587,21 @@ if (-not $fsUp2) {
         if ($fsLn -lt 1) { $fsBad += "PROBE gen: marker '$($fsK[1])' not found in customers_list.php"; $fsFail = $true; continue }
         $fsPart = ($fsCl[0..($fsLn - 1)]) -join "`r`n"
         $fsSrcN = $fsPart + "`r`n" + 'echo "PROBE_OK $($fsK[0])";'
-        Set-Content -Path (Join-Path $fsProbeDir "$($fsK[0]).php") -Value $fsSrcN -Encoding ASCII
+        Set-Content -Path (Join-Path $fsProbeDir "smoke_$($fsK[0]).php") -Value $fsSrcN -Encoding ASCII
     }
     $fsProbeNames = @("p00_diag", "p01_phpfunctions", "p02_locale", "p03_events", "p04_common", "p05_dal", "p06_appsettings", "p07_json", "p08_dbcommon", "p09_menuparts", "p10_prext", "p11_precreate", "p12_preprep", "p13_preshow")
     $fsPass = @()
     foreach ($fsP in $fsProbeNames) {
         try {
-            $wr = Invoke-WebRequest -Uri "http://127.0.0.1:$fsPhpPort/_smoke_probes/$fsP.php" -UseBasicParsing -TimeoutSec 25
+            $wr = Invoke-WebRequest -Uri "http://127.0.0.1:$fsPhpPort/smoke_$fsP.php" -UseBasicParsing -TimeoutSec 25
             $pb = ([string]$wr.Content) -replace '\s+', ' '
-            if ($pb -match 'PROBE_OK') { $fsPass += $fsP }
+            if ($pb -match 'PROBE_OK') {
+                $fsPass += $fsP
+                if ($fsP -eq 'p00_diag') {
+                    Write-Host "    $pb"
+                    if ($pb -notmatch 'php=8\.5\.') { $fsBad += "SHIPPED PHP IS NOT 8.5.x :: $pb"; $fsFail = $true }
+                }
+            }
             elseif ($pb -match 'Maximum call stack') { $fsBad += "PROBE $fsP STACK: " + $pb.Substring(0, [Math]::Min(320, $pb.Length)); $fsFail = $true }
             else { $fsBad += "PROBE $fsP BODY: " + $pb.Substring(0, [Math]::Min(320, $pb.Length)); $fsFail = $true }
         } catch { $fsBad += "PROBE $fsP EX: $($_.Exception.Message)"; $fsFail = $true }
@@ -610,7 +615,7 @@ if (-not $fsUp2) {
         if (Test-Path $fsPeLog) { $fsBad += "php-error tail: " + ((Get-Content $fsPeLog -Tail 8) -join " | ") }
     }
 }
-if (Test-Path (Join-Path $stage "_smoke_probes")) { Remove-Item (Join-Path $stage "_smoke_probes") -Recurse -Force -ErrorAction SilentlyContinue }
+Get-ChildItem (Join-Path $stage "smoke_*.php") -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
 try { Stop-Process -Id $fsPhp.Id -Force -ErrorAction SilentlyContinue } catch { }
 try { Stop-Process -Id $fsServer.Id -Force -ErrorAction SilentlyContinue } catch { }
 Start-Sleep -Seconds 2
