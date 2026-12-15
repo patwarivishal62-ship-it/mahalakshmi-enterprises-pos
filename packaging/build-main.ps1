@@ -98,14 +98,14 @@ if (-not $SkipDownloads -or -not (Test-Path $phpZip)) {
             } catch { Warn "PHP index $srcUrl : $($_.Exception.Message)" }
         }
         $names = @($names | Sort-Object -Unique)
-        Write-Host "::notice::PHP index discovery ($($nameUrl.Count) unique zips): $($names -join ', ')"
+        Write-Host "::notice::PHP index discovery ($($nameUrl.Count) zips; 8.x: $((@($names | Where-Object { $_ -match '^php-8\.' }) | Select-Object -Last 24) -join ', '))"
         # php/php-src#24609: x86/ILP32 PHP builds reject OK packets (SET NAMES etc.)
         # -> every later query fails "commands out of sync" -> app-wide HTTP 500.
         # Only ever ship x64 NTS. Fail loudly rather than ship x86.
         # PIN to the 8.5.x family: every app/launcher validation in this project
         # ran on PHP 8.5.13 - never ship an untested newer major to users.
-        $good = @($names | Where-Object { $_ -match '(?i)-x64-nts\.zip$' })
-        $pinned = @($good | Where-Object { $_ -match '(?i)^php-8\.5\.\d+-Win32' })
+        $good = @($names | Where-Object { $_ -match '(?i)-nts-win32.*-x64\.zip$' -or $_ -match '(?i)-x64-nts\.zip$' })
+        $pinned = @($good | Where-Object { $_ -match '(?i)^php-8\.5\.\d+' })
         $anyX64 = @($names | Where-Object { $_ -match '(?i)-x64' })
         $candidates = @()
         if ($pinned.Count -gt 0) {
@@ -114,7 +114,7 @@ if (-not $SkipDownloads -or -not (Test-Path $phpZip)) {
             Write-Host "    PHP pin: $($pinned[0]) (validated 8.5.x x64-nts family)"
         } else {
             # Live index has no 8.5.x (superseded): fetch the exact validated build from archives first.
-            $candidates += "https://windows.php.net/downloads/releases/archives/php-8.5.13-Win32-vs16-x64-nts.zip"
+            $candidates += "https://windows.php.net/downloads/releases/archives/php-8.5.13-nts-Win32-vs16-x64.zip"
             Warn "PHP: live index has no 8.5.x; pinning archives/php-8.5.13 (validated build) before any newer version"
         }
         if ($good.Count -eq 0 -and $anyX64.Count -eq 0) {
