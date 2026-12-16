@@ -47,6 +47,8 @@
 	<h2 {$printheader_hiddenattr} data-pageid="{$pageid}" data-brick="printheader" >{$pagetitlelabel vat print}</h2>
 
 {END printheader}
+<style>@media print { .screen-only { display:none !important; } }</style>
+<button type="button" class="btn btn-primary screen-only" onclick="window.print()" style="margin:8px;">Print</button>
 
 
 {BEGIN page_number}

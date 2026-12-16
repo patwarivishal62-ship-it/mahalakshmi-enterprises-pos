@@ -537,7 +537,7 @@ if (-not $fsUp2) {
     if (Test-Path (Join-Path $build "fs-php.out")) { $fsWhy += " || out: " + ((Get-Content (Join-Path $build "fs-php.out") -Tail 6) -join " | ") }
     $fsBad += "php -S never answered on port $fsPhpPort :: $fsWhy"; $fsFail = $true
 } else {
-    foreach ($fsPage in @("menu.php", "customers_list.php", "stock_list.php", "dc_list.php", "tax_invoice_list.php", "purchase_invoice_list.php")) {
+    foreach ($fsPage in @("menu.php", "customers_list.php", "stock_list.php", "dc_list.php", "tax_invoice_list.php", "purchase_invoice_list.php", "stock_print.php?all=1")) {
         try {
             $wr = Invoke-WebRequest -Uri "http://127.0.0.1:$fsPhpPort/$fsPage" -UseBasicParsing -TimeoutSec 25
             $fsBody = [string]$wr.Content
@@ -548,6 +548,7 @@ if (-not $fsUp2) {
             }
             elseif ($fsBody.Length -lt 500) { $fsBad += "$fsPage -> body only $($fsBody.Length) B"; $fsFail = $true }
             elseif ($fsPage -like "*_list.php" -and $fsBody -notmatch 'class="breadcrumb"') { $fsBad += "$fsPage -> breadcrumb trail missing"; $fsFail = $true }
+            elseif ($fsPage -like "*_print.php*" -and $fsBody -notmatch 'window.print()') { $fsBad += "$fsPage -> Print button missing"; $fsFail = $true }
         } catch { $fsBad += "$fsPage -> $($_.Exception.Message)"; $fsFail = $true }
     }
     # second pass WITH a session cookie: exercises session write/read + shutdown
