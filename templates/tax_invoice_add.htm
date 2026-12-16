@@ -24,6 +24,13 @@
         {$containerCss}
       </STYLE>
       <DIV class=bs-top>
+{BEGIN breadcrumbs}<OL class="breadcrumb">
+  <LI><A href="{$home_link}"><SPAN class="glyphicon glyphicon-home"></SPAN></A>
+  {$crumb_dropdown}</LI> 
+  {BEGIN crumb}<LI class="{$crumb_item_class}"> {BEGIN crumb_title_link}<A {$crumb_attrs}>
+  {$crumb_title}</A> {END crumb_title_link}{BEGIN crumb_title_span}<SPAN {$crumb_attrs}>
+  {$crumb_title}</SPAN> 
+  {END crumb_title_span}{$crumb_dropdown} </LI> {END crumb}</OL>{END breadcrumbs}
         {BEGIN container_editpage}
           <DIV class=container data-pageid="{$pageid}" data-container="editpage" {$editpage_chiddenattr}>
             {BEGIN container_header}

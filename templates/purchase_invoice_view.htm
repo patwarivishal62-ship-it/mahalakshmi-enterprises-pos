@@ -29,6 +29,13 @@
 
 </HEAD> 
 <BODY class="{$stylename} function-view" {$bodyattrs}>{BEGIN body}
+{BEGIN breadcrumbs}<OL class="breadcrumb dontprint">
+  <LI><A href="{$home_link}"><SPAN class="glyphicon glyphicon-home"></SPAN></A>
+  {$crumb_dropdown}</LI> 
+  {BEGIN crumb}<LI class="{$crumb_item_class}"> {BEGIN crumb_title_link}<A {$crumb_attrs}>
+  {$crumb_title}</A> {END crumb_title_link}{BEGIN crumb_title_span}<SPAN {$crumb_attrs}>
+  {$crumb_title}</SPAN> 
+  {END crumb_title_span}{$crumb_dropdown} </LI> {END crumb}</OL>{END breadcrumbs}
 
 <STYLE>
 			{$containerCss}
@@ -262,7 +269,7 @@ border="1" rules="all" cellspacing="1" cellpadding="1">
       
       
        <div style="padding-top:40px">
-<center><input class="button" id="printpagebutton" type="button" value="Print" onclick="if (!window.__cfRLUnblockHandlers) return false; printpage()" data-cf-modified-16041aa36fd4e5d0a53183f4-="" />
+<a class="btn btn-default dontprint" href="/purchase_invoice_list.php" style="margin:6px;">Back to list</a> <center><input class="button" id="printpagebutton" type="button" value="Print" onclick="if (!window.__cfRLUnblockHandlers) return false; printpage()" data-cf-modified-16041aa36fd4e5d0a53183f4-="" />
 </center></div>
 
 

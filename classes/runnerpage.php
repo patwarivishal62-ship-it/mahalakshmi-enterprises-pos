@@ -5644,6 +5644,9 @@ class RunnerPage
 	function display($templatefile)
 	{
 		$this->assignStyleFiles();
+		//	prepare breadcrumbs on every page (list pages already did it earlier;
+		//	assign_loopsection replaces, so re-preparing is harmless)
+		$this->prepareBreadcrumbs( $this->isAdminTable() ? "adminarea" : "main" );
 		$this->xt->display($templatefile);
 	}
 
@@ -7352,6 +7355,10 @@ class RunnerPage
 		$menuRoot = $this->getMenuRoot( $menuId, MENU_HORIZONTAL );
 		MenuItem::setMenuSession();
 		$currentMenuItem = $menuRoot->getCurrentItem( $_SESSION["menuItemId"] );
+		//	add/edit/view pages never set menuItemId or pageType - resolve the
+		//	menu section from the current page's table so breadcrumbs work everywhere
+		if( !$currentMenuItem && !$detailItem && strlen( $this->tName ) )
+			$currentMenuItem = $menuRoot->getItemByTypeAndTable( $this->tName, "list" );
 		if( !$currentMenuItem && !$detailItem )
 			return;
 		
@@ -7479,6 +7486,31 @@ class RunnerPage
 			}
 			
 			$breadcrumbs[] = $crumb;
+		}
+
+		//	current-page crumb: Home > <section> > <List|Add|Edit|View|...>
+		if( count( $breadcrumbs ) )
+		{
+			$pageLabel = "";
+			if( class_exists( "Labels" ) )
+				$pageLabel = Labels::getBreadcrumbsLabelTempl( $this->tName, "", $this->getPageType() );
+			if( $pageLabel == "" )
+			{
+				$pageLabel = ucfirst( $this->getPageType() );
+				if( !$pageLabel )
+				{
+					$cn = get_class( $this );
+					if( strpos( $cn, "AddPage" ) !== false ) $pageLabel = "Add";
+					else if( strpos( $cn, "EditPage" ) !== false ) $pageLabel = "Edit";
+					else if( strpos( $cn, "ViewPage" ) !== false ) $pageLabel = "View";
+					else if( strpos( $cn, "SearchPage" ) !== false ) $pageLabel = "Search";
+					else if( strpos( $cn, "Export" ) !== false ) $pageLabel = "Export";
+					else if( strpos( $cn, "Import" ) !== false ) $pageLabel = "Import";
+					else if( strpos( $cn, "Print" ) !== false ) $pageLabel = "Print";
+					else $pageLabel = "List";
+				}
+			}
+			$breadcrumbs[] = array( "crumb_title" => $pageLabel, "crumb_title_span" => true, "crumb_attrs" => "" );
 		}
 		$this->xt->assign_loopsection( "crumb", $breadcrumbs );
 	}

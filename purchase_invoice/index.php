@@ -121,6 +121,11 @@
 </head>
 
 <body>
+<OL class="breadcrumb" style="margin:8px 12px;">
+  <LI><A href="/menu.php"><span class="glyphicon glyphicon-home"></span></A></LI>
+  <LI><A href="/purchase_invoice_list.php">Purchase Invoice</A></LI>
+  <LI class="active">Add</LI>
+</OL>
 <table width="90%" border="0" align="center">
   <tr>
     <td><table width="80%" border="0" align="center">

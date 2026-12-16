@@ -547,6 +547,7 @@ if (-not $fsUp2) {
                 $fsBad += "$fsPage -> $(($fsM.Value -replace '\s+',' '))"; $fsFail = $true
             }
             elseif ($fsBody.Length -lt 500) { $fsBad += "$fsPage -> body only $($fsBody.Length) B"; $fsFail = $true }
+            elseif ($fsPage -like "*_list.php" -and $fsBody -notmatch 'class="breadcrumb"') { $fsBad += "$fsPage -> breadcrumb trail missing"; $fsFail = $true }
         } catch { $fsBad += "$fsPage -> $($_.Exception.Message)"; $fsFail = $true }
     }
     # second pass WITH a session cookie: exercises session write/read + shutdown

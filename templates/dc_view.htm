@@ -28,6 +28,13 @@
  </HEAD> 
 <BODY class="{$stylename} function-view" {$bodyattrs}>{BEGIN body}
 {$header} 
+{BEGIN breadcrumbs}<OL class="breadcrumb dontprint">
+  <LI><A href="{$home_link}"><SPAN class="glyphicon glyphicon-home"></SPAN></A>
+  {$crumb_dropdown}</LI> 
+  {BEGIN crumb}<LI class="{$crumb_item_class}"> {BEGIN crumb_title_link}<A {$crumb_attrs}>
+  {$crumb_title}</A> {END crumb_title_link}{BEGIN crumb_title_span}<SPAN {$crumb_attrs}>
+  {$crumb_title}</SPAN> 
+  {END crumb_title_span}{$crumb_dropdown} </LI> {END crumb}</OL>{END breadcrumbs}
 <TABLE width="100%" border="0">
   <TBODY>
   <TR>
@@ -539,7 +546,7 @@ cellspacing="1" cellpadding="1">
      ENTERPRISES</TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
 <P><BR></P>
 <DIV style="padding-top: 40px;">
-<CENTER><INPUT class="button" id="printpagebutton" onclick="if (!window.__cfRLUnblockHandlers) return false; printpage()" type="button" value="Print" data-cf-modified-73ecd96a1f5a2607836a9ea5-=""> 
+<a class="btn btn-default dontprint" href="/dc_list.php" style="margin:6px;">Back to list</a> <CENTER><INPUT class="button" id="printpagebutton" onclick="if (!window.__cfRLUnblockHandlers) return false; printpage()" type="button" value="Print" data-cf-modified-73ecd96a1f5a2607836a9ea5-=""> 
 </CENTER></DIV>
 <P><BR></P>
 <DIV class="bs-bottom"></DIV>
