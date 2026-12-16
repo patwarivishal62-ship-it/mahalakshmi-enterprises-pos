@@ -552,6 +552,7 @@ if (-not $fsUp2) {
             elseif ($fsBody.Length -lt 500) { $fsBad += "$fsPage -> body only $($fsBody.Length) B"; $fsFail = $true }
             elseif ($fsPage -like "*_list.php" -and $fsBody -notmatch 'class="breadcrumb"') { $fsBad += "$fsPage -> breadcrumb trail missing"; $fsFail = $true }
             elseif ($fsPage -like "*_print.php*" -and $fsBody -notmatch 'window.print()') { $fsBad += "$fsPage -> Print button missing"; $fsFail = $true }
+            elseif ($fsPage -like "*_print.php*" -and $fsBody -notmatch "addEventListener") { $fsBad += "$fsPage -> auto-print on load missing"; $fsFail = $true }
         } catch { $fsBad += "$fsPage -> $($_.Exception.Message)"; $fsFail = $true }
     }
     # second pass WITH a session cookie: exercises session write/read + shutdown
