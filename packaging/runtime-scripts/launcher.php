@@ -362,8 +362,9 @@ function db_state($port)
 /**
  * Load structure-only schemas (runtime/schema.sql + schema_maha.sql).
  * Transaction/sample data is intentionally NOT loaded - first run starts
- * empty. Only the units + VAT/GST reference rows (runtime/seed_reference.sql,
- * idempotent) are applied automatically by db_seed_reference().
+ * empty. The user's original data (runtime/seed_reference.sql +
+ * runtime/seed_original.sql) is imported once by db_seed_reference(), guarded
+ * by a marker so later user edits/deletes are never overwritten.
  */
 function db_load_schema($port, $dbs)
 {
@@ -409,28 +410,88 @@ function db_load_schema($port, $dbs)
 }
 
 /**
- * Apply runtime/seed_reference.sql (units + VAT/GST rows recovered from the
- * user's original MySQL data files, at their request). The SQL only inserts
- * values that are not already present, so it is safe on every start, never
- * duplicates, and never touches rows the user added or edited. Failures are
- * logged only - seeding must never stop the POS from starting.
+ * Split a SQL script into single statements, honoring semicolons inside
+ * string literals ('...' with backslash escapes), quoted identifiers and
+ * comments. The original data contains ';' inside address texts, so a naive
+ * explode(';') would corrupt those statements mid-value.
+ */
+function sql_split_statements($sql)
+{
+    $stmts = array();
+    $buf = '';
+    $in = null;
+    $n = strlen($sql);
+    for ($i = 0; $i < $n; $i++) {
+        $c = $sql[$i];
+        if ($in !== null) {
+            $buf .= $c;
+            if ($c === '\\' && $i + 1 < $n) { $buf .= $sql[++$i]; continue; }
+            if ($c === $in) { $in = null; }
+            continue;
+        }
+        if ($c === '-' && $i + 1 < $n && $sql[$i + 1] === '-') {
+            while ($i < $n && $sql[$i] !== "\n") { $buf .= $sql[$i]; $i++; }
+            if ($i < $n) { $buf .= $sql[$i]; }
+            continue;
+        }
+        if ($c === '#') {
+            while ($i < $n && $sql[$i] !== "\n") { $buf .= $sql[$i]; $i++; }
+            if ($i < $n) { $buf .= $sql[$i]; }
+            continue;
+        }
+        if ($c === '/' && $i + 1 < $n && $sql[$i + 1] === '*') {
+            $buf .= '/*';
+            $i += 2;
+            while ($i < $n && !($sql[$i] === '*' && $i + 1 < $n && $sql[$i + 1] === '/')) { $buf .= $sql[$i]; $i++; }
+            if ($i + 1 < $n) { $buf .= $sql[$i] . $sql[$i + 1]; $i++; }
+            continue;
+        }
+        if ($c === "'" || $c === '"' || $c === '`') { $in = $c; $buf .= $c; continue; }
+        if ($c === ';') { $stmts[] = $buf; $buf = ''; continue; }
+        $buf .= $c;
+    }
+    if (trim($buf) !== '') { $stmts[] = $buf; }
+    return $stmts;
+}
+
+/**
+ * One-time import of the user's original data: runtime/seed_reference.sql
+ * (units + VAT/GST for cardio and maha) and runtime/seed_original.sql
+ * (customers, stock, DC, tax invoices, purchase invoices recovered from
+ * their MySQL data files, at their request). Runs only until the marker
+ * data/.original_import_done exists, so rows the user later edits or
+ * deletes never come back. The SQL is row-level deduplicated
+ * (WHERE NOT EXISTS), so an interrupted import can safely retry.
+ * Failures are logged only - import must never stop the POS from starting.
  */
 function db_seed_reference($port)
 {
-    $file = POS_ROOT . '/runtime/seed_reference.sql';
-    if (!is_file($file)) { pos_log('seed file missing: ' . $file); return; }
+    $marker = POS_ROOT . '/data/.original_import_done';
+    if (is_file($marker)) { return; }
     $m = db_connect($port);
-    if (!$m) { pos_log('reference seed skipped: cannot connect'); return; }
-    $sql = file_get_contents($file);
-    foreach (explode(';', $sql) as $stmt) {
-        $stmt = trim($stmt);
-        if ($stmt === '' || substr($stmt, 0, 2) === '--') { continue; }
-        if (!@mysqli_query($m, $stmt)) {
-            pos_log('seed statement failed: ' . mysqli_error($m));
+    if (!$m) { pos_log('original-data import skipped: cannot connect'); return; }
+    $ok = true;
+    $done = 0;
+    foreach (array('runtime/seed_reference.sql', 'runtime/seed_original.sql') as $rel) {
+        $file = POS_ROOT . '/' . $rel;
+        if (!is_file($file)) { pos_log('import file missing: ' . $rel); $ok = false; continue; }
+        $sql = file_get_contents($file);
+        foreach (sql_split_statements($sql) as $stmt) {
+            $stmt = trim($stmt);
+            if ($stmt === '' || substr($stmt, 0, 2) === '--') { continue; }
+            if (!@mysqli_query($m, $stmt)) {
+                pos_log('import statement failed (' . $rel . '): ' . mysqli_error($m));
+                $ok = false;
+            } else { $done++; }
         }
     }
     mysqli_close($m);
-    pos_log('reference seed applied (units + vat for cardio and maha)');
+    if ($ok) {
+        @file_put_contents($marker, date('c') . " original data imported\n");
+        pos_log('original data import complete (units, vat, customers, stock, dc, invoices)');
+    } else {
+        pos_log('import incomplete (' . $done . ' statements ok) - will retry next start; row dedupe prevents duplicates');
+    }
 }
 
 // -------------------------------------------------------- command builders --
@@ -708,8 +769,8 @@ function cmd_start($argv)
     // --- schema (first run only; EMPTY — no sample data) ---
     ensure_schema($cfg['DB_PORT']);
 
-    // --- reference data: units + VAT/GST from the user's original system ---
-    // Idempotent (inserts only missing values) - safe on every start.
+    // --- original data import (one-time): units, VAT/GST, customers, stock,
+    // DC and invoices recovered from the user's MySQL data files ---
     db_seed_reference($cfg['DB_PORT']);
 
     // --- web server ---

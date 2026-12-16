@@ -451,7 +451,7 @@ $required = @(
     "index.htm", "menu.php", "customers_list.php", "stock_list.php",
     "dc_list.php", "tax_invoice_list.php", "purchase_invoice_list.php",
     "tax_invoice\index.php", "purchase_invoice\index.php",
-    "runtime\schema.sql", "runtime\schema_maha.sql", "runtime\seed_reference.sql", "runtime\php85_compat.php", "runtime\router.php",
+    "runtime\schema.sql", "runtime\schema_maha.sql", "runtime\seed_reference.sql", "runtime\seed_original.sql", "runtime\php85_compat.php", "runtime\router.php",
     "bin\launcher.php", "bin\start.bat", "bin\stop.bat", "bin\start-hidden.vbs",
     "include\dbcommon.php", "connections\ConnectionManager.php", "images",
     "runtime\php\php.exe", "runtime\mysql\bin\mysqld.exe"
@@ -507,6 +507,12 @@ $fsOut = & (Join-Path $mysqlDir "bin\mysql.exe") "-uroot" "-h127.0.0.1" "-P$fsMy
 if ($LASTEXITCODE -ne 0) { $fsBad += "seed load: $($fsOut.Trim())"; $fsFail = $true }
 $fsRef = ((& (Join-Path $mysqlDir "bin\mysql.exe") "-uroot" "-h127.0.0.1" "-P$fsMyPort" -N -e "SELECT IF((SELECT COUNT(*) FROM cardio.units) >= 10 AND (SELECT COUNT(*) FROM cardio.vat) >= 8, 'OK', 'BAD')" 2>&1 | Out-String)).Trim()
 if ($fsRef -ne 'OK') { $fsBad += "seed rows missing (units>=10 vat>=8): got '$fsRef'"; $fsFail = $true }
+# original-data seed (customers, stock, dc, invoices) must load and leave rows
+$fsOrigSql = Join-Path $stage "runtime\seed_original.sql"
+$fsOut = & (Join-Path $mysqlDir "bin\mysql.exe") "-uroot" "-h127.0.0.1" "-P$fsMyPort" -e "source $($fsOrigSql -replace '\\','/')" 2>&1 | Out-String
+if ($LASTEXITCODE -ne 0) { $fsBad += "original seed load: $($fsOut.Trim())"; $fsFail = $true }
+$fsRef2 = ((& (Join-Path $mysqlDir "bin\mysql.exe") "-uroot" "-h127.0.0.1" "-P$fsMyPort" -N -e "SELECT IF((SELECT COUNT(*) FROM cardio.customers) >= 1 AND (SELECT COUNT(*) FROM cardio.stock) >= 1 AND (SELECT COUNT(*) FROM cardio.tax_invoice) >= 1, 'OK', 'BAD')" 2>&1 | Out-String)).Trim()
+if ($fsRef2 -ne 'OK') { $fsBad += "original rows missing (customers/stock/tax_invoice): got '$fsRef2'"; $fsFail = $true }
 $ErrorActionPreference = "Stop"
 New-Item -ItemType Directory -Force -Path (Join-Path $stage "logs"), (Join-Path $stage "data\sessions") | Out-Null
 $env:POS_DB_PORT = "$fsMyPort"
