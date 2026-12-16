@@ -513,6 +513,9 @@ $fsOut = & (Join-Path $mysqlDir "bin\mysql.exe") "-uroot" "-h127.0.0.1" "-P$fsMy
 if ($LASTEXITCODE -ne 0) { $fsBad += "original seed load: $($fsOut.Trim())"; $fsFail = $true }
 $fsRef2 = ((& (Join-Path $mysqlDir "bin\mysql.exe") "-uroot" "-h127.0.0.1" "-P$fsMyPort" -N -e "SELECT IF((SELECT COUNT(*) FROM cardio.customers) >= 1 AND (SELECT COUNT(*) FROM cardio.stock) >= 1 AND (SELECT COUNT(*) FROM cardio.tax_invoice) >= 1, 'OK', 'BAD')" 2>&1 | Out-String)).Trim()
 if ($fsRef2 -ne 'OK') { $fsBad += "original rows missing (customers/stock/tax_invoice): got '$fsRef2'"; $fsFail = $true }
+# letterhead must carry the real e-mail (Cloudflare obfuscation must never come back)
+$fsLh = Get-Content -Raw (Join-Path $stage "templates\tax_invoice_view.htm")
+if ($fsLh -notmatch 'hyd\.mahalakshmi@gmail\.com' -or $fsLh -match 'data-cfemail') { $fsBad += "letterhead e-mail missing or obfuscated in tax_invoice_view.htm"; $fsFail = $true }
 $ErrorActionPreference = "Stop"
 New-Item -ItemType Directory -Force -Path (Join-Path $stage "logs"), (Join-Path $stage "data\sessions") | Out-Null
 $env:POS_DB_PORT = "$fsMyPort"
