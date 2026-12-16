@@ -246,7 +246,7 @@ $conn->close();
 ?> 
 <?php
 /* Redirect browser */
-//header("Location: http://localhost/cardio12/purchase_invoice_list.php");
+header("Location: /purchase_invoice_list.php");
  
 /* Make sure that code below does not get executed when we redirect. */
 exit;

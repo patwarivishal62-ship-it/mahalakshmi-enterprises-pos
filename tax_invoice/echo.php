@@ -387,7 +387,7 @@ $conn->close();
 ?> 
 <?php
 /* Redirect browser */
-header("Location: http://localhost/cardio12/tax_invoice_list.php");
+header("Location: /tax_invoice_list.php");
  
 /* Make sure that code below does not get executed when we redirect. */
 exit;

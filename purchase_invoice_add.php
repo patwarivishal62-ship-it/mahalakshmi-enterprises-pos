@@ -1,6 +1,6 @@
 <?php
 /* Redirect browser */
-header("Location: http://localhost/cardio12/purchase_invoice/index.php");
+header("Location: /purchase_invoice/index.php");
  
 /* Make sure that code below does not get executed when we redirect. */
 exit;

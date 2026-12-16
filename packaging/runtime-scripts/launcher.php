@@ -361,8 +361,9 @@ function db_state($port)
 
 /**
  * Load structure-only schemas (runtime/schema.sql + schema_maha.sql).
- * Sample data is intentionally NOT loaded - first run starts empty; data only
- * exists once the user enters it (runtime/seed*.sql are optional, manual).
+ * Transaction/sample data is intentionally NOT loaded - first run starts
+ * empty. Only the units + VAT/GST reference rows (runtime/seed_reference.sql,
+ * idempotent) are applied automatically by db_seed_reference().
  */
 function db_load_schema($port, $dbs)
 {
@@ -405,6 +406,31 @@ function db_load_schema($port, $dbs)
         }
     }
     return '';
+}
+
+/**
+ * Apply runtime/seed_reference.sql (units + VAT/GST rows recovered from the
+ * user's original MySQL data files, at their request). The SQL only inserts
+ * values that are not already present, so it is safe on every start, never
+ * duplicates, and never touches rows the user added or edited. Failures are
+ * logged only - seeding must never stop the POS from starting.
+ */
+function db_seed_reference($port)
+{
+    $file = POS_ROOT . '/runtime/seed_reference.sql';
+    if (!is_file($file)) { pos_log('seed file missing: ' . $file); return; }
+    $m = db_connect($port);
+    if (!$m) { pos_log('reference seed skipped: cannot connect'); return; }
+    $sql = file_get_contents($file);
+    foreach (explode(';', $sql) as $stmt) {
+        $stmt = trim($stmt);
+        if ($stmt === '' || substr($stmt, 0, 2) === '--') { continue; }
+        if (!@mysqli_query($m, $stmt)) {
+            pos_log('seed statement failed: ' . mysqli_error($m));
+        }
+    }
+    mysqli_close($m);
+    pos_log('reference seed applied (units + vat for cardio and maha)');
 }
 
 // -------------------------------------------------------- command builders --
@@ -681,6 +707,10 @@ function cmd_start($argv)
 
     // --- schema (first run only; EMPTY — no sample data) ---
     ensure_schema($cfg['DB_PORT']);
+
+    // --- reference data: units + VAT/GST from the user's original system ---
+    // Idempotent (inserts only missing values) - safe on every start.
+    db_seed_reference($cfg['DB_PORT']);
 
     // --- web server ---
     // An already-open port must be verified before it is trusted: it may be a

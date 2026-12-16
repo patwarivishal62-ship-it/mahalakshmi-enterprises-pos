@@ -451,7 +451,7 @@ $required = @(
     "index.htm", "menu.php", "customers_list.php", "stock_list.php",
     "dc_list.php", "tax_invoice_list.php", "purchase_invoice_list.php",
     "tax_invoice\index.php", "purchase_invoice\index.php",
-    "runtime\schema.sql", "runtime\schema_maha.sql", "runtime\php85_compat.php", "runtime\router.php",
+    "runtime\schema.sql", "runtime\schema_maha.sql", "runtime\seed_reference.sql", "runtime\php85_compat.php", "runtime\router.php",
     "bin\launcher.php", "bin\start.bat", "bin\stop.bat", "bin\start-hidden.vbs",
     "include\dbcommon.php", "connections\ConnectionManager.php", "images",
     "runtime\php\php.exe", "runtime\mysql\bin\mysqld.exe"
@@ -501,6 +501,12 @@ foreach ($fsSf in @("runtime\schema.sql", "runtime\schema_maha.sql")) {
     $fsOut = & (Join-Path $mysqlDir "bin\mysql.exe") "-uroot" "-h127.0.0.1" "-P$fsMyPort" -e "source $($fsSql -replace '\\','/')" 2>&1 | Out-String
     if ($LASTEXITCODE -ne 0) { $fsBad += "schema ${fsSf}: $($fsOut.Trim())"; $fsFail = $true }
 }
+# reference seed (units + VAT/GST, both databases) must load and leave rows
+$fsSeedSql = Join-Path $stage "runtime\seed_reference.sql"
+$fsOut = & (Join-Path $mysqlDir "bin\mysql.exe") "-uroot" "-h127.0.0.1" "-P$fsMyPort" -e "source $($fsSeedSql -replace '\\','/')" 2>&1 | Out-String
+if ($LASTEXITCODE -ne 0) { $fsBad += "seed load: $($fsOut.Trim())"; $fsFail = $true }
+$fsRef = ((& (Join-Path $mysqlDir "bin\mysql.exe") "-uroot" "-h127.0.0.1" "-P$fsMyPort" -N -e "SELECT IF((SELECT COUNT(*) FROM cardio.units) >= 10 AND (SELECT COUNT(*) FROM cardio.vat) >= 8, 'OK', 'BAD')" 2>&1 | Out-String)).Trim()
+if ($fsRef -ne 'OK') { $fsBad += "seed rows missing (units>=10 vat>=8): got '$fsRef'"; $fsFail = $true }
 $ErrorActionPreference = "Stop"
 New-Item -ItemType Directory -Force -Path (Join-Path $stage "logs"), (Join-Path $stage "data\sessions") | Out-Null
 $env:POS_DB_PORT = "$fsMyPort"
