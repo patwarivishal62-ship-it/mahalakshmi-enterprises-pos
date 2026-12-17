@@ -71,7 +71,7 @@ function getMenuNodes_welcome_page($menuNodesObject)
 	$menuNode["icon"] = "glyphicon-tree-conifer";
 	$menuNode["iconType"] = "2";
 
-			$menuNode["color"] = "#"."D2AF80";
+			$menuNode["color"] = "";
 	
 	$menuNode["title"] = "Delivery Challan";
 
@@ -146,7 +146,7 @@ function getMenuNodes_welcome_page($menuNodesObject)
 	$menuNode["icon"] = "glyphicon-briefcase";
 	$menuNode["iconType"] = "2";
 
-			$menuNode["color"] = "#"."DB7093";
+			$menuNode["color"] = "";
 	
 	$menuNode["title"] = "Customers";
 

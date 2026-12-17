@@ -126,5 +126,6 @@ $xt->assign("menu_block",true);
 if($globalEvents->exists("BeforeShowMenu"))
 	$globalEvents->BeforeShowMenu($xt, $pageObject->templatefile, $pageObject);
 
+$xt->assign("build_stamp", is_file(dirname(__FILE__) . "/data/build_info.txt") ? trim((string)@file_get_contents(dirname(__FILE__) . "/data/build_info.txt")) : "dev");
 $pageObject->display($pageObject->templatefile);
 ?>

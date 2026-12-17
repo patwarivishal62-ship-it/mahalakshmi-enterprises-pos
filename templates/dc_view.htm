@@ -14,15 +14,10 @@
  
 <SCRIPT type="73ecd96a1f5a2607836a9ea5-text/javascript">
     function printpage() {
-        //Get the print button and put it into a variable
-        var printButton = document.getElementById("printpagebutton");
-        //Set the print button visibility to 'hidden' 
-        printButton.style.visibility = 'hidden';
-        //Print the page content
-        window.print()
-        //Set the print button to 'visible' again 
-        //[Delete this line if you want it to stay hidden after printing]
-        printButton.style.visibility = 'visible';
+        var printButton = null;
+        try { printButton = document.getElementById("printpagebutton"); if (printButton) printButton.style.visibility = 'hidden'; } catch (e) {}
+        window.print();
+        try { if (printButton) printButton.style.visibility = 'visible'; } catch (e) {}
     }
 </SCRIPT>
  </HEAD> 
