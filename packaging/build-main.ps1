@@ -527,8 +527,6 @@ $fsVa = Get-Content -Raw -Encoding UTF8 (Join-Path $stage "templates\purchase_in
 if ($fsVa -notmatch 'view-actions\{display:none' -or $fsVa -notmatch 'class="view-actions"') { $fsBad += "purchase_invoice_view.htm -> print-only action hide missing"; $fsFail = $true }
 $ErrorActionPreference = "Stop"
 New-Item -ItemType Directory -Force -Path (Join-Path $stage "logs"), (Join-Path $stage "data\sessions") | Out-Null
-$fsSha = if ($env:GITHUB_SHA) { $env:GITHUB_SHA.Substring(0, [Math]::Min(7, $env:GITHUB_SHA.Length)) } else { "local" }
-Set-Content -Path (Join-Path $stage "data\build_info.txt") -Value ($fsSha + " built " + (Get-Date -Format "yyyy-MM-dd HH:mm")) -Encoding ascii
 $env:POS_DB_PORT = "$fsMyPort"
 $fsPhp = Start-Process -FilePath (Join-Path $stage "runtime\php\php.exe") -ArgumentList @(
     "-S", "127.0.0.1:$fsPhpPort", "-t", $stage,
@@ -564,7 +562,7 @@ if (-not $fsUp2) {
             elseif ($fsPage -like "*_list.php" -and $fsBody -notmatch 'class="breadcrumb"') { $fsBad += "$fsPage -> breadcrumb trail missing"; $fsFail = $true }
             elseif ($fsPage -like "*_print.php*" -and $fsBody -notmatch 'window.print()') { $fsBad += "$fsPage -> Print button missing"; $fsFail = $true }
             elseif ($fsPage -like "*_print.php*" -and ($fsBody -notmatch "addEventListener" -or $fsBody -notmatch 'onclick="window\.print\(\)"' )) { $fsBad += "$fsPage -> auto-print or fallback print button missing"; $fsFail = $true }
-            elseif ($fsPage -eq "menu.php" -and ($fsBody -notmatch 'navbar-brand' -or $fsBody -notmatch 'Build ')) { $fsBad += "$fsPage -> brand header or build stamp missing"; $fsFail = $true }
+            elseif ($fsPage -eq "menu.php" -and $fsBody -notmatch 'navbar-brand') { $fsBad += "$fsPage -> brand header missing"; $fsFail = $true }
         } catch { $fsBad += "$fsPage -> $($_.Exception.Message)"; $fsFail = $true }
     }
     # second pass WITH a session cookie: exercises session write/read + shutdown
