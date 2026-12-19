@@ -519,6 +519,12 @@ if ($fsLh -notmatch 'hyd\.mahalakshmi@gmail\.com' -or $fsLh -match 'data-cfemail
 $fsJs = Get-Content -Raw -Encoding UTF8 (Join-Path $stage "include\runnerJS\RunnerAll.js")
 if ($fsJs -match "PAGE_PRINT\),target:'_blank'") { $fsBad += "RunnerAll.js -> print still targets _blank (Chrome blocks it silently)"; $fsFail = $true }
 if ($fsJs -notmatch "Print failed") { $fsBad += "RunnerAll.js -> print error alert missing"; $fsFail = $true }
+$fsVa = Get-Content -Raw -Encoding UTF8 (Join-Path $stage "templates\tax_invoice_view.htm")
+if ($fsVa -notmatch 'view-actions\{display:none' -or $fsVa -notmatch 'class="view-actions"') { $fsBad += "tax_invoice_view.htm -> print-only action hide missing"; $fsFail = $true }
+$fsVa = Get-Content -Raw -Encoding UTF8 (Join-Path $stage "templates\dc_view.htm")
+if ($fsVa -notmatch 'view-actions\{display:none' -or $fsVa -notmatch 'class="view-actions"') { $fsBad += "dc_view.htm -> print-only action hide missing"; $fsFail = $true }
+$fsVa = Get-Content -Raw -Encoding UTF8 (Join-Path $stage "templates\purchase_invoice_view.htm")
+if ($fsVa -notmatch 'view-actions\{display:none' -or $fsVa -notmatch 'class="view-actions"') { $fsBad += "purchase_invoice_view.htm -> print-only action hide missing"; $fsFail = $true }
 $ErrorActionPreference = "Stop"
 New-Item -ItemType Directory -Force -Path (Join-Path $stage "logs"), (Join-Path $stage "data\sessions") | Out-Null
 $fsSha = if ($env:GITHUB_SHA) { $env:GITHUB_SHA.Substring(0, [Math]::Min(7, $env:GITHUB_SHA.Length)) } else { "local" }

@@ -6444,7 +6444,7 @@ class RunnerPage
 		if( $page == "edit" )
 			return GetTableCaption($table).", "."Edit"." [". RunnerPage::getKeysTitleTemplate( $table, $pSet ). "]";
 		if( $page == "view" )
-			return GetTableCaption($table)." [". RunnerPage::getKeysTitleTemplate( $table, $pSet ). "]";
+			return GetTableCaption($table);
 		if( $page == "export" )
 			return "Export";
 		if( $page == "import" )

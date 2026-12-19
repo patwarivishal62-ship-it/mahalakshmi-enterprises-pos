@@ -19,7 +19,7 @@
     }
 </SCRIPT>
  </HEAD> 
-<BODY class="{$stylename} function-view" {$bodyattrs}>{BEGIN body}
+<BODY class="{$stylename} function-view" {$bodyattrs}><STYLE type="text/css" media="print">.view-actions{display:none !important;}</STYLE>{BEGIN body}
 {$header} 
 {BEGIN breadcrumbs}<OL class="breadcrumb dontprint">
   <LI><A href="{$home_link}"><SPAN class="glyphicon glyphicon-home"></SPAN></A>
@@ -1139,10 +1139,10 @@ cellspacing="1" cellpadding="1">
       style="color: white; background-color: black;"></FONT> 
       <DIV style="text-align: right; padding-right: 190px; padding-bottom: 10px;"> 
       For Mahalakshmi Enterprises</DIV></DIV></TD></TR></TBODY></TABLE>
-<DIV style="padding-top: 40px;">
+<DIV class="view-actions" style="padding-top: 40px;">
 <CENTER><INPUT class="button" id="printpagebutton" onclick="printpage()" type="button" value="Print" data-cf-modified-63615c8b4fc44e0e680725a2-=""> 
 </CENTER></DIV>
-<P></P>
+<P class="view-actions"></P>
 <DIV class="bs-top">
 {BEGIN container_viewpage}
 <DIV class="container" data-container="viewpage" data-pageid="{$pageid}" {$viewpage_chiddenattr}></DIV>{END container_viewpage}
