@@ -516,6 +516,9 @@ if ($fsRef2 -ne 'OK') { $fsBad += "original rows missing (customers/stock/tax_in
 # letterhead must carry the real e-mail (Cloudflare obfuscation must never come back)
 $fsLh = Get-Content -Raw (Join-Path $stage "templates\tax_invoice_view.htm")
 if ($fsLh -notmatch 'hyd\.mahalakshmi@gmail\.com' -or $fsLh -match 'data-cfemail') { $fsBad += "letterhead e-mail missing or obfuscated in tax_invoice_view.htm"; $fsFail = $true }
+$fsJs = Get-Content -Raw -Encoding UTF8 (Join-Path $stage "include\runnerJS\RunnerAll.js")
+if ($fsJs -match "PAGE_PRINT\),target:'_blank'") { $fsBad += "RunnerAll.js -> print still targets _blank (Chrome blocks it silently)"; $fsFail = $true }
+if ($fsJs -notmatch "Print failed") { $fsBad += "RunnerAll.js -> print error alert missing"; $fsFail = $true }
 $ErrorActionPreference = "Stop"
 New-Item -ItemType Directory -Force -Path (Join-Path $stage "logs"), (Join-Path $stage "data\sessions") | Out-Null
 $fsSha = if ($env:GITHUB_SHA) { $env:GITHUB_SHA.Substring(0, [Math]::Min(7, $env:GITHUB_SHA.Length)) } else { "local" }
@@ -554,7 +557,7 @@ if (-not $fsUp2) {
             elseif ($fsBody.Length -lt 500) { $fsBad += "$fsPage -> body only $($fsBody.Length) B"; $fsFail = $true }
             elseif ($fsPage -like "*_list.php" -and $fsBody -notmatch 'class="breadcrumb"') { $fsBad += "$fsPage -> breadcrumb trail missing"; $fsFail = $true }
             elseif ($fsPage -like "*_print.php*" -and $fsBody -notmatch 'window.print()') { $fsBad += "$fsPage -> Print button missing"; $fsFail = $true }
-            elseif ($fsPage -like "*_print.php*" -and ($fsBody -notmatch "addEventListener" -or $fsBody -notmatch 'onclick="window.print()"' )) { $fsBad += "$fsPage -> auto-print or fallback print button missing"; $fsFail = $true }
+            elseif ($fsPage -like "*_print.php*" -and ($fsBody -notmatch "addEventListener" -or $fsBody -notmatch 'onclick="window\.print\(\)"' )) { $fsBad += "$fsPage -> auto-print or fallback print button missing"; $fsFail = $true }
             elseif ($fsPage -eq "menu.php" -and ($fsBody -notmatch 'navbar-brand' -or $fsBody -notmatch 'Build ')) { $fsBad += "$fsPage -> brand header or build stamp missing"; $fsFail = $true }
         } catch { $fsBad += "$fsPage -> $($_.Exception.Message)"; $fsFail = $true }
     }

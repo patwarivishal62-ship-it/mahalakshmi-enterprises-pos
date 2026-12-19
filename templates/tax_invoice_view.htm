@@ -11,6 +11,7 @@
  
 <SCRIPT type="63615c8b4fc44e0e680725a2-text/javascript">
     function printpage() {
+        if (typeof window.print !== 'function') { alert("Print is not available in this browser"); return; }
         var printButton = null;
         try { printButton = document.getElementById("printpagebutton"); if (printButton) printButton.style.visibility = 'hidden'; } catch (e) {}
         try { window.print(); } catch (e) { alert("Print failed: " + e.message); }
