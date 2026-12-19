@@ -15,7 +15,7 @@
 		{END styleCSSFiles}
 	</head>
 
-	<body class="{$stylename} function-print" {$bodyattrs}>
+	<body class="{$stylename} function-print" {$bodyattrs}><STYLE>@media print{.screen-only{display:none !important;}}</STYLE>
 <script>window.addEventListener('load',function(){setTimeout(function(){try{window.print();}catch(e){}},300);});</script>
 	{BEGIN body}
 		{$header}
@@ -48,6 +48,7 @@
 	<h2 {$printheader_hiddenattr} data-pageid="{$pageid}" data-brick="printheader" >{$pagetitlelabel vat print}</h2>
 
 {END printheader}
+<DIV class="screen-only" style="text-align:center;margin:10px 0;"><INPUT class="button" type="button" value="Print" onclick="window.print()"> <A class="button" href="vat_list.php" style="margin-left:10px;">Back to List</A></DIV>
 <style>@media print { .screen-only { display:none !important; } }</style>
 <button type="button" class="btn btn-primary screen-only" onclick="window.print()" style="margin:8px;">Print</button>
 

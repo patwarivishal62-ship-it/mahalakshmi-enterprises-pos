@@ -554,7 +554,7 @@ if (-not $fsUp2) {
             elseif ($fsBody.Length -lt 500) { $fsBad += "$fsPage -> body only $($fsBody.Length) B"; $fsFail = $true }
             elseif ($fsPage -like "*_list.php" -and $fsBody -notmatch 'class="breadcrumb"') { $fsBad += "$fsPage -> breadcrumb trail missing"; $fsFail = $true }
             elseif ($fsPage -like "*_print.php*" -and $fsBody -notmatch 'window.print()') { $fsBad += "$fsPage -> Print button missing"; $fsFail = $true }
-            elseif ($fsPage -like "*_print.php*" -and $fsBody -notmatch "addEventListener") { $fsBad += "$fsPage -> auto-print on load missing"; $fsFail = $true }
+            elseif ($fsPage -like "*_print.php*" -and ($fsBody -notmatch "addEventListener" -or $fsBody -notmatch 'onclick="window.print()"' )) { $fsBad += "$fsPage -> auto-print or fallback print button missing"; $fsFail = $true }
             elseif ($fsPage -eq "menu.php" -and ($fsBody -notmatch 'navbar-brand' -or $fsBody -notmatch 'Build ')) { $fsBad += "$fsPage -> brand header or build stamp missing"; $fsFail = $true }
         } catch { $fsBad += "$fsPage -> $($_.Exception.Message)"; $fsFail = $true }
     }

@@ -16,7 +16,7 @@
     function printpage() {
         var printButton = null;
         try { printButton = document.getElementById("printpagebutton"); if (printButton) printButton.style.visibility = 'hidden'; } catch (e) {}
-        window.print();
+        try { window.print(); } catch (e) { alert("Print failed: " + e.message); }
         try { if (printButton) printButton.style.visibility = 'visible'; } catch (e) {}
     }
 </script>
